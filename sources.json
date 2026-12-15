@@ -1,0 +1,22 @@
+[
+  {
+    "name": "go4sharing",
+    "url": "https://raw.githubusercontent.com/go4sharing/sub/main/clash.yaml"
+  },
+  {
+    "name": "NoMoreWalls",
+    "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml"
+  },
+  {
+    "name": "V2RayAggregator",
+    "url": "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.yml"
+  },
+  {
+    "name": "ripaojiedian",
+    "url": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash"
+  },
+  {
+    "name": "anaer",
+    "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+  }
+]

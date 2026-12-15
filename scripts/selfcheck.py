@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""发布前自检：校验 clash.yaml 结构、协议白名单、地区过滤与策略组引用。
+
+规则直接复用 update.py 的函数（同一套判定），不依赖调用方做任何判断。
+只读检查，不修改文件。
+用法: python selfcheck.py [clash.yaml 路径]
+"""
+import os
+import re
+import sys
+from collections import Counter
+
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import update  # noqa: E402
+import guard  # noqa: E402
+
+# 统一命名格式：国旗(2 个区域指示符)或 🌐 + 空格 + 中文地区 + " | " + ISO alpha-3 + 可选 " #N"
+NAMING_RE = re.compile(
+    r"^(?:[\U0001F1E6-\U0001F1FF]{2}|\U0001F310) [^\s|]+ \| [A-Z]{3}(?: #\d+)?$"
+)
+
+
+def main():
+    path = sys.argv[1] if len(sys.argv) > 1 else update.OUT
+    errs = []
+    try:
+        with open(path, encoding="utf8") as f:
+            raw_text = f.read()
+        doc = yaml.safe_load(raw_text) or {}
+    except Exception as exc:
+        print(f"[SELFCHECK][FAIL] 无法解析 {path}: {exc}")
+        return 1
+    if not isinstance(doc, dict):
+        print("[SELFCHECK][FAIL] 顶层不是映射")
+        return 1
+
+    # 敏感信息闸门：个人信息 / 密钥 / Token / 私人链接一律拦截（不打印命中内容）
+    leak = guard.scan_clash_text(raw_text, doc)
+    if leak:
+        for rule, where in leak[:20]:
+            print(f"[SELFCHECK][FAIL] 敏感信息拦截: {rule} ({where})")
+        print(f"[SELFCHECK][FAIL] 共 {len(leak)} 项敏感信息，禁止发布")
+        return 1
+
+    px = doc.get("proxies")
+    if not isinstance(px, list) or not px:
+        print("[SELFCHECK][FAIL] proxies 缺失或为空")
+        return 1
+
+    names = []
+    type_count = Counter()
+    for i, p in enumerate(px):
+        if not isinstance(p, dict):
+            errs.append(f"proxies[{i}] 不是映射")
+            continue
+        name = str(p.get("name") or "").strip()
+        if not name:
+            errs.append(f"proxies[{i}] 缺 name")
+        elif not NAMING_RE.match(name):
+            errs.append(f"节点名不符合统一格式: {name}")
+        names.append(name)
+        ptype = str(p.get("type") or "").lower()
+        type_count[ptype] += 1
+        if ptype not in update.ALLOWED_TYPES:
+            errs.append(f"协议不在白名单: {name} type={ptype}")
+        if ptype == "openvpn":
+            errs.append(f"含 openvpn 节点: {name}")
+        if update.is_reality(p):
+            errs.append(f"含 reality 节点: {name}")
+        if update.is_middle_east(p):
+            errs.append(f"含中东节点: {name}")
+        if update.is_mainland_china(p):
+            errs.append(f"含中国大陆节点: {name}")
+        srv = str(p.get("server") or "").strip()
+        if not srv or srv.lower() in ("undefined", "null", "none"):
+            errs.append(f"server 无效: {name}")
+        try:
+            port = int(p.get("port"))
+            if not (0 < port < 65536):
+                raise ValueError(port)
+        except Exception:
+            errs.append(f"port 无效: {name}")
+
+    if len(set(names)) != len(names):
+        dups = [n for n, c in Counter(names).items() if c > 1]
+        errs.append(f"节点名重复: {dups[:5]}")
+
+    groups = doc.get("proxy-groups")
+    if not isinstance(groups, list) or not groups:
+        errs.append("proxy-groups 缺失或为空")
+        groups = []
+    gnames = {
+        str(g.get("name") or "")
+        for g in groups
+        if isinstance(g, dict)
+    }
+    for g in groups:
+        if not isinstance(g, dict):
+            errs.append("proxy-groups 中含非映射项")
+            continue
+        gn = str(g.get("name") or "")
+        members = g.get("proxies")
+        if not isinstance(members, list) or not members:
+            errs.append(f"策略组为空: {gn}")
+            continue
+        for m in members:
+            if m not in set(names) | gnames | {"DIRECT", "REJECT"}:
+                errs.append(f"悬空引用: {gn} -> {m}")
+
+    rules = doc.get("rules")
+    if not isinstance(rules, list) or not rules:
+        errs.append("rules 缺失或为空")
+    else:
+        last = str(rules[-1])
+        if not last.startswith("MATCH,"):
+            errs.append("rules 末条不是 MATCH")
+        else:
+            target = last.split(",", 1)[1].strip()
+            if target not in gnames | set(names) | {"DIRECT"}:
+                errs.append(f"MATCH 目标无效: {target}")
+
+    if "dns" not in doc:
+        errs.append("缺少 dns 段")
+
+    if errs:
+        for e in errs[:20]:
+            print(f"[SELFCHECK][FAIL] {e}")
+        print(f"[SELFCHECK][FAIL] 共 {len(errs)} 项")
+        return 1
+
+    group_counts = []
+    for g in groups:
+        if not isinstance(g, dict):
+            continue
+        members = g.get("proxies") or []
+        if members:
+            group_counts.append(f"{g.get('name')}:{len(members)}")
+    type_summary = ",".join(f"{k}*{v}" for k, v in sorted(type_count.items()))
+    print(
+        f"[SELFCHECK][OK] nodes={len(px)} groups={len(groups)} "
+        f"types={type_summary} size={os.path.getsize(path)}"
+    )
+    print("[SELFCHECK][OK] groups: " + " | ".join(group_counts))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

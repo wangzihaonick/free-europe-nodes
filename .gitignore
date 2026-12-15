@@ -1,0 +1,7 @@
+# 本机私有配置（禁止上传）
+.env.local
+# 运行产物
+logs/
+*.pyc
+__pycache__/
+.update.lock

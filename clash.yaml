@@ -1,0 +1,383 @@
+# free-europe-nodes | 自动生成 2026-12-15 17:29 UTC
+# 节点数: 32 | 排除 openvpn / reality / 中国大陆 / 中东 | mihomo 实测延迟 <= 1500ms | 分组: 🇪🇺 欧洲组:18 / 🇭🇰 香港组:3 / 🇹🇼 台湾组:2 / 🇺🇸 美国组:3 / 🌐 其他组:6
+# 配置链接固定不变
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+profile:
+  store-selected: true
+  store-fake-ip: true
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  respect-rules: true
+  use-hosts: true
+  ipv6: false
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  - 223.5.5.5
+  proxy-server-nameserver:
+  - https://doh.pub/dns-query
+  - 223.5.5.5
+  nameserver-policy:
+    geosite:cn:
+    - https://doh.pub/dns-query
+    - 223.5.5.5
+  fallback:
+  - https://cloudflare-dns.com/dns-query
+  - https://dns.google/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+  fake-ip-filter:
+  - +.lan
+  - +.local
+  - +.localdomain
+  - +.home.arpa
+  - +.arpa
+  - localhost
+  - +.cn
+  - geosite:cn
+  - geosite:private
+proxies:
+- name: 🇮🇹 意大利 | ITA
+  server: 202.50.253.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '🇮🇹 意大利 | ITA #2'
+  server: 202.50.253.36
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '🇮🇹 意大利 | ITA #3'
+  server: 202.50.253.45
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '🇮🇹 意大利 | ITA #4'
+  server: 202.50.253.72
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇷🇺 俄罗斯 | RUS
+  type: vless
+  network: xhttp
+  server: pl1.efv.me
+  port: 443
+  uuid: 2a30e0a3-ec32-4524-b928-5a0d44da3b1e
+  servername: pl1.efv.me
+  tls: true
+  udp: true
+  client-fingerprint: chrome
+  xhttp-opts:
+    host: pl1.efv.me
+    mode: stream-one
+    path: /api/v2/upload/498aee2dc35eba90cf437ae8
+- cipher: aes-256-gcm
+  name: '🇮🇹 意大利 | ITA #5'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.45
+  type: ss
+  udp: true
+  delay: 575
+- name: '🇮🇹 意大利 | ITA #6'
+  server: 202.50.253.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  delay: 607
+- cipher: aes-256-gcm
+  name: '🇮🇹 意大利 | ITA #7'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.36
+  type: ss
+  udp: true
+  delay: 573
+- cipher: aes-256-gcm
+  name: '🇮🇹 意大利 | ITA #8'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.90
+  type: ss
+  udp: true
+  delay: 567
+- name: 🇩🇪 德国 | DEU
+  server: sclass-c2.catcat321.com
+  port: 20003
+  type: trojan
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: hk.catxstar.com
+  skip-cert-verify: false
+- cipher: aes-256-gcm
+  name: '🇮🇹 意大利 | ITA #9'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.36
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: '🇮🇹 意大利 | ITA #10'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.81
+  type: ss
+- cipher: aes-256-gcm
+  name: '🇮🇹 意大利 | ITA #11'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.63
+  type: ss
+- cipher: aes-256-gcm
+  name: '🇮🇹 意大利 | ITA #12'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.99
+  type: ss
+- cipher: aes-256-gcm
+  name: 🇲🇩 摩尔多瓦 | MDA
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 158.173.196.73
+  type: ss
+- alterId: 0
+  cipher: auto
+  name: 🇵🇱 波兰 | POL
+  port: 11371
+  server: 178.95.224.6
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: '🇵🇱 波兰 | POL #2'
+  port: 1270
+  server: 178.95.224.8
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- cipher: aes-256-gcm
+  name: 🇸🇪 瑞典 | SWE
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 45.159.13.9
+  type: ss
+- name: 🇭🇰 香港 | HKG
+  network: tcp
+  password: 90872b72-de10-4bd8-8a24-d7e69ed4c073
+  port: 27120
+  server: f01.fzvip1.com
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true
+- name: '🇭🇰 香港 | HKG #2'
+  server: f01.fzvip1.com
+  port: 27120
+  type: trojan
+  password: 90872b72-de10-4bd8-8a24-d7e69ed4c073
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
+- name: '🇭🇰 香港 | HKG #3'
+  server: 56481.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 2902c46c8493
+  client-fingerprint: chrome
+  udp: true
+  sni: images.ctfassets.net
+  skip-cert-verify: true
+- name: 🇹🇼 台湾 | TWN
+  network: tcp
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
+  sni: zhilegelian444.bpca2026.top
+  type: trojan
+  udp: true
+- name: '🇹🇼 台湾 | TWN #2'
+  server: zhilegelian444.bpca2026.top
+  port: 443
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
+  udp: true
+- cipher: aes-256-gcm
+  name: 🇺🇸 美国 | USA
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 142.214.215.218
+  type: ss
+- cipher: aes-256-gcm
+  name: '🇺🇸 美国 | USA #2'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 92.113.194.9
+  type: ss
+- cipher: aes-256-gcm
+  name: '🇺🇸 美国 | USA #3'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 188.208.51.18
+  type: ss
+- alterId: 0
+  cipher: auto
+  name: 🇹🇯 塔吉克斯坦 | TJK
+  port: 1270
+  server: 186.241.190.8
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: 🇰🇷 韩国 | KOR
+  network: tcp
+  password: 90872b72-de10-4bd8-8a24-d7e69ed4c073
+  port: 27190
+  server: f01.fzvip1.com
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true
+- alterId: 0
+  cipher: auto
+  name: 🇧🇷 巴西 | BRA
+  port: 1270
+  server: 103.14.27.239
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '🇰🇷 韩国 | KOR #2'
+  server: f01.fzvip1.com
+  port: 27190
+  type: trojan
+  password: 90872b72-de10-4bd8-8a24-d7e69ed4c073
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
+- cipher: aes-256-gcm
+  name: 🇹🇭 泰国 | THA
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 158.173.247.130
+  type: ss
+- name: 🌐 未知地区 | UNK
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  port: 20003
+  server: sclass-c2.catcat321.com
+  skip-cert-verify: true
+  sni: hk.catxstar.com
+  type: trojan
+proxy-groups:
+- name: 🇪🇺 欧洲组
+  type: url-test
+  proxies:
+  - 🇮🇹 意大利 | ITA
+  - '🇮🇹 意大利 | ITA #2'
+  - '🇮🇹 意大利 | ITA #3'
+  - '🇮🇹 意大利 | ITA #4'
+  - 🇷🇺 俄罗斯 | RUS
+  - '🇮🇹 意大利 | ITA #5'
+  - '🇮🇹 意大利 | ITA #6'
+  - '🇮🇹 意大利 | ITA #7'
+  - '🇮🇹 意大利 | ITA #8'
+  - 🇩🇪 德国 | DEU
+  - '🇮🇹 意大利 | ITA #9'
+  - '🇮🇹 意大利 | ITA #10'
+  - '🇮🇹 意大利 | ITA #11'
+  - '🇮🇹 意大利 | ITA #12'
+  - 🇲🇩 摩尔多瓦 | MDA
+  - 🇵🇱 波兰 | POL
+  - '🇵🇱 波兰 | POL #2'
+  - 🇸🇪 瑞典 | SWE
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🇭🇰 香港组
+  type: url-test
+  proxies:
+  - 🇭🇰 香港 | HKG
+  - '🇭🇰 香港 | HKG #2'
+  - '🇭🇰 香港 | HKG #3'
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🇹🇼 台湾组
+  type: url-test
+  proxies:
+  - 🇹🇼 台湾 | TWN
+  - '🇹🇼 台湾 | TWN #2'
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🇺🇸 美国组
+  type: url-test
+  proxies:
+  - 🇺🇸 美国 | USA
+  - '🇺🇸 美国 | USA #2'
+  - '🇺🇸 美国 | USA #3'
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🌐 其他组
+  type: url-test
+  proxies:
+  - 🇹🇯 塔吉克斯坦 | TJK
+  - 🇰🇷 韩国 | KOR
+  - 🇧🇷 巴西 | BRA
+  - '🇰🇷 韩国 | KOR #2'
+  - 🇹🇭 泰国 | THA
+  - 🌐 未知地区 | UNK
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🚀 总出口
+  type: fallback
+  proxies:
+  - 🇪🇺 欧洲组
+  - 🇭🇰 香港组
+  - 🇹🇼 台湾组
+  - 🇺🇸 美国组
+  - 🌐 其他组
+  - DIRECT
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+rules:
+- DOMAIN-SUFFIX,local,DIRECT
+- DOMAIN-SUFFIX,lan,DIRECT
+- DOMAIN-SUFFIX,localhost,DIRECT
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+- IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+- IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+- GEOIP,private,DIRECT,no-resolve
+- DOMAIN-SUFFIX,cn,DIRECT
+- GEOSITE,cn,DIRECT
+- GEOIP,CN,DIRECT
+- MATCH,🚀 总出口
