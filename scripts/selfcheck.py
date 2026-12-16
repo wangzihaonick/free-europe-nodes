@@ -19,9 +19,9 @@ if HERE not in sys.path:
 import update  # noqa: E402
 import guard  # noqa: E402
 
-# 统一命名格式：国旗(2 个区域指示符)或 🌐 + 空格 + 中文地区 + " | " + ISO alpha-3 + 可选 " #N"
+# 统一命名格式：国旗(2 个区域指示符)或 🌐 + 空格 + 中文地区 + 可选城市 + " | " + ISO alpha-3 + 可选 " #N"
 NAMING_RE = re.compile(
-    r"^(?:[\U0001F1E6-\U0001F1FF]{2}|\U0001F310) [^\s|]+ \| [A-Z]{3}(?: #\d+)?$"
+    r"^(?:[\U0001F1E6-\U0001F1FF]{2}|\U0001F310) [^\s|]+(?: [^\s|]+)? \| [A-Z]{3}(?: #\d+)?$"
 )
 
 
