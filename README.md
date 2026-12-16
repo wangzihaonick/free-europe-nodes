@@ -15,7 +15,7 @@ FlClash 里「订阅」添加任意一个即可。两个链接指向同一个仓
 
 - 本地兜底：WorkBuddy 定时任务每天 04:10 执行 `scripts/daily_update.sh`
 - `.github/workflows/update.yml`：每天 UTC 20:00（北京时间次日 04:00）自动运行（当前 GitHub 账户 Actions 被禁用，恢复后可用）
-- 流程：抓取 `sources.json` 公开源（**优先走本机代理 127.0.0.1:7890，失败再直连**）→ 过滤无效节点/openvpn/reality/中国大陆/中东 → 去重 → mihomo 实测延迟（`generate_204`，只保留 ≤1500ms）→ 按地区分组 → 覆盖 `clash.yaml`
+- 流程：抓取 `sources.json` 公开源（顺序：**先走本机代理 127.0.0.1:7890 → ghfast.top 加速镜像 → 直连 raw**，jsDelivr 最后兜底）→ 过滤无效节点/openvpn/reality/中国大陆/中东 → 去重 → mihomo 实测延迟（`generate_204`，只保留 ≤5000ms；香港/台湾若存活不足 3 个，按实测延迟用超阈值有响应的节点补齐到 3 个）→ 按地区分组 → 覆盖 `clash.yaml`
 
 ## 分组
 
@@ -33,7 +33,8 @@ FlClash 里「订阅」添加任意一个即可。两个链接指向同一个仓
 
 ## 节点命名
 
-所有节点名统一为「国旗 + 中文地区 + ` | ` + ISO alpha-3 代码」，例如 `🇧🇪 比利时 | BEL`、`🇮🇹 意大利 | ITA`、`🇯🇵 日本 | JPN`、`🇭🇰 香港 | HKG`。
+所有节点名统一为「国旗 + 中文地区 + 可选城市（源里有就带） + ` | ` + ISO alpha-3 代码」，例如 `🇧🇪 比利时 | BEL`、`🇮🇹 意大利 米兰 | ITA`、`🇯🇵 日本 东京 | JPN`、`🇭🇰 香港 | HKG`。
+**源里原名已符合该规范的保留不改**，不符合的才按规范改写；识别不出地区的统一标 `🌐 未知地区 | UNK`。
 同一地区有多个节点时按顺序追加 ` #2`、` #3`…；识别不出地区的统一标 `🌐 未知地区 | UNK`。不再沿用源里五花八门的原始名称。
 
 ## 隐私与密钥防护
@@ -49,7 +50,7 @@ FlClash 里「订阅」添加任意一个即可。两个链接指向同一个仓
 - 排除 `openvpn`（证书 `UnsupportedCertVersion`）
 - 排除 `reality` 协议节点（`reality-opts`）
 - 排除中国大陆节点（含澳门）与中东节点（含土耳其、埃及）；香港/台湾保留在各自分组
-- 排除测速超时或延迟 > 1500ms 的低质量节点
+- 排除测速超时或延迟 > 5000ms 的低质量节点；香港/台湾保底至少 3 个（有实测有响应的节点时）
 
 ## 当前公开源
 
@@ -60,6 +61,7 @@ FlClash 里「订阅」添加任意一个即可。两个链接指向同一个仓
 | mahdibland/V2RayAggregator | `Eternity.yml` |
 | ripaojiedian/freenode | `clash` |
 | anaer/Sub | `clash.yaml` |
+| legacy-agg（本仓库 `legacy.yaml`，旧 AGG 自建快照 proxies） | `legacy.yaml` |
 
 ## 说明
 
