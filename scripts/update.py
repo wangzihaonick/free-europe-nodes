@@ -7,7 +7,7 @@
 - 严格排除 openvpn（FlClash/mihomo 内核校验证书会报 UnsupportedCertVersion）
 - 严格排除 reality 协议节点（reality-opts）
 - 排除中国大陆节点与中东节点（香港/台湾保留在各自分组）
-- 抓取源优先走本机代理（LOCAL_PROXY，默认 127.0.0.1:7890），失败再直连
+- 抓取源顺序：先走本机代理（LOCAL_PROXY，默认 127.0.0.1:7890）→ ghfast.top 加速镜像 → 直连 raw（jsDelivr 最后兜底）
 - 用 mihomo 内核真实发起 generate_204 请求测延迟，低质量/超时节点全部丢弃
 - 分组：欧洲 / 香港 / 日本 / 台湾 / 美国 / 其他 + 总出口
 - 所有节点名统一为「国旗 + 中文地区 + | + ISO alpha-3」（如 🇧🇪 比利时 | BEL），重名追加 #2/#3，未知地区标 🌐 未知地区 | UNK
@@ -297,17 +297,68 @@ def _flag_of(code):
     return "🏳"
 
 
+CITY_CN = [
+    "阿姆斯特丹", "哈勒姆", "法兰克福", "纽伦堡", "慕尼黑", "柏林",
+    "米兰", "巴黎", "伦敦", "苏黎世", "斯德哥尔摩", "华沙", "马德里", "里斯本",
+    "维也纳", "布鲁塞尔", "布拉格", "布加勒斯特", "赫尔辛基", "奥斯陆",
+    "哥本哈根", "都柏林", "雅典", "布达佩斯", "索菲亚", "基辅", "莫斯科",
+    "洛杉矶", "硅谷", "圣何塞", "纽约", "西雅图", "芝加哥", "达拉斯",
+    "迈阿密", "凤凰城", "华盛顿", "亚特兰大", "波士顿", "拉斯维加斯", "波特兰",
+    "东京", "大阪", "名古屋", "台北", "新北", "台中", "高雄",
+    "首尔", "新加坡", "曼谷", "迪拜",
+]
+CITY_EN = {
+    "amsterdam": "阿姆斯特丹", "haarlem": "哈勒姆", "frankfurt": "法兰克福",
+    "nuremberg": "纽伦堡", "munich": "慕尼黑", "berlin": "柏林",
+    "milan": "米兰", "milano": "米兰", "paris": "巴黎", "london": "伦敦",
+    "zurich": "苏黎世", "stockholm": "斯德哥尔摩", "warsaw": "华沙",
+    "madrid": "马德里", "lisbon": "里斯本", "vienna": "维也纳",
+    "brussels": "布鲁塞尔", "prague": "布拉格", "bucharest": "布加勒斯特",
+    "helsinki": "赫尔辛基", "oslo": "奥斯陆", "copenhagen": "哥本哈根",
+    "dublin": "都柏林", "athens": "雅典", "budapest": "布达佩斯",
+    "sofia": "索菲亚", "kyiv": "基辅", "kiev": "基辅", "moscow": "莫斯科",
+    "los angeles": "洛杉矶", "silicon valley": "硅谷", "san jose": "圣何塞",
+    "new york": "纽约", "seattle": "西雅图", "chicago": "芝加哥",
+    "dallas": "达拉斯", "miami": "迈阿密", "phoenix": "凤凰城",
+    "washington": "华盛顿", "atlanta": "亚特兰大", "boston": "波士顿",
+    "las vegas": "拉斯维加斯", "portland": "波特兰",
+    "tokyo": "东京", "osaka": "大阪", "nagoya": "名古屋",
+    "taipei": "台北", "new taipei": "新北", "taichung": "台中", "kaohsiung": "高雄",
+    "seoul": "首尔", "singapore": "新加坡", "bangkok": "曼谷", "dubai": "迪拜",
+}
+CITY_CN_SORTED = sorted(CITY_CN, key=len, reverse=True)
+CITY_EN_SORTED = sorted(CITY_EN.items(), key=lambda kv: len(kv[0]), reverse=True)
+
+
+def _city_from_name(name, cn=None):
+    """从原始节点名里提取具体城市（识别不出返回 None）。"""
+    low = name.lower()
+    for city in CITY_CN_SORTED:
+        if city in name and city != (cn or ""):
+            return city
+    for en, city in CITY_EN_SORTED:
+        if city != (cn or "") and _has_en_word(low, [en]):
+            return city
+    return None
+
+
 def readable_name(p, used):
-    """统一命名: 国旗 + 中文地区 + " | " + ISO alpha-3（如 🇧🇪 比利时 | BEL）。
-    同一地区多个节点按出现顺序追加 #2/#3；识别不出地区统一为 🌐 未知地区 | UNK。"""
+    """统一命名: 国旗 + 中文地区（+ 城市，若源里有）+ " | " + ISO alpha-3（如 🇮🇹 意大利 米兰 | ITA）。
+    原名已符合该规范的保留原名；不符合的按规范改写。
+    同一名字多个节点按出现顺序追加 #2/#3；识别不出地区统一为 🌐 未知地区 | UNK。"""
     code = _country_code_from(p)
+    orig = str(p.get("name") or "").strip()
     if code:
         cn = COUNTRY_CN.get(code) or code
         a3 = ALPHA3.get(code) or code.ljust(3, "X")
-        base = f"{_flag_of(code)} {cn} | {a3}"
+        city = _city_from_name(orig, cn)
+        base = f"{_flag_of(code)} {cn} {city} | {a3}" if city else f"{_flag_of(code)} {cn} | {a3}"
     else:
         base = "🌐 未知地区 | UNK"
-    final = base
+    if orig and re.fullmatch(re.escape(base) + r"(?: #\d+)?", orig):
+        final = orig
+    else:
+        final = base
     idx = 2
     while final in used:
         final = f"{base} #{idx}"
@@ -365,33 +416,40 @@ def build_opener(proxy_url=""):
 
 
 def mirror_urls(url):
-    urls = [url]
+    # 返回 (镜像名, 链接) 列表；ghfast.top 为主加速镜像，jsDelivr 最后兜底
+    urls = [("raw", url)]
+    if url.startswith("https://raw.githubusercontent.com/"):
+        urls.append(("ghfast", "https://ghfast.top/" + url))
     m = re.match(r"https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/([^/]+)/(.+)", url)
     if m:
         user, repo, branch, path = m.groups()
-        # raw 为主（内容最新），jsDelivr 作兜底镜像
-        urls.append(f"https://cdn.jsdelivr.net/gh/{user}/{repo}@{branch}/{path}")
+        urls.append(("jsdelivr", f"https://cdn.jsdelivr.net/gh/{user}/{repo}@{branch}/{path}"))
     return urls
 
 
 def fetch(url, timeout=30):
     req_headers = {"User-Agent": "free-europe-nodes/1.0"}
     local_proxy = os.environ.get("LOCAL_PROXY", "http://127.0.0.1:7890")
-    # 先走本机代理（速度更快），代理不可用/失败再直连
-    openers = []
-    if local_proxy:
-        openers.append(build_opener(local_proxy))
-    openers.append(build_opener())
+    # 尝试顺序：代理 + raw → ghfast.top 加速镜像（直连）→ 直连 raw → jsDelivr 兜底
+    mirrors = dict(mirror_urls(url))
+    attempts = []
+    if local_proxy and "raw" in mirrors:
+        attempts.append((build_opener(local_proxy), mirrors["raw"]))
+    if "ghfast" in mirrors:
+        attempts.append((build_opener(), mirrors["ghfast"]))
+    if "raw" in mirrors:
+        attempts.append((build_opener(), mirrors["raw"]))
+    if "jsdelivr" in mirrors:
+        attempts.append((build_opener(), mirrors["jsdelivr"]))
     last = None
-    for u in mirror_urls(url):
+    for opener, u in attempts:
         req = urllib.request.Request(u, headers=req_headers)
-        for opener in openers:
-            for _ in range(2):
-                try:
-                    with opener.open(req, timeout=timeout) as resp:
-                        return resp.read().decode("utf-8", errors="ignore")
-                except Exception as exc:  # 单源失败降级
-                    last = exc
+        for _ in range(2):
+            try:
+                with opener.open(req, timeout=timeout) as resp:
+                    return resp.read().decode("utf-8", errors="ignore")
+            except Exception as exc:  # 单源失败降级
+                last = exc
     raise RuntimeError(str(last))
 
 
@@ -624,8 +682,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true", help="兼容旧参数：启用 mihomo 实测延迟过滤")
     ap.add_argument("--clash-bin", default="", help="mihomo/clash 内核路径")
-    ap.add_argument("--proxy-timeout", type=int, default=2500, help="单节点实测超时（毫秒）")
-    ap.add_argument("--max-delay", type=int, default=1500, help="保留节点的最大延迟（毫秒）")
+    ap.add_argument("--proxy-timeout", type=int, default=5500, help="单节点实测超时（毫秒）")
+    ap.add_argument("--max-delay", type=int, default=5000, help="保留节点的最大延迟（毫秒）")
     ap.add_argument("--max-per-group", type=int, default=50, help="每个分组最多保留的最佳节点数")
     ap.add_argument("--workers", type=int, default=64, help="并发测速线程数")
     ap.add_argument("--no-proxy-test", action="store_true", help="跳过 mihomo 实测（仅调试用）")
@@ -707,12 +765,37 @@ def main():
         if dropped:
             print(f"[INFO] 内核解析失败剔除 {len(dropped)} 个坏节点")
         alive = []
+        alive_names = set()
         for p in proxies:
             d = delays.get(str(p["name"]))
             if d is not None and d <= args.max_delay:
                 q = dict(p)
                 q["_delay"] = d
                 alive.append(q)
+                alive_names.add(str(p["name"]))
+        # 港台保底：若存活不足 3 个，用实测有响应但超过阈值的节点按延迟补齐到 3 个
+        for want_k in ("hk", "tw"):
+            have = sum(1 for p in alive if classify_region(p) == want_k)
+            if have >= 3:
+                continue
+            extra = []
+            for p in proxies:
+                nm = str(p["name"])
+                if nm in alive_names:
+                    continue
+                d = delays.get(nm)
+                if d is None:
+                    continue
+                if classify_region(p) != want_k:
+                    continue
+                extra.append((d, p))
+            extra.sort(key=lambda x: (x[0], str(x[1].get("name", ""))))
+            for d, p in extra[: 3 - have]:
+                q = dict(p)
+                q["_delay"] = d
+                alive.append(q)
+                alive_names.add(str(p["name"]))
+                print(f"[INFO] {REGION_GROUPS[want_k]} 保底补入(超{args.max_delay}ms阈值): {q['name']} {d}ms")
         print(
             f"[INFO] 实测延迟 <= {args.max_delay}ms 存活: {len(alive)} / {len(proxies)}"
             f"（候选 {cand_total}，reality 过滤 {reality_dropped}，中东过滤 {me_dropped}，中国大陆过滤 {cn_dropped}）"
