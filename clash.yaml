@@ -1,5 +1,5 @@
-# free-europe-nodes | 自动生成 2026-12-16 11:28 UTC
-# 节点数: 50 | 排除 openvpn / reality / 中国大陆 / 中东 | mihomo 实测延迟 <= 5000ms | 分组: 🇪🇺 欧洲组:32 / 🇭🇰 香港组:1 / 🇯🇵 日本组:4 / 🇹🇼 台湾组:2 / 🇺🇸 美国组:7 / 🌐 其他组:4
+# free-europe-nodes | 自动生成 2026-12-16 11:38 UTC
+# 节点数: 64 | 排除 openvpn / reality / 中国大陆 / 中东 | mihomo 实测延迟 <= 5000ms | 分组: 🇪🇺 欧洲组:44 / 🇭🇰 香港组:1 / 🇯🇵 日本组:4 / 🇹🇼 台湾组:2 / 🇺🇸 美国组:9 / 🌐 其他组:4
 # 配置链接固定不变
 mixed-port: 7890
 allow-lan: false
@@ -77,6 +77,24 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇩🇪 德国 法兰克福 | DEU
+  server: 158.173.154.5
+  port: 9002
+  type: http
+  tls: true
+  skip-cert-verify: true
+- name: '🇩🇪 德国 法兰克福 | DEU #2'
+  server: 158.173.154.1
+  port: 9002
+  type: http
+  tls: true
+  skip-cert-verify: true
+- name: 🇩🇪 德国 纽伦堡 | DEU
+  server: 213.109.163.119
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
 - cipher: aes-256-gcm
   name: 🇮🇹 意大利 米兰 | ITA
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -140,21 +158,34 @@ proxies:
   type: ss
   udp: true
   delay: 567
-- name: 🇧🇪 比利时 | BEL
-  type: vless
-  network: ws
-  server: OV-Germany1.09vpn.com
-  port: 80
-  uuid: 7d74eae4-8a06-4306-a923-ad686f30bf26
-  skip-cert-verify: false
+- name: '🇮🇹 意大利 米兰 | ITA #9'
+  server: 202.50.253.45
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  encryption: none
-  xudp: true
-  packet-encoding: xudp
-  ws-opts:
-    headers:
-      Host: OV-Germany1.09vpn.com
-    path: /vless/
+- name: '🇮🇹 意大利 米兰 | ITA #10'
+  server: 202.50.253.54
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '🇮🇹 意大利 米兰 | ITA #11'
+  server: 202.50.253.81
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '🇮🇹 意大利 米兰 | ITA #12'
+  server: 202.50.253.90
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: 🇫🇷 法国 | FRA
   type: vless
   network: ws
@@ -168,21 +199,53 @@ proxies:
     headers:
       Host: SC-TheNetherlands1.09vpn.com
     path: /vless/
-- name: '🇩🇪 德国 | DEU #3'
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  port: 20003
-  server: sclass-c2.catcat321.com
+- name: 🇳🇱 荷兰 哈勒姆 | NLD
+  server: 51.159.225.197
+  port: 19362
+  type: http
+  tls: true
   skip-cert-verify: true
-  sni: hk.catxstar.com
-  type: trojan
-  udp: true
-- name: 🇩🇪 德国 | DEU
-  server: sclass-c2.catcat321.com
-  port: 20003
-  type: trojan
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: hk.catxstar.com
-  skip-cert-verify: false
+- name: '🇳🇱 荷兰 哈勒姆 | NLD #2'
+  server: 51.159.225.196
+  port: 23856
+  type: http
+  username: 'null'
+  password: 'null'
+  tls: true
+  skip-cert-verify: true
+- name: 🇳🇱 荷兰 阿姆斯特丹 | NLD
+  server: 84.17.47.124
+  port: 9002
+  type: http
+  tls: true
+  skip-cert-verify: true
+- name: '🇳🇱 荷兰 阿姆斯特丹 | NLD #2'
+  server: 84.17.47.148
+  port: 9002
+  type: http
+  password: None
+  tls: true
+  skip-cert-verify: true
+- name: '🇳🇱 荷兰 阿姆斯特丹 | NLD #3'
+  server: 84.17.47.125
+  port: 9002
+  type: http
+  tls: true
+  skip-cert-verify: true
+- name: '🇳🇱 荷兰 阿姆斯特丹 | NLD #4'
+  server: 84.17.47.123
+  port: 9002
+  type: http
+  password: None
+  tls: true
+  skip-cert-verify: true
+- name: '🇳🇱 荷兰 阿姆斯特丹 | NLD #5'
+  server: 84.17.47.149
+  port: 9002
+  type: http
+  password: None
+  tls: true
+  skip-cert-verify: true
 - cipher: chacha20-ietf-poly1305
   name: 🇪🇸 西班牙 | ESP
   password: qItG8SueYQcP
@@ -200,6 +263,12 @@ proxies:
   password: shadowsocks
   port: 443
   server: 141.98.101.179
+  type: ss
+- cipher: aes-128-gcm
+  name: '🇬🇧 英国 | GBR #3'
+  password: shadowsocks
+  port: 443
+  server: 141.98.101.178
   type: ss
 - cipher: aes-256-gcm
   name: '🇮🇹 意大利 | ITA #1'
@@ -356,6 +425,30 @@ proxies:
   cipher: auto
   delay: 1426
 - name: '🇺🇸 美国 | USA #2'
+  type: vless
+  network: ws
+  server: ov-france1.09vpn.com
+  port: 80
+  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
+  skip-cert-verify: false
+  tls: false
+  encryption: none
+  ws-opts:
+    headers:
+      Host: ov-france1.09vpn.com
+    path: /vless/
+- name: '🇺🇸 美国 | USA #3'
+  server: ssr2.762988.xyz
+  port: 33336
+  type: ssr
+  cipher: chacha20-ietf
+  password: dongtaiwang.com
+  protocol: auth_chain_a
+  obfs: tls1.2_ticket_auth
+  protocol-param: ''
+  obfs-param: ''
+  udp: true
+- name: '🇺🇸 美国 | USA #4'
   network: ws
   password: SvCfTrojanbcdd0a945ddc
   port: 443
@@ -368,25 +461,25 @@ proxies:
     headers:
       Host: proxy.csctvawtfagent.com
     path: /trojan-cf
-- name: '🇺🇸 美国 | USA #3'
+- name: '🇺🇸 美国 | USA #5'
   server: 15.204.247.244
   port: 443
   type: ss
   cipher: aes-256-gcm
   password: pKEW8JPByTVTLtM
-- name: '🇺🇸 美国 | USA #4'
+- name: '🇺🇸 美国 | USA #6'
   server: 173.244.56.6
   port: 443
   type: ss
   cipher: aes-128-gcm
   password: shadowsocks
-- name: '🇺🇸 美国 | USA #5'
+- name: '🇺🇸 美国 | USA #7'
   server: 173.244.56.9
   port: 443
   type: ss
   cipher: aes-128-gcm
   password: shadowsocks
-- name: '🇺🇸 美国 | USA #6'
+- name: '🇺🇸 美国 | USA #8'
   server: 198.98.53.130
   port: 443
   type: ss
@@ -425,6 +518,9 @@ proxy-groups:
   - '🇮🇹 意大利 | ITA #3'
   - '🇮🇹 意大利 | ITA #4'
   - '🇮🇹 意大利 | ITA #5'
+  - 🇩🇪 德国 法兰克福 | DEU
+  - '🇩🇪 德国 法兰克福 | DEU #2'
+  - 🇩🇪 德国 纽伦堡 | DEU
   - 🇮🇹 意大利 米兰 | ITA
   - '🇮🇹 意大利 米兰 | ITA #2'
   - '🇮🇹 意大利 米兰 | ITA #3'
@@ -433,13 +529,22 @@ proxy-groups:
   - '🇮🇹 意大利 米兰 | ITA #6'
   - '🇮🇹 意大利 米兰 | ITA #7'
   - '🇮🇹 意大利 米兰 | ITA #8'
-  - 🇧🇪 比利时 | BEL
+  - '🇮🇹 意大利 米兰 | ITA #9'
+  - '🇮🇹 意大利 米兰 | ITA #10'
+  - '🇮🇹 意大利 米兰 | ITA #11'
+  - '🇮🇹 意大利 米兰 | ITA #12'
   - 🇫🇷 法国 | FRA
-  - '🇩🇪 德国 | DEU #3'
-  - 🇩🇪 德国 | DEU
+  - 🇳🇱 荷兰 哈勒姆 | NLD
+  - '🇳🇱 荷兰 哈勒姆 | NLD #2'
+  - 🇳🇱 荷兰 阿姆斯特丹 | NLD
+  - '🇳🇱 荷兰 阿姆斯特丹 | NLD #2'
+  - '🇳🇱 荷兰 阿姆斯特丹 | NLD #3'
+  - '🇳🇱 荷兰 阿姆斯特丹 | NLD #4'
+  - '🇳🇱 荷兰 阿姆斯特丹 | NLD #5'
   - 🇪🇸 西班牙 | ESP
   - 🇬🇧 英国 | GBR
   - '🇬🇧 英国 | GBR #2'
+  - '🇬🇧 英国 | GBR #3'
   - '🇮🇹 意大利 | ITA #1'
   - '🇮🇹 意大利 | ITA #6'
   - '🇮🇹 意大利 | ITA #7'
@@ -490,6 +595,8 @@ proxy-groups:
   - '🇺🇸 美国 | USA #4'
   - '🇺🇸 美国 | USA #5'
   - '🇺🇸 美国 | USA #6'
+  - '🇺🇸 美国 | USA #7'
+  - '🇺🇸 美国 | USA #8'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
