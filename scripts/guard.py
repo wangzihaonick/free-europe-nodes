@@ -190,6 +190,7 @@ def repo_publish_files():
         os.path.join(ROOT, "clash.yaml"),
         os.path.join(ROOT, "README.md"),
         os.path.join(ROOT, "sources.json"),
+        os.path.join(ROOT, "legacy.yaml"),
         os.path.join(ROOT, ".github", "workflows", "update.yml"),
     ]
     sdir = os.path.join(ROOT, "scripts")
