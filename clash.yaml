@@ -1,5 +1,5 @@
-# free-europe-nodes | 自动生成 2026-12-16 11:09 UTC
-# 节点数: 50 | 排除 openvpn / reality / 中国大陆 / 中东 | mihomo 实测延迟 <= 5000ms | 分组: 🇪🇺 欧洲组:31 / 🇭🇰 香港组:1 / 🇯🇵 日本组:4 / 🇹🇼 台湾组:2 / 🇺🇸 美国组:8 / 🌐 其他组:4
+# free-europe-nodes | 自动生成 2026-12-16 11:28 UTC
+# 节点数: 50 | 排除 openvpn / reality / 中国大陆 / 中东 | mihomo 实测延迟 <= 5000ms | 分组: 🇪🇺 欧洲组:32 / 🇭🇰 香港组:1 / 🇯🇵 日本组:4 / 🇹🇼 台湾组:2 / 🇺🇸 美国组:7 / 🌐 其他组:4
 # 配置链接固定不变
 mixed-port: 7890
 allow-lan: false
@@ -78,7 +78,7 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #6'
+  name: 🇮🇹 意大利 米兰 | ITA
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.27
@@ -86,14 +86,14 @@ proxies:
   udp: true
   delay: 1580
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #7'
+  name: '🇮🇹 意大利 米兰 | ITA #2'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.45
   type: ss
   udp: true
   delay: 575
-- name: '🇮🇹 意大利 | ITA #8'
+- name: '🇮🇹 意大利 米兰 | ITA #3'
   server: 202.50.253.18
   port: 19999
   type: ss
@@ -101,7 +101,7 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   delay: 607
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #9'
+  name: '🇮🇹 意大利 米兰 | ITA #4'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.99
@@ -109,7 +109,7 @@ proxies:
   udp: true
   delay: 1876
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #10'
+  name: '🇮🇹 意大利 米兰 | ITA #5'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.72
@@ -117,7 +117,7 @@ proxies:
   udp: true
   delay: 574
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #11'
+  name: '🇮🇹 意大利 米兰 | ITA #6'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.81
@@ -125,7 +125,7 @@ proxies:
   udp: true
   delay: 2218
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #12'
+  name: '🇮🇹 意大利 米兰 | ITA #7'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.36
@@ -133,14 +133,42 @@ proxies:
   udp: true
   delay: 573
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #13'
+  name: '🇮🇹 意大利 米兰 | ITA #8'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.90
   type: ss
   udp: true
   delay: 567
-- name: 🇩🇪 德国 | DEU
+- name: 🇧🇪 比利时 | BEL
+  type: vless
+  network: ws
+  server: OV-Germany1.09vpn.com
+  port: 80
+  uuid: 7d74eae4-8a06-4306-a923-ad686f30bf26
+  skip-cert-verify: false
+  udp: true
+  encryption: none
+  xudp: true
+  packet-encoding: xudp
+  ws-opts:
+    headers:
+      Host: OV-Germany1.09vpn.com
+    path: /vless/
+- name: 🇫🇷 法国 | FRA
+  type: vless
+  network: ws
+  server: SC-TheNetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  skip-cert-verify: false
+  tls: false
+  encryption: none
+  ws-opts:
+    headers:
+      Host: SC-TheNetherlands1.09vpn.com
+    path: /vless/
+- name: '🇩🇪 德国 | DEU #3'
   password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
   port: 20003
   server: sclass-c2.catcat321.com
@@ -148,7 +176,7 @@ proxies:
   sni: hk.catxstar.com
   type: trojan
   udp: true
-- name: '🇩🇪 德国 | DEU #2'
+- name: 🇩🇪 德国 | DEU
   server: sclass-c2.catcat321.com
   port: 20003
   type: trojan
@@ -173,60 +201,54 @@ proxies:
   port: 443
   server: 141.98.101.179
   type: ss
-- cipher: aes-128-gcm
-  name: '🇬🇧 英国 | GBR #3'
-  password: shadowsocks
-  port: 443
-  server: 141.98.101.178
-  type: ss
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #14'
+  name: '🇮🇹 意大利 | ITA #1'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.63
   type: ss
   udp: true
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #15'
+  name: '🇮🇹 意大利 | ITA #6'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.27
   type: ss
   udp: true
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #16'
+  name: '🇮🇹 意大利 | ITA #7'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.72
   type: ss
   udp: true
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #17'
+  name: '🇮🇹 意大利 | ITA #8'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.36
   type: ss
   udp: true
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #18'
+  name: '🇮🇹 意大利 | ITA #9'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.81
   type: ss
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #19'
+  name: '🇮🇹 意大利 | ITA #10'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.99
   type: ss
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #20'
+  name: '🇮🇹 意大利 | ITA #11'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.45
   type: ss
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #21'
+  name: '🇮🇹 意大利 | ITA #12'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.54
@@ -276,18 +298,18 @@ proxies:
   skip-cert-verify: true
   delay: 292
 - cipher: aes-256-gcm
-  name: '🇯🇵 日本 | JPN #2'
+  name: '🇯🇵 日本 | JPN #1'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 163.8.44.9
   type: ss
-- name: '🇯🇵 日本 | JPN #3'
+- name: '🇯🇵 日本 | JPN #2'
   server: 84.247.155.196
   port: 80
   type: ss
   cipher: aes-256-gcm
   password: 3eOFeNssde7PYYMv
-- name: '🇯🇵 日本 | JPN #4'
+- name: '🇯🇵 日本 | JPN #3'
   server: 84.247.155.196
   port: 443
   type: ss
@@ -310,7 +332,7 @@ proxies:
   sni: zhilegelian444.bpca2026.top
   skip-cert-verify: true
   udp: true
-- name: 🇺🇸 美国 | USA
+- name: 🇺🇸 美国 洛杉矶 | USA
   server: 172.236.252.162
   type: vmess
   country: 🇺🇸US
@@ -323,7 +345,7 @@ proxies:
   h2-opts: {}
   skip-cert-verify: true
   delay: 1426
-- name: '🇺🇸 美国 | USA #2'
+- name: 🇺🇸 美国 | USA
   type: vmess
   network: tcp
   server: 172.236.252.162
@@ -333,20 +355,7 @@ proxies:
   alterId: 0
   cipher: auto
   delay: 1426
-- name: '🇺🇸 美国 | USA #3'
-  type: vless
-  network: ws
-  server: ov-france1.09vpn.com
-  port: 80
-  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
-  skip-cert-verify: false
-  tls: false
-  encryption: none
-  ws-opts:
-    headers:
-      Host: ov-france1.09vpn.com
-    path: /vless/
-- name: '🇺🇸 美国 | USA #4'
+- name: '🇺🇸 美国 | USA #2'
   network: ws
   password: SvCfTrojanbcdd0a945ddc
   port: 443
@@ -359,25 +368,25 @@ proxies:
     headers:
       Host: proxy.csctvawtfagent.com
     path: /trojan-cf
-- name: '🇺🇸 美国 | USA #5'
+- name: '🇺🇸 美国 | USA #3'
   server: 15.204.247.244
   port: 443
   type: ss
   cipher: aes-256-gcm
   password: pKEW8JPByTVTLtM
-- name: '🇺🇸 美国 | USA #6'
+- name: '🇺🇸 美国 | USA #4'
   server: 173.244.56.6
   port: 443
   type: ss
   cipher: aes-128-gcm
   password: shadowsocks
-- name: '🇺🇸 美国 | USA #7'
+- name: '🇺🇸 美国 | USA #5'
   server: 173.244.56.9
   port: 443
   type: ss
   cipher: aes-128-gcm
   password: shadowsocks
-- name: '🇺🇸 美国 | USA #8'
+- name: '🇺🇸 美国 | USA #6'
   server: 198.98.53.130
   port: 443
   type: ss
@@ -416,6 +425,22 @@ proxy-groups:
   - '🇮🇹 意大利 | ITA #3'
   - '🇮🇹 意大利 | ITA #4'
   - '🇮🇹 意大利 | ITA #5'
+  - 🇮🇹 意大利 米兰 | ITA
+  - '🇮🇹 意大利 米兰 | ITA #2'
+  - '🇮🇹 意大利 米兰 | ITA #3'
+  - '🇮🇹 意大利 米兰 | ITA #4'
+  - '🇮🇹 意大利 米兰 | ITA #5'
+  - '🇮🇹 意大利 米兰 | ITA #6'
+  - '🇮🇹 意大利 米兰 | ITA #7'
+  - '🇮🇹 意大利 米兰 | ITA #8'
+  - 🇧🇪 比利时 | BEL
+  - 🇫🇷 法国 | FRA
+  - '🇩🇪 德国 | DEU #3'
+  - 🇩🇪 德国 | DEU
+  - 🇪🇸 西班牙 | ESP
+  - 🇬🇧 英国 | GBR
+  - '🇬🇧 英国 | GBR #2'
+  - '🇮🇹 意大利 | ITA #1'
   - '🇮🇹 意大利 | ITA #6'
   - '🇮🇹 意大利 | ITA #7'
   - '🇮🇹 意大利 | ITA #8'
@@ -423,21 +448,6 @@ proxy-groups:
   - '🇮🇹 意大利 | ITA #10'
   - '🇮🇹 意大利 | ITA #11'
   - '🇮🇹 意大利 | ITA #12'
-  - '🇮🇹 意大利 | ITA #13'
-  - 🇩🇪 德国 | DEU
-  - '🇩🇪 德国 | DEU #2'
-  - 🇪🇸 西班牙 | ESP
-  - 🇬🇧 英国 | GBR
-  - '🇬🇧 英国 | GBR #2'
-  - '🇬🇧 英国 | GBR #3'
-  - '🇮🇹 意大利 | ITA #14'
-  - '🇮🇹 意大利 | ITA #15'
-  - '🇮🇹 意大利 | ITA #16'
-  - '🇮🇹 意大利 | ITA #17'
-  - '🇮🇹 意大利 | ITA #18'
-  - '🇮🇹 意大利 | ITA #19'
-  - '🇮🇹 意大利 | ITA #20'
-  - '🇮🇹 意大利 | ITA #21'
   - 🇳🇱 荷兰 | NLD
   - '🇳🇱 荷兰 | NLD #2'
   - '🇳🇱 荷兰 | NLD #3'
@@ -456,9 +466,9 @@ proxy-groups:
   type: url-test
   proxies:
   - 🇯🇵 日本 | JPN
+  - '🇯🇵 日本 | JPN #1'
   - '🇯🇵 日本 | JPN #2'
   - '🇯🇵 日本 | JPN #3'
-  - '🇯🇵 日本 | JPN #4'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -473,14 +483,13 @@ proxy-groups:
 - name: 🇺🇸 美国组
   type: url-test
   proxies:
+  - 🇺🇸 美国 洛杉矶 | USA
   - 🇺🇸 美国 | USA
   - '🇺🇸 美国 | USA #2'
   - '🇺🇸 美国 | USA #3'
   - '🇺🇸 美国 | USA #4'
   - '🇺🇸 美国 | USA #5'
   - '🇺🇸 美国 | USA #6'
-  - '🇺🇸 美国 | USA #7'
-  - '🇺🇸 美国 | USA #8'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
