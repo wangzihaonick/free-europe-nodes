@@ -19,9 +19,14 @@ if HERE not in sys.path:
 import update  # noqa: E402
 import guard  # noqa: E402
 
-# 统一命名格式：国旗(2 个区域指示符)或 🌐 + 空格 + 中文地区 + 可选城市 + " | " + ISO alpha-3 + 可选 " #N"
+# 短命名格式：[前缀测速标签] 国旗(2 个区域指示符)或 🌐 + 空格 + 中文地区 + 可选城市 + 可选 " #N"
+# 测速备注由 speedtest.py 加在名字前缀：【还行】/【一般】/【差】（兼容旧标签【快】与旧后缀标签）
+# 置顶提示虚拟节点（speedtest.py 写入）豁免命名规则
+ADVISORY_NAME = "提示：免费节点，快慢不代表当前速度"
 NAMING_RE = re.compile(
-    r"^(?:[\U0001F1E6-\U0001F1FF]{2}|\U0001F310) [^\s|]+(?: [^\s|]+)? \| [A-Z]{3}(?: #\d+)?$"
+    r"^(?:【还行】|【快】|【一般】|【差】)?"
+    r"(?:[\U0001F1E6-\U0001F1FF]{2}|\U0001F310) [^\s#]+(?: [^\s#]+)?(?: #\d+)?"
+    r"(?: (?:【还行】|【快】|【一般】|【差】|⚡|🚶|🐢|🐌|❌|快|普通|低质量|差|不可用))?$"
 )
 
 
@@ -61,7 +66,7 @@ def main():
         name = str(p.get("name") or "").strip()
         if not name:
             errs.append(f"proxies[{i}] 缺 name")
-        elif not NAMING_RE.match(name):
+        elif name != ADVISORY_NAME and not NAMING_RE.match(name):
             errs.append(f"节点名不符合统一格式: {name}")
         names.append(name)
         ptype = str(p.get("type") or "").lower()
