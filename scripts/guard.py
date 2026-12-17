@@ -188,6 +188,7 @@ def scan_file(path, clash_mode=None):
 def repo_publish_files():
     files = [
         os.path.join(ROOT, "clash.yaml"),
+        os.path.join(ROOT, "clash-pre.yaml"),
         os.path.join(ROOT, "README.md"),
         os.path.join(ROOT, "sources.json"),
         os.path.join(ROOT, "legacy.yaml"),
