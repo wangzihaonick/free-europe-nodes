@@ -10,7 +10,7 @@
 - 抓取源顺序：先走本机代理（LOCAL_PROXY，默认 127.0.0.1:7890）→ ghfast.top 加速镜像 → 直连 raw（jsDelivr 最后兜底）
 - 用 mihomo 内核真实发起 generate_204 请求测延迟，低质量/超时节点全部丢弃
 - 分组：欧洲 / 香港 / 日本 / 台湾 / 美国 / 其他 + 总出口
-- 所有节点名统一为「国旗 + 中文地区 + | + ISO alpha-3」（如 🇧🇪 比利时 | BEL），重名追加 #2/#3，未知地区标 🌐 未知地区 | UNK
+- 所有节点名统一为短名「国旗 + 中文地区（+ 城市）」（如 🇧🇪 比利时、🇯🇵 日本 东京），重名追加 #2/#3，未知地区标 🌐 未知地区；速度标签由 speedtest.py 加在名字最前面（如 【还行】🇧🇪 比利时）
 - 不内嵌任何个人 FlClash 配置或 secret
 - 任一源失败不影响其他源；节点全空时非 0 退出，避免发布空配置
 """
@@ -266,17 +266,31 @@ _DISPLAY_PRIORITY = sorted(set(CN_ALIAS.values()), key=len, reverse=True)
 def _country_code_from(p):
     """从节点名/国家字段识别 ISO alpha-2 国家或地区码，识别不出返回 None。"""
     name = str(p.get("name") or "")
+    # 中文地区/国名（香港/台湾/澳门优先，避免被「中国」或 🇨🇳/CN 代码抢先，
+    # 如源里名为「🇨🇳 香港 xxx」时 filter 按 HK 豁免但重命名被 CN 抢先成「🇨🇳 中国」）
+    low = name.lower()
+    # 香港/台湾优先识别（与 classify_region 的判定口径保持一致），避免源里名为
+    # 「🇨🇳 香港」「🇨🇳 Hong Kong」「港…」等节点被 CN 代码抢成「🇨🇳 中国 | CHN」
+    if any(w in name for w in ("香港", "港")) or any(w in low for w in ("hong kong", "hongkong", "hkg")):
+        return "HK"
+    if any(w in name for w in ("台湾", "台灣", "台北", "新北", "台中", "高雄")) or any(w in low for w in ("taiwan", "taipei", "twn")):
+        return "TW"
+    for special, code in (("澳门", "MO"), ("澳門", "MO")):
+        if special in name:
+            return code
     codes = flag_to_codes(name) | set(CODE_TOKEN_RE.findall(name))
     country = str(p.get("country") or "").strip().upper()
     if country:
         codes.add(country)
+    # 同节点同时带 CN 与 HK/TW 代码时（如「🇨🇳 HK-01」），按 classify_region 口径优先 HK/TW，
+    # 否则会重命名成「🇨🇳 中国 | CHN」并被 selfcheck 判为残留大陆节点
+    if "HK" in codes:
+        return "HK"
+    if "TW" in codes:
+        return "TW"
     for code in sorted(codes):
         if code in COUNTRY_CN:
             return "GB" if code == "UK" else code
-    # 中文地区/国名（香港/台湾/澳门优先，避免被「中国」抢先）
-    for special, code in (("香港", "HK"), ("台湾", "TW"), ("台灣", "TW"), ("澳门", "MO"), ("澳門", "MO")):
-        if special in name:
-            return code
     for label in _DISPLAY_PRIORITY:
         if len(label) >= 2 and label in name:
             code = _CODE_BY_CN.get(label)
@@ -343,18 +357,17 @@ def _city_from_name(name, cn=None):
 
 
 def readable_name(p, used):
-    """统一命名: 国旗 + 中文地区（+ 城市，若源里有）+ " | " + ISO alpha-3（如 🇮🇹 意大利 米兰 | ITA）。
+    """统一命名（短名，方便手机端显示）: 国旗 + 中文地区（+ 城市，若源里有），如 🇮🇹 意大利 米兰；不再带 " | XXX" 后缀代码。
     原名已符合该规范的保留原名；不符合的按规范改写。
-    同一名字多个节点按出现顺序追加 #2/#3；识别不出地区统一为 🌐 未知地区 | UNK。"""
+    同一名字多个节点按出现顺序追加 #2/#3；识别不出地区统一为 🌐 未知地区。"""
     code = _country_code_from(p)
     orig = str(p.get("name") or "").strip()
     if code:
         cn = COUNTRY_CN.get(code) or code
-        a3 = ALPHA3.get(code) or code.ljust(3, "X")
         city = _city_from_name(orig, cn)
-        base = f"{_flag_of(code)} {cn} {city} | {a3}" if city else f"{_flag_of(code)} {cn} | {a3}"
+        base = f"{_flag_of(code)} {cn} {city}" if city else f"{_flag_of(code)} {cn}"
     else:
-        base = "🌐 未知地区 | UNK"
+        base = "🌐 未知地区"
     if orig and re.fullmatch(re.escape(base) + r"(?: #\d+)?", orig):
         final = orig
     else:
@@ -428,6 +441,14 @@ def mirror_urls(url):
 
 
 def fetch(url, timeout=30):
+    # 本地文件源（如私有仓库内的 legacy.yaml，不同步到公开仓库）：非 http(s) 视为相对仓库根目录的路径
+    raw_url = str(url or "").strip()
+    if not re.match(r"^https?://", raw_url):
+        path = raw_url[len("file://"):] if raw_url.startswith("file://") else raw_url
+        if not os.path.isabs(path):
+            path = os.path.join(ROOT, path)
+        with open(path, encoding="utf8", errors="ignore") as fh:
+            return fh.read()
     req_headers = {"User-Agent": "free-europe-nodes/1.0"}
     local_proxy = os.environ.get("LOCAL_PROXY", "http://127.0.0.1:7890")
     # 尝试顺序：代理 + raw → ghfast.top 加速镜像（直连）→ 直连 raw → jsDelivr 兜底
@@ -687,6 +708,8 @@ def main():
     ap.add_argument("--max-per-group", type=int, default=50, help="每个分组最多保留的最佳节点数")
     ap.add_argument("--workers", type=int, default=64, help="并发测速线程数")
     ap.add_argument("--no-proxy-test", action="store_true", help="跳过 mihomo 实测（仅调试用）")
+    ap.add_argument("--out", default=OUT, help="输出配置路径（默认仓库根目录 clash.yaml）")
+    ap.add_argument("--pre", action="store_true", help="预处理版输出（云端收集阶段，头部标注尚未本地测速）")
     args = ap.parse_args()
     load_local_env()
 
@@ -921,6 +944,10 @@ def main():
         f"# 节点数: {len(selected)} | 排除 openvpn / reality / 中国大陆 / 中东 | mihomo 实测延迟 <= {args.max_delay}ms | 分组: {group_summary}\n"
         f"# 配置链接固定不变\n"
     )
+    if args.pre:
+        header += (
+            "# 阶段: 云端收集预处理版(clash-pre)，未做本地下载测速；速度标签与超时剔除由本机 18:05 流程生成正式 clash.yaml\n"
+        )
     body = yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=4096)
     full_text = header + body
 
@@ -933,10 +960,11 @@ def main():
         print(f"[FAIL] 生成结果含 {len(leak)} 项敏感信息，拒绝写入 {OUT}")
         return 1
 
-    with open(OUT, "w", encoding="utf8") as f:
+    out_path = os.path.abspath(args.out)
+    with open(out_path, "w", encoding="utf8") as f:
         f.write(full_text)
     print(
-        f"[OK] clash.yaml 已生成 | 节点 {len(selected)} | 原始 {raw_total} | 候选 {cand_total} | {group_summary}"
+        f"[OK] {os.path.basename(out_path)} 已生成 | 节点 {len(selected)} | 原始 {raw_total} | 候选 {cand_total} | {group_summary}"
     )
     return 0
 
