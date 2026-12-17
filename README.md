@@ -1,21 +1,6 @@
 # 免费节点（仓库名沿用 free-europe-nodes，链接固定不变）
 
-每天自动从公开源抓取免费节点（全地区），去重、过滤 reality/openvpn，经 mihomo 内核**真实代理请求测速**后只保留高质量节点，生成 Clash/Mihomo 可用的 `clash.yaml`。**订阅链接固定不变，每天内容自动更新。**
-
-## 订阅链接（固定不变）
-
-- GitHub raw：
-  `https://raw.githubusercontent.com/wangzihaonick/free-europe-nodes/main/clash.yaml`
-- jsDelivr 加速镜像：
-  `https://cdn.jsdelivr.net/gh/wangzihaonick/free-europe-nodes@main/clash.yaml`
-
-FlClash 里「订阅」添加任意一个即可。两个链接指向同一个仓库文件，内容一致；国内直连 raw 不稳时用 jsDelivr（CDN 缓存可能延迟几小时）。
-
-## 自动更新
-
-- 本地兜底：WorkBuddy 定时任务每天 04:10 执行 `scripts/daily_update.sh`
-- `.github/workflows/update.yml`：每天 UTC 20:00（北京时间次日 04:00）自动运行（当前 GitHub 账户 Actions 被禁用，恢复后可用）
-- 流程：抓取 `sources.json` 公开源（顺序：**先走本机代理 127.0.0.1:7890 → ghfast.top 加速镜像 → 直连 raw**，jsDelivr 最后兜底）→ 过滤无效节点/openvpn/reality/中国大陆/中东 → 去重 → mihomo 实测延迟（`generate_204`，只保留 ≤5000ms；香港/台湾若存活不足 3 个，按实测延迟用超阈值有响应的节点补齐到 3 个）→ 按地区分组 → 覆盖 `clash.yaml`
+每天自动从公开源抓取免费节点（全地区），去重、过滤 reality/openvpn，经 mihomo 内核**真实代理请求测速**后只保留高质量节点，生成 Clash/Mihomo 可用的 `clash.yaml`。
 
 ## 分组
 
@@ -31,11 +16,22 @@ FlClash 里「订阅」添加任意一个即可。两个链接指向同一个仓
 
 每组最多保留延迟最低的 50 个节点。
 
-## 节点命名
+## 测速备注
 
-所有节点名统一为「国旗 + 中文地区 + 可选城市（源里有就带） + ` | ` + ISO alpha-3 代码」，例如 `🇧🇪 比利时 | BEL`、`🇮🇹 意大利 米兰 | ITA`、`🇯🇵 日本 东京 | JPN`、`🇭🇰 香港 | HKG`。
-**源里原名已符合该规范的保留不改**，不符合的才按规范改写；识别不出地区的统一标 `🌐 未知地区 | UNK`。
-同一地区有多个节点时按顺序追加 ` #2`、` #3`…；识别不出地区的统一标 `🌐 未知地区 | UNK`。不再沿用源里五花八门的原始名称。
+每天生成配置后跑 `scripts/speedtest.py`（并发 5，2 轮，每轮单节点下载 4MB，临时 mihomo 逐节点走独立 listener），**不删节点、只改节点名后缀备注**：
+
+| 备注 | 判定（两轮结果） |
+|---|---|
+| `【快】` | 两轮均 ≥ 12 Mbps |
+| `【一般】` | 其余（中等、一快一慢等） |
+| `【差】` | 两轮都无数据，或最高 < 3 Mbps |
+
+每个节点必带且只带这三个标签之一，无 emoji。
+
+- 节点与各分组内均按速度排序：`【快】` → `【一般】` → `【差】`，同档按两轮均值 Mbps 从高到低
+- `clash.yaml` 第一个节点固定为提示占位 `提示：免费节点，快慢不代表当前速度`（虚拟节点不可连接），各分区组内也排第一
+
+明细（每轮 Mbps、延迟、均值）写入本地 `logs/speedtest-YYYY-MM-DD.json`（不上传）。
 
 ## 隐私与密钥防护
 
