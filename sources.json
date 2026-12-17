@@ -18,9 +18,5 @@
   {
     "name": "anaer",
     "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-  },
-  {
-    "name": "legacy-agg",
-    "url": "https://raw.githubusercontent.com/wangzihaonick/free-europe-nodes/main/legacy.yaml"
   }
 ]
