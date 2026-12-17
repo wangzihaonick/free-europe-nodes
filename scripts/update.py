@@ -738,6 +738,7 @@ def main():
         if fetch_exc is not None:
             print(f"[WARN] {name}: 抓取/解析失败: {fetch_exc}")
             continue
+        is_legacy = (not re.match(r"^https?://", str(src.get("url") or "").strip())) or name == "legacy-agg"
         raw_total += len(proxies)
         kept = []
         for p in proxies:
@@ -765,8 +766,10 @@ def main():
             seen_names.add(final)
             q = dict(p)
             q["name"] = final
+            if is_legacy:
+                q["_legacy"] = True
             kept.append(q)
-        print(f"[INFO] {name}: proxies={len(proxies)} kept={len(kept)}")
+        print(f"[INFO] {name}: proxies={len(proxies)} kept={len(kept)}" + (" (legacy 源: 跳过云端延迟筛选，交给本地测速)" if is_legacy else ""))
         all_nodes.extend(kept)
 
     if not all_nodes:
@@ -790,6 +793,13 @@ def main():
         alive = []
         alive_names = set()
         for p in proxies:
+            if p.get("_legacy"):
+                # legacy 本地源不做云端延迟筛选（云端 runner 侧不可达但本机可用），由本地测速决定去留
+                q = dict(p)
+                q["_delay"] = 0
+                alive.append(q)
+                alive_names.add(str(p["name"]))
+                continue
             d = delays.get(str(p["name"]))
             if d is not None and d <= args.max_delay:
                 q = dict(p)
@@ -848,6 +858,7 @@ def main():
         buckets[k] = [dict(p) for p in items]
         for p in buckets[k]:
             p.pop("_delay", None)
+            p.pop("_legacy", None)
         selected.extend(buckets[k])
         print(f"[INFO] {REGION_GROUPS[k]}: 候选 {cond_total} -> 保留 {len(items)}")
 
