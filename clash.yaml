@@ -1,7 +1,7 @@
-# free-europe-nodes | 自动生成 2026-12-17 06:45 UTC
-# 节点数: 86 | 排除 openvpn / reality / 中国大陆 / 中东 | mihomo 实测延迟 <= 5000ms | 分组: 🇪🇺 欧洲组:49 / 🇭🇰 香港组:1 / 🇯🇵 日本组:1 / 🇹🇼 台湾组:4 / 🇺🇸 美国组:6 / 🌐 其他组:25
+# free-europe-nodes | 自动生成 2026-12-17 06:57 UTC
+# 节点数: 87 | 排除 openvpn / reality / 中国大陆 / 中东 | mihomo 实测延迟 <= 5000ms | 分组: 🇪🇺 欧洲组:49 / 🇭🇰 香港组:1 / 🇯🇵 日本组:1 / 🇹🇼 台湾组:4 / 🇺🇸 美国组:6 / 🌐 其他组:26
 # 配置链接固定不变
-# 测速备注(两轮下载测速): ⚡快(两轮>=12Mbps) / 🚶普通(一快一慢) / 🐢低质量(<3Mbps) / 🐌差(<1Mbps) / ❌不可用(两轮无数据)；无标记为中等
+# 测速备注(两轮下载测速): 【快】两轮>=12Mbps / 【差】两轮无数据或最高<3Mbps / 【一般】其余
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -48,43 +48,43 @@ dns:
   - geosite:cn
   - geosite:private
 proxies:
-- name: 🇮🇹 意大利 | ITA
+- name: 🇮🇹 意大利 | ITA 【一般】
   server: 202.50.253.119
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '🇮🇹 意大利 | ITA #2'
+- name: '🇮🇹 意大利 | ITA #2 【一般】'
   server: 202.50.253.18
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '🇮🇹 意大利 | ITA #3'
+- name: '🇮🇹 意大利 | ITA #3 【差】'
   server: 202.50.253.27
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '🇮🇹 意大利 | ITA #4'
+- name: '🇮🇹 意大利 | ITA #4 【一般】'
   server: 202.50.253.36
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '🇮🇹 意大利 | ITA #5'
+- name: '🇮🇹 意大利 | ITA #5 【一般】'
   server: 202.50.253.45
   port: 2999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '🇮🇹 意大利 | ITA #6'
+- name: '🇮🇹 意大利 | ITA #6 【一般】'
   server: 202.50.253.63
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇺🇦 乌克兰 | UKR ⚡
+- name: 🇺🇦 乌克兰 | UKR 【快】
   type: vmess
   network: tcp
   server: 178.93.212.132
@@ -94,7 +94,7 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
-- name: '🇺🇦 乌克兰 | UKR #2 ⚡'
+- name: '🇺🇦 乌克兰 | UKR #2 【快】'
   type: vmess
   network: tcp
   server: 178.93.212.51
@@ -104,7 +104,7 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
-- name: '🇺🇦 乌克兰 | UKR #3 ⚡'
+- name: '🇺🇦 乌克兰 | UKR #3 【快】'
   type: vmess
   network: tcp
   server: 178.93.212.80
@@ -114,7 +114,7 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
-- name: '🇺🇦 乌克兰 | UKR #4 ⚡'
+- name: '🇺🇦 乌克兰 | UKR #4 【快】'
   type: vmess
   network: tcp
   server: 178.93.212.98
@@ -124,26 +124,26 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
-- name: 🇩🇪 德国 法兰克福 | DEU
+- name: 🇩🇪 德国 法兰克福 | DEU 【一般】
   server: 158.173.154.5
   port: 9002
   type: http
   tls: true
   skip-cert-verify: true
-- name: '🇩🇪 德国 法兰克福 | DEU #2 ⚡'
+- name: '🇩🇪 德国 法兰克福 | DEU #2 【一般】'
   server: 158.173.154.1
   port: 9002
   type: http
   tls: true
   skip-cert-verify: true
-- name: 🇩🇪 德国 纽伦堡 | DEU
+- name: 🇩🇪 德国 纽伦堡 | DEU 【差】
   server: 213.109.163.119
   port: 443
   type: http
   tls: true
   skip-cert-verify: true
 - cipher: aes-256-gcm
-  name: 🇮🇹 意大利 米兰 | ITA 🐌
+  name: 🇮🇹 意大利 米兰 | ITA 【一般】
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.27
@@ -151,7 +151,7 @@ proxies:
   udp: true
   delay: 604
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 米兰 | ITA #2'
+  name: '🇮🇹 意大利 米兰 | ITA #2 【一般】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.45
@@ -159,7 +159,7 @@ proxies:
   udp: true
   delay: 573
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 米兰 | ITA #3'
+  name: '🇮🇹 意大利 米兰 | ITA #3 【一般】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.36
@@ -167,14 +167,14 @@ proxies:
   udp: true
   delay: 606
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 米兰 | ITA #4'
+  name: '🇮🇹 意大利 米兰 | ITA #4 【差】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.90
   type: ss
   udp: true
   delay: 594
-- name: '🇮🇹 意大利 米兰 | ITA #5'
+- name: '🇮🇹 意大利 米兰 | ITA #5 【一般】'
   server: 202.50.253.54
   port: 19999
   type: ss
@@ -182,55 +182,55 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
   delay: 617
-- name: '🇮🇹 意大利 米兰 | ITA #6'
+- name: '🇮🇹 意大利 米兰 | ITA #6 【一般】'
   server: 202.50.253.45
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '🇮🇹 意大利 米兰 | ITA #7'
+- name: '🇮🇹 意大利 米兰 | ITA #7 【一般】'
   server: 202.50.253.54
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '🇮🇹 意大利 米兰 | ITA #8'
+- name: '🇮🇹 意大利 米兰 | ITA #8 【一般】'
   server: 202.50.253.72
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '🇮🇹 意大利 米兰 | ITA #9'
+- name: '🇮🇹 意大利 米兰 | ITA #9 【一般】'
   server: 202.50.253.81
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '🇮🇹 意大利 米兰 | ITA #10'
+- name: '🇮🇹 意大利 米兰 | ITA #10 【差】'
   server: 202.50.253.27
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '🇮🇹 意大利 米兰 | ITA #11 🐌'
+- name: '🇮🇹 意大利 米兰 | ITA #11 【一般】'
   server: 202.50.253.90
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇳🇱 荷兰 哈勒姆 | NLD ⚡
+- name: 🇳🇱 荷兰 哈勒姆 | NLD 【一般】
   server: 51.159.225.197
   port: 19362
   type: http
   tls: true
   skip-cert-verify: true
-- name: '🇳🇱 荷兰 哈勒姆 | NLD #2 🐢'
+- name: '🇳🇱 荷兰 哈勒姆 | NLD #2 【一般】'
   server: 51.159.225.196
   port: 23856
   type: http
@@ -238,33 +238,33 @@ proxies:
   password: 'null'
   tls: true
   skip-cert-verify: true
-- name: 🇳🇱 荷兰 阿姆斯特丹 | NLD 🚶
+- name: 🇳🇱 荷兰 阿姆斯特丹 | NLD 【快】
   server: 84.17.47.124
   port: 9002
   type: http
   tls: true
   skip-cert-verify: true
-- name: '🇳🇱 荷兰 阿姆斯特丹 | NLD #2'
+- name: '🇳🇱 荷兰 阿姆斯特丹 | NLD #2 【差】'
   server: 84.17.47.148
   port: 9002
   type: http
   password: None
   tls: true
   skip-cert-verify: true
-- name: '🇳🇱 荷兰 阿姆斯特丹 | NLD #3 ⚡'
+- name: '🇳🇱 荷兰 阿姆斯特丹 | NLD #3 【一般】'
   server: 84.17.47.125
   port: 9002
   type: http
   tls: true
   skip-cert-verify: true
-- name: '🇳🇱 荷兰 阿姆斯特丹 | NLD #4 ⚡'
+- name: '🇳🇱 荷兰 阿姆斯特丹 | NLD #4 【一般】'
   server: 84.17.47.123
   port: 9002
   type: http
   password: None
   tls: true
   skip-cert-verify: true
-- name: '🇳🇱 荷兰 阿姆斯特丹 | NLD #5 ⚡'
+- name: '🇳🇱 荷兰 阿姆斯特丹 | NLD #5 【快】'
   server: 84.17.47.149
   port: 9002
   type: http
@@ -272,14 +272,14 @@ proxies:
   tls: true
   skip-cert-verify: true
 - cipher: aes-256-gcm
-  name: '🇩🇪 德国 | DEU #3 🐢'
+  name: '🇩🇪 德国 | DEU #3 【差】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.242.31.162
   type: ss
 - alterId: 0
   cipher: auto
-  name: 🇩🇪 德国 | DEU 🐢
+  name: 🇩🇪 德国 | DEU 【一般】
   port: 11371
   server: 64.204.147.96
   servername: xmfhlpy.com
@@ -287,13 +287,13 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '🇩🇪 德国 | DEU #2'
+- name: '🇩🇪 德国 | DEU #2 【差】'
   server: 151.242.31.171
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '🇩🇪 德国 | DEU #4 🐢'
+- name: '🇩🇪 德国 | DEU #4 【差】'
   network: tcp
   password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
   port: 20003
@@ -302,7 +302,7 @@ proxies:
   type: trojan
 - alterId: 0
   cipher: auto
-  name: 🇪🇸 西班牙 | ESP ⚡
+  name: 🇪🇸 西班牙 | ESP 【快】
   port: 11371
   server: 151.247.78.24
   servername: xmfhlpy.com
@@ -311,14 +311,14 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
-  name: '🇪🇸 西班牙 | ESP #2'
+  name: '🇪🇸 西班牙 | ESP #2 【一般】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.81
   type: ss
 - alterId: 0
   cipher: auto
-  name: 🇫🇷 法国 | FRA
+  name: 🇫🇷 法国 | FRA 【差】
   port: 1270
   server: 172.99.189.60
   servername: xmfhlpy.com
@@ -328,7 +328,7 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: 🇬🇧 英国 | GBR
+  name: 🇬🇧 英国 | GBR 【一般】
   port: 11371
   server: 87.82.61.24
   servername: xmfhlpy.com
@@ -337,58 +337,58 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #1'
+  name: '🇮🇹 意大利 | ITA #1 【一般】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.63
   type: ss
   udp: true
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #7'
+  name: '🇮🇹 意大利 | ITA #7 【一般】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.36
   type: ss
   udp: true
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #8'
+  name: '🇮🇹 意大利 | ITA #8 【一般】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.72
   type: ss
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #9'
+  name: '🇮🇹 意大利 | ITA #9 【一般】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.81
   type: ss
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #10'
+  name: '🇮🇹 意大利 | ITA #10 【一般】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.90
   type: ss
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #11'
+  name: '🇮🇹 意大利 | ITA #11 【一般】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.45
   type: ss
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #12 🐌'
+  name: '🇮🇹 意大利 | ITA #12 【差】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 2999
   server: 202.50.253.27
   type: ss
 - cipher: aes-256-gcm
-  name: '🇮🇹 意大利 | ITA #13'
+  name: '🇮🇹 意大利 | ITA #13 【一般】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.54
   type: ss
 - alterId: 0
   cipher: auto
-  name: 🇵🇹 葡萄牙 | PRT
+  name: 🇵🇹 葡萄牙 | PRT 【一般】
   port: 1270
   server: 185.222.203.8
   servername: xmfhlpy.com
@@ -398,7 +398,7 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: 🇸🇰 斯洛伐克 | SVK ⚡
+  name: 🇸🇰 斯洛伐克 | SVK 【快】
   port: 1270
   server: 217.79.119.67
   servername: xmfhlpy.com
@@ -406,7 +406,7 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: 🇭🇰 香港 | HKG
+- name: 🇭🇰 香港 | HKG 【差】
   server: 56481.df6h451rh.xin
   port: 443
   type: anytls
@@ -417,7 +417,7 @@ proxies:
   skip-cert-verify: true
 - alterId: 0
   cipher: auto
-  name: 🇯🇵 日本 | JPN
+  name: 🇯🇵 日本 | JPN 【差】
   port: 11371
   server: 82.47.148.24
   servername: xmfhlpy.com
@@ -425,7 +425,7 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: 🇹🇼 台湾 | TWN ❌
+- name: 🇹🇼 台湾 | TWN 【差】
   network: tcp
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
   port: 443
@@ -434,7 +434,7 @@ proxies:
   sni: zhilegelian444.bpca2026.top
   type: trojan
   udp: true
-- name: '🇹🇼 台湾 | TWN #2 ❌'
+- name: '🇹🇼 台湾 | TWN #2 【差】'
   server: zhilegelian444.bpca2026.top
   port: 443
   type: trojan
@@ -442,7 +442,7 @@ proxies:
   sni: zhilegelian444.bpca2026.top
   skip-cert-verify: true
   udp: true
-- name: '🇹🇼 台湾 | TWN #3'
+- name: '🇹🇼 台湾 | TWN #3 【一般】'
   server: er8u54dh.df6h451rh.xin
   port: 443
   type: anytls
@@ -450,7 +450,7 @@ proxies:
   udp: true
   sni: px.ads.linkedin.com
   skip-cert-verify: true
-- name: '🇹🇼 台湾 | TWN #4'
+- name: '🇹🇼 台湾 | TWN #4 【一般】'
   server: mfjh645drfj1dr6j5.df6h451rh.xin
   port: 443
   type: anytls
@@ -459,7 +459,7 @@ proxies:
   udp: true
   sni: px.ads.linkedin.com
   skip-cert-verify: true
-- name: 🇺🇸 美国 | USA
+- name: 🇺🇸 美国 | USA 【一般】
   type: vmess
   network: tcp
   server: 64.204.147.150
@@ -469,7 +469,7 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
-- name: '🇺🇸 美国 | USA #2 ⚡'
+- name: '🇺🇸 美国 | USA #2 【快】'
   type: vmess
   network: tcp
   server: 173.232.182.123
@@ -479,7 +479,7 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
-- name: '🇺🇸 美国 | USA #3 ⚡'
+- name: '🇺🇸 美国 | USA #3 【快】'
   type: vmess
   network: tcp
   server: 173.232.182.168
@@ -489,7 +489,7 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
-- name: '🇺🇸 美国 | USA #4'
+- name: '🇺🇸 美国 | USA #4 【一般】'
   server: ssr2.762988.xyz
   port: 33336
   type: ssr
@@ -502,7 +502,7 @@ proxies:
   udp: true
 - alterId: 0
   cipher: auto
-  name: '🇺🇸 美国 | USA #5 ⚡'
+  name: '🇺🇸 美国 | USA #5 【快】'
   port: 11371
   server: 207.210.125.24
   servername: xmfhlpy.com
@@ -510,7 +510,7 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '🇺🇸 美国 | USA #6 🐌'
+- name: '🇺🇸 美国 | USA #6 【一般】'
   server: sclass-c2.catcat321.com
   port: 20003
   type: trojan
@@ -519,7 +519,7 @@ proxies:
   skip-cert-verify: false
 - alterId: 0
   cipher: auto
-  name: 🇨🇦 加拿大 | CAN ⚡
+  name: 🇨🇦 加拿大 | CAN 【快】
   network: raw
   port: 1270
   server: 178.93.212.143
@@ -532,7 +532,7 @@ proxies:
   delay: 1135
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #2 ⚡'
+  name: '🇨🇦 加拿大 | CAN #2 【快】'
   network: raw
   port: 11371
   server: 178.93.212.222
@@ -545,7 +545,7 @@ proxies:
   delay: 1478
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #3 ⚡'
+  name: '🇨🇦 加拿大 | CAN #3 【快】'
   network: tcp
   port: 11371
   server: 178.93.212.168
@@ -558,7 +558,7 @@ proxies:
   delay: 2644
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #4 ⚡'
+  name: '🇨🇦 加拿大 | CAN #4 【快】'
   network: raw
   port: 11371
   server: 178.93.212.96
@@ -571,7 +571,7 @@ proxies:
   delay: 1209
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #5 ⚡'
+  name: '🇨🇦 加拿大 | CAN #5 【快】'
   network: tcp
   port: 1270
   server: 178.93.212.233
@@ -584,7 +584,7 @@ proxies:
   delay: 2210
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #6 ⚡'
+  name: '🇨🇦 加拿大 | CAN #6 【快】'
   network: tcp
   port: 1270
   server: 178.93.212.161
@@ -597,7 +597,7 @@ proxies:
   delay: 885
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #7 ⚡'
+  name: '🇨🇦 加拿大 | CAN #7 【快】'
   network: tcp
   port: 1270
   server: 178.93.212.116
@@ -610,7 +610,7 @@ proxies:
   delay: 1828
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #8 ⚡'
+  name: '🇨🇦 加拿大 | CAN #8 【快】'
   network: tcp
   port: 11371
   server: 178.93.212.24
@@ -623,7 +623,7 @@ proxies:
   delay: 1158
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #9 ⚡'
+  name: '🇨🇦 加拿大 | CAN #9 【快】'
   network: raw
   port: 1270
   server: 178.93.212.80
@@ -636,7 +636,7 @@ proxies:
   delay: 2163
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #10 ⚡'
+  name: '🇨🇦 加拿大 | CAN #10 【快】'
   network: tcp
   port: 11371
   server: 178.93.212.195
@@ -649,7 +649,7 @@ proxies:
   delay: 1492
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #11 ⚡'
+  name: '🇨🇦 加拿大 | CAN #11 【快】'
   network: raw
   port: 1270
   server: 178.93.212.107
@@ -662,7 +662,7 @@ proxies:
   delay: 2101
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #12 ⚡'
+  name: '🇨🇦 加拿大 | CAN #12 【快】'
   network: tcp
   port: 11371
   server: 178.93.212.231
@@ -675,7 +675,7 @@ proxies:
   delay: 824
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #13 ⚡'
+  name: '🇨🇦 加拿大 | CAN #13 【快】'
   network: tcp
   port: 11371
   server: 178.93.212.150
@@ -688,7 +688,7 @@ proxies:
   delay: 898
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #14 ⚡'
+  name: '🇨🇦 加拿大 | CAN #14 【快】'
   network: raw
   port: 11371
   server: 178.93.212.132
@@ -701,7 +701,7 @@ proxies:
   delay: 1833
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #15 ⚡'
+  name: '🇨🇦 加拿大 | CAN #15 【快】'
   network: tcp
   port: 11371
   server: 178.93.212.159
@@ -714,7 +714,7 @@ proxies:
   delay: 2920
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #16 ⚡'
+  name: '🇨🇦 加拿大 | CAN #16 【快】'
   network: tcp
   port: 11371
   server: 178.93.212.69
@@ -727,7 +727,7 @@ proxies:
   delay: 883
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #17 🚶'
+  name: '🇨🇦 加拿大 | CAN #17 【快】'
   network: raw
   port: 1270
   server: 178.93.212.152
@@ -740,7 +740,7 @@ proxies:
   delay: 1147
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #18 ⚡'
+  name: '🇨🇦 加拿大 | CAN #18 【快】'
   network: tcp
   port: 11371
   server: 178.93.212.78
@@ -753,7 +753,7 @@ proxies:
   delay: 1829
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #19 ⚡'
+  name: '🇨🇦 加拿大 | CAN #19 【快】'
   network: raw
   port: 11371
   server: 178.93.212.105
@@ -766,7 +766,7 @@ proxies:
   delay: 1117
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #20 ⚡'
+  name: '🇨🇦 加拿大 | CAN #20 【快】'
   network: tcp
   port: 11371
   server: 178.93.212.51
@@ -779,7 +779,7 @@ proxies:
   delay: 898
 - alterId: 0
   cipher: auto
-  name: '🇨🇦 加拿大 | CAN #21 ⚡'
+  name: '🇨🇦 加拿大 | CAN #21 【快】'
   network: tcp
   port: 1270
   server: 178.93.212.98
@@ -790,7 +790,7 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   delay: 892
-- name: 🇸🇬 新加坡 | SGP
+- name: 🇸🇬 新加坡 | SGP 【一般】
   server: 43.160.158.197
   type: ss
   country: 🇨🇳CN
@@ -798,20 +798,28 @@ proxies:
   password: 4b6bc6ca5a8dc860
   cipher: chacha20-ietf-poly1305
   delay: 197
+- name: '🇸🇬 新加坡 | SGP #2 【差】'
+  server: 43.160.157.206
+  type: ss
+  country: 🇨🇳CN
+  port: 18888
+  password: 4b6bc6ca5a8dc860
+  cipher: chacha20-ietf-poly1305
+  delay: 218
 - cipher: aes-256-gcm
-  name: '🇨🇦 加拿大 | CAN #1 ⚡'
+  name: '🇨🇦 加拿大 | CAN #1 【快】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.93.212.189
   type: ss
 - cipher: aes-256-gcm
-  name: 🌐 未知地区 | UNK
+  name: 🌐 未知地区 | UNK 【一般】
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.9
   type: ss
 - cipher: aes-256-gcm
-  name: '🌐 未知地区 | UNK #2'
+  name: '🌐 未知地区 | UNK #2 【一般】'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.99
@@ -820,122 +828,123 @@ proxy-groups:
 - name: 🇪🇺 欧洲组
   type: url-test
   proxies:
-  - 🇮🇹 意大利 | ITA
-  - '🇮🇹 意大利 | ITA #2'
-  - '🇮🇹 意大利 | ITA #3'
-  - '🇮🇹 意大利 | ITA #4'
-  - '🇮🇹 意大利 | ITA #5'
-  - '🇮🇹 意大利 | ITA #6'
-  - 🇺🇦 乌克兰 | UKR ⚡
-  - '🇺🇦 乌克兰 | UKR #2 ⚡'
-  - '🇺🇦 乌克兰 | UKR #3 ⚡'
-  - '🇺🇦 乌克兰 | UKR #4 ⚡'
-  - 🇩🇪 德国 法兰克福 | DEU
-  - '🇩🇪 德国 法兰克福 | DEU #2 ⚡'
-  - 🇩🇪 德国 纽伦堡 | DEU
-  - 🇮🇹 意大利 米兰 | ITA 🐌
-  - '🇮🇹 意大利 米兰 | ITA #2'
-  - '🇮🇹 意大利 米兰 | ITA #3'
-  - '🇮🇹 意大利 米兰 | ITA #4'
-  - '🇮🇹 意大利 米兰 | ITA #5'
-  - '🇮🇹 意大利 米兰 | ITA #6'
-  - '🇮🇹 意大利 米兰 | ITA #7'
-  - '🇮🇹 意大利 米兰 | ITA #8'
-  - '🇮🇹 意大利 米兰 | ITA #9'
-  - '🇮🇹 意大利 米兰 | ITA #10'
-  - '🇮🇹 意大利 米兰 | ITA #11 🐌'
-  - 🇳🇱 荷兰 哈勒姆 | NLD ⚡
-  - '🇳🇱 荷兰 哈勒姆 | NLD #2 🐢'
-  - 🇳🇱 荷兰 阿姆斯特丹 | NLD 🚶
-  - '🇳🇱 荷兰 阿姆斯特丹 | NLD #2'
-  - '🇳🇱 荷兰 阿姆斯特丹 | NLD #3 ⚡'
-  - '🇳🇱 荷兰 阿姆斯特丹 | NLD #4 ⚡'
-  - '🇳🇱 荷兰 阿姆斯特丹 | NLD #5 ⚡'
-  - '🇩🇪 德国 | DEU #3 🐢'
-  - 🇩🇪 德国 | DEU 🐢
-  - '🇩🇪 德国 | DEU #2'
-  - '🇩🇪 德国 | DEU #4 🐢'
-  - 🇪🇸 西班牙 | ESP ⚡
-  - '🇪🇸 西班牙 | ESP #2'
-  - 🇫🇷 法国 | FRA
-  - 🇬🇧 英国 | GBR
-  - '🇮🇹 意大利 | ITA #1'
-  - '🇮🇹 意大利 | ITA #7'
-  - '🇮🇹 意大利 | ITA #8'
-  - '🇮🇹 意大利 | ITA #9'
-  - '🇮🇹 意大利 | ITA #10'
-  - '🇮🇹 意大利 | ITA #11'
-  - '🇮🇹 意大利 | ITA #12 🐌'
-  - '🇮🇹 意大利 | ITA #13'
-  - 🇵🇹 葡萄牙 | PRT
-  - 🇸🇰 斯洛伐克 | SVK ⚡
+  - 🇮🇹 意大利 | ITA 【一般】
+  - '🇮🇹 意大利 | ITA #2 【一般】'
+  - '🇮🇹 意大利 | ITA #3 【差】'
+  - '🇮🇹 意大利 | ITA #4 【一般】'
+  - '🇮🇹 意大利 | ITA #5 【一般】'
+  - '🇮🇹 意大利 | ITA #6 【一般】'
+  - 🇺🇦 乌克兰 | UKR 【快】
+  - '🇺🇦 乌克兰 | UKR #2 【快】'
+  - '🇺🇦 乌克兰 | UKR #3 【快】'
+  - '🇺🇦 乌克兰 | UKR #4 【快】'
+  - 🇩🇪 德国 法兰克福 | DEU 【一般】
+  - '🇩🇪 德国 法兰克福 | DEU #2 【一般】'
+  - 🇩🇪 德国 纽伦堡 | DEU 【差】
+  - 🇮🇹 意大利 米兰 | ITA 【一般】
+  - '🇮🇹 意大利 米兰 | ITA #2 【一般】'
+  - '🇮🇹 意大利 米兰 | ITA #3 【一般】'
+  - '🇮🇹 意大利 米兰 | ITA #4 【差】'
+  - '🇮🇹 意大利 米兰 | ITA #5 【一般】'
+  - '🇮🇹 意大利 米兰 | ITA #6 【一般】'
+  - '🇮🇹 意大利 米兰 | ITA #7 【一般】'
+  - '🇮🇹 意大利 米兰 | ITA #8 【一般】'
+  - '🇮🇹 意大利 米兰 | ITA #9 【一般】'
+  - '🇮🇹 意大利 米兰 | ITA #10 【差】'
+  - '🇮🇹 意大利 米兰 | ITA #11 【一般】'
+  - 🇳🇱 荷兰 哈勒姆 | NLD 【一般】
+  - '🇳🇱 荷兰 哈勒姆 | NLD #2 【一般】'
+  - 🇳🇱 荷兰 阿姆斯特丹 | NLD 【快】
+  - '🇳🇱 荷兰 阿姆斯特丹 | NLD #2 【差】'
+  - '🇳🇱 荷兰 阿姆斯特丹 | NLD #3 【一般】'
+  - '🇳🇱 荷兰 阿姆斯特丹 | NLD #4 【一般】'
+  - '🇳🇱 荷兰 阿姆斯特丹 | NLD #5 【快】'
+  - '🇩🇪 德国 | DEU #3 【差】'
+  - 🇩🇪 德国 | DEU 【一般】
+  - '🇩🇪 德国 | DEU #2 【差】'
+  - '🇩🇪 德国 | DEU #4 【差】'
+  - 🇪🇸 西班牙 | ESP 【快】
+  - '🇪🇸 西班牙 | ESP #2 【一般】'
+  - 🇫🇷 法国 | FRA 【差】
+  - 🇬🇧 英国 | GBR 【一般】
+  - '🇮🇹 意大利 | ITA #1 【一般】'
+  - '🇮🇹 意大利 | ITA #7 【一般】'
+  - '🇮🇹 意大利 | ITA #8 【一般】'
+  - '🇮🇹 意大利 | ITA #9 【一般】'
+  - '🇮🇹 意大利 | ITA #10 【一般】'
+  - '🇮🇹 意大利 | ITA #11 【一般】'
+  - '🇮🇹 意大利 | ITA #12 【差】'
+  - '🇮🇹 意大利 | ITA #13 【一般】'
+  - 🇵🇹 葡萄牙 | PRT 【一般】
+  - 🇸🇰 斯洛伐克 | SVK 【快】
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: 🇭🇰 香港组
   type: url-test
   proxies:
-  - 🇭🇰 香港 | HKG
+  - 🇭🇰 香港 | HKG 【差】
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: 🇯🇵 日本组
   type: url-test
   proxies:
-  - 🇯🇵 日本 | JPN
+  - 🇯🇵 日本 | JPN 【差】
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: 🇹🇼 台湾组
   type: url-test
   proxies:
-  - 🇹🇼 台湾 | TWN ❌
-  - '🇹🇼 台湾 | TWN #2 ❌'
-  - '🇹🇼 台湾 | TWN #3'
-  - '🇹🇼 台湾 | TWN #4'
+  - 🇹🇼 台湾 | TWN 【差】
+  - '🇹🇼 台湾 | TWN #2 【差】'
+  - '🇹🇼 台湾 | TWN #3 【一般】'
+  - '🇹🇼 台湾 | TWN #4 【一般】'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: 🇺🇸 美国组
   type: url-test
   proxies:
-  - 🇺🇸 美国 | USA
-  - '🇺🇸 美国 | USA #2 ⚡'
-  - '🇺🇸 美国 | USA #3 ⚡'
-  - '🇺🇸 美国 | USA #4'
-  - '🇺🇸 美国 | USA #5 ⚡'
-  - '🇺🇸 美国 | USA #6 🐌'
+  - 🇺🇸 美国 | USA 【一般】
+  - '🇺🇸 美国 | USA #2 【快】'
+  - '🇺🇸 美国 | USA #3 【快】'
+  - '🇺🇸 美国 | USA #4 【一般】'
+  - '🇺🇸 美国 | USA #5 【快】'
+  - '🇺🇸 美国 | USA #6 【一般】'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: 🌐 其他组
   type: url-test
   proxies:
-  - 🇨🇦 加拿大 | CAN ⚡
-  - '🇨🇦 加拿大 | CAN #2 ⚡'
-  - '🇨🇦 加拿大 | CAN #3 ⚡'
-  - '🇨🇦 加拿大 | CAN #4 ⚡'
-  - '🇨🇦 加拿大 | CAN #5 ⚡'
-  - '🇨🇦 加拿大 | CAN #6 ⚡'
-  - '🇨🇦 加拿大 | CAN #7 ⚡'
-  - '🇨🇦 加拿大 | CAN #8 ⚡'
-  - '🇨🇦 加拿大 | CAN #9 ⚡'
-  - '🇨🇦 加拿大 | CAN #10 ⚡'
-  - '🇨🇦 加拿大 | CAN #11 ⚡'
-  - '🇨🇦 加拿大 | CAN #12 ⚡'
-  - '🇨🇦 加拿大 | CAN #13 ⚡'
-  - '🇨🇦 加拿大 | CAN #14 ⚡'
-  - '🇨🇦 加拿大 | CAN #15 ⚡'
-  - '🇨🇦 加拿大 | CAN #16 ⚡'
-  - '🇨🇦 加拿大 | CAN #17 🚶'
-  - '🇨🇦 加拿大 | CAN #18 ⚡'
-  - '🇨🇦 加拿大 | CAN #19 ⚡'
-  - '🇨🇦 加拿大 | CAN #20 ⚡'
-  - '🇨🇦 加拿大 | CAN #21 ⚡'
-  - 🇸🇬 新加坡 | SGP
-  - '🇨🇦 加拿大 | CAN #1 ⚡'
-  - 🌐 未知地区 | UNK
-  - '🌐 未知地区 | UNK #2'
+  - 🇨🇦 加拿大 | CAN 【快】
+  - '🇨🇦 加拿大 | CAN #2 【快】'
+  - '🇨🇦 加拿大 | CAN #3 【快】'
+  - '🇨🇦 加拿大 | CAN #4 【快】'
+  - '🇨🇦 加拿大 | CAN #5 【快】'
+  - '🇨🇦 加拿大 | CAN #6 【快】'
+  - '🇨🇦 加拿大 | CAN #7 【快】'
+  - '🇨🇦 加拿大 | CAN #8 【快】'
+  - '🇨🇦 加拿大 | CAN #9 【快】'
+  - '🇨🇦 加拿大 | CAN #10 【快】'
+  - '🇨🇦 加拿大 | CAN #11 【快】'
+  - '🇨🇦 加拿大 | CAN #12 【快】'
+  - '🇨🇦 加拿大 | CAN #13 【快】'
+  - '🇨🇦 加拿大 | CAN #14 【快】'
+  - '🇨🇦 加拿大 | CAN #15 【快】'
+  - '🇨🇦 加拿大 | CAN #16 【快】'
+  - '🇨🇦 加拿大 | CAN #17 【快】'
+  - '🇨🇦 加拿大 | CAN #18 【快】'
+  - '🇨🇦 加拿大 | CAN #19 【快】'
+  - '🇨🇦 加拿大 | CAN #20 【快】'
+  - '🇨🇦 加拿大 | CAN #21 【快】'
+  - 🇸🇬 新加坡 | SGP 【一般】
+  - '🇸🇬 新加坡 | SGP #2 【差】'
+  - '🇨🇦 加拿大 | CAN #1 【快】'
+  - 🌐 未知地区 | UNK 【一般】
+  - '🌐 未知地区 | UNK #2 【一般】'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
