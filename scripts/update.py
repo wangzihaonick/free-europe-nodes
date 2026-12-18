@@ -705,7 +705,9 @@ def main():
     ap.add_argument("--clash-bin", default="", help="mihomo/clash 内核路径")
     ap.add_argument("--proxy-timeout", type=int, default=5500, help="单节点实测超时（毫秒）")
     ap.add_argument("--max-delay", type=int, default=5000, help="保留节点的最大延迟（毫秒）")
-    ap.add_argument("--max-per-group", type=int, default=50, help="每个分组最多保留的最佳节点数")
+    ap.add_argument("--max-per-group", type=int, default=50, help="每个分组最多保留的最佳节点数（0 = 不限制，全部交给本机）")
+    ap.add_argument("--no-delay-filter", action="store_true",
+                    help="不做云端延迟筛选（仅协议解析校验）：节点去留交本机测速判定（云端与本机出口不同，延迟不可比）")
     ap.add_argument("--workers", type=int, default=64, help="并发测速线程数")
     ap.add_argument("--no-proxy-test", action="store_true", help="跳过 mihomo 实测（仅调试用）")
     ap.add_argument("--out", default=OUT, help="输出配置路径（默认仓库根目录 clash.yaml）")
@@ -781,7 +783,7 @@ def main():
         with tempfile.TemporaryDirectory(prefix="mihomo-probe-") as tmpdir:
             proxies, dropped, proc, api = drop_bad_proxies(clash_bin, all_nodes, tmpdir)
             try:
-                delays = measure_delays(proxies, api, args.proxy_timeout, args.workers, HEALTH_URL)
+                delays = None if args.no_delay_filter else measure_delays(proxies, api, args.proxy_timeout, args.workers, HEALTH_URL)
             finally:
                 proc.terminate()
                 try:
@@ -790,50 +792,62 @@ def main():
                     proc.kill()
         if dropped:
             print(f"[INFO] 内核解析失败剔除 {len(dropped)} 个坏节点")
-        alive = []
-        alive_names = set()
-        for p in proxies:
-            if p.get("_legacy"):
-                # legacy 本地源不做云端延迟筛选（云端 runner 侧不可达但本机可用），由本地测速决定去留
+        if args.no_delay_filter:
+            alive = []
+            for p in proxies:
                 q = dict(p)
                 q["_delay"] = 0
                 alive.append(q)
-                alive_names.add(str(p["name"]))
-                continue
-            d = delays.get(str(p["name"]))
-            if d is not None and d <= args.max_delay:
-                q = dict(p)
-                q["_delay"] = d
-                alive.append(q)
-                alive_names.add(str(p["name"]))
-        # 港台保底：若存活不足 3 个，用实测有响应但超过阈值的节点按延迟补齐到 3 个
-        for want_k in ("hk", "tw"):
-            have = sum(1 for p in alive if classify_region(p) == want_k)
-            if have >= 3:
-                continue
-            extra = []
+            print(
+                f"[INFO] 仅协议解析校验，不做云端延迟筛选: 保留 {len(alive)} / {len(proxies)}"
+                f"（候选 {cand_total}，reality 过滤 {reality_dropped}，中东过滤 {me_dropped}，中国大陆过滤 {cn_dropped}）"
+            )
+            all_nodes = alive
+        else:
+            alive = []
+            alive_names = set()
             for p in proxies:
-                nm = str(p["name"])
-                if nm in alive_names:
+                if p.get("_legacy"):
+                    # legacy 本地源不做云端延迟筛选（云端 runner 侧不可达但本机可用），由本地测速决定去留
+                    q = dict(p)
+                    q["_delay"] = 0
+                    alive.append(q)
+                    alive_names.add(str(p["name"]))
                     continue
-                d = delays.get(nm)
-                if d is None:
+                d = delays.get(str(p["name"]))
+                if d is not None and d <= args.max_delay:
+                    q = dict(p)
+                    q["_delay"] = d
+                    alive.append(q)
+                    alive_names.add(str(p["name"]))
+            # 港台保底：若存活不足 3 个，用实测有响应但超过阈值的节点按延迟补齐到 3 个
+            for want_k in ("hk", "tw"):
+                have = sum(1 for p in alive if classify_region(p) == want_k)
+                if have >= 3:
                     continue
-                if classify_region(p) != want_k:
-                    continue
-                extra.append((d, p))
-            extra.sort(key=lambda x: (x[0], str(x[1].get("name", ""))))
-            for d, p in extra[: 3 - have]:
-                q = dict(p)
-                q["_delay"] = d
-                alive.append(q)
-                alive_names.add(str(p["name"]))
-                print(f"[INFO] {REGION_GROUPS[want_k]} 保底补入(超{args.max_delay}ms阈值): {q['name']} {d}ms")
-        print(
-            f"[INFO] 实测延迟 <= {args.max_delay}ms 存活: {len(alive)} / {len(proxies)}"
-            f"（候选 {cand_total}，reality 过滤 {reality_dropped}，中东过滤 {me_dropped}，中国大陆过滤 {cn_dropped}）"
-        )
-        all_nodes = alive
+                extra = []
+                for p in proxies:
+                    nm = str(p["name"])
+                    if nm in alive_names:
+                        continue
+                    d = delays.get(nm)
+                    if d is None:
+                        continue
+                    if classify_region(p) != want_k:
+                        continue
+                    extra.append((d, p))
+                extra.sort(key=lambda x: (x[0], str(x[1].get("name", ""))))
+                for d, p in extra[: 3 - have]:
+                    q = dict(p)
+                    q["_delay"] = d
+                    alive.append(q)
+                    alive_names.add(str(p["name"]))
+                    print(f"[INFO] {REGION_GROUPS[want_k]} 保底补入(超{args.max_delay}ms阈值): {q['name']} {d}ms")
+            print(
+                f"[INFO] 实测延迟 <= {args.max_delay}ms 存活: {len(alive)} / {len(proxies)}"
+                f"（候选 {cand_total}，reality 过滤 {reality_dropped}，中东过滤 {me_dropped}，中国大陆过滤 {cn_dropped}）"
+            )
+            all_nodes = alive
     else:
         for p in all_nodes:
             p["_delay"] = 0
@@ -852,7 +866,8 @@ def main():
     for k in REGION_ORDER:
         cond_total = len(buckets[k])
         items = sorted(buckets[k], key=lambda x: (x.get("_delay", 0), str(x.get("name", ""))))
-        items = items[: args.max_per_group]
+        if args.max_per_group > 0:
+            items = items[: args.max_per_group]
         # 组内按名称稳定排序，减少每日无意义 diff
         items.sort(key=lambda x: str(x.get("name", "")))
         buckets[k] = [dict(p) for p in items]
@@ -950,14 +965,18 @@ def main():
     }
 
     group_summary = " / ".join(f"{REGION_GROUPS[k]}:{len(buckets[k])}" for k in REGION_ORDER if buckets[k])
+    if args.no_delay_filter:
+        filter_note = "云端只收集（协议解析校验，不做延迟筛选，交本机测速判定）"
+    else:
+        filter_note = f"mihomo 实测延迟 <= {args.max_delay}ms"
     header = (
         f"# free-europe-nodes | 自动生成 {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}\n"
-        f"# 节点数: {len(selected)} | 排除 openvpn / reality / 中国大陆 / 中东 | mihomo 实测延迟 <= {args.max_delay}ms | 分组: {group_summary}\n"
+        f"# 节点数: {len(selected)} | 排除 openvpn / reality / 中国大陆 / 中东 | {filter_note} | 分组: {group_summary}\n"
         f"# 配置链接固定不变\n"
     )
     if args.pre:
         header += (
-            "# 阶段: 云端收集预处理版(clash-pre)，未做本地下载测速；速度标签与超时剔除由本机 18:05 流程生成正式 clash.yaml\n"
+            "# 阶段: 云端收集预处理版(clash-pre)，未做本机延迟/下载测速；延迟筛选、速度标签与超时剔除由本机流程生成正式 clash.yaml\n"
         )
     body = yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=4096)
     full_text = header + body
