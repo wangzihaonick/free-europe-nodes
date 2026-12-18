@@ -11,7 +11,7 @@
    - 速度分 = min(100, 均速 Mbps / 20 * 100)   （20Mbps 及以上满分）
    - 延迟分 = 4 个目标（Google / GitHub / X / 电报网页）TTFB 均值线性映射：
      500ms 及以下满分 100，2500ms 及以上 0 分；某目标全部失败按 3000ms 惩罚
-   - 节点名前缀统一写成 「速度 XM」（X=三轮均速 Mbps，≥10 取整 / <10 保留一位小数；如 `速度 19M 🇳🇱 荷兰 阿姆斯特丹 #4`）
+   - 节点名前缀统一写成 「【速度 XM】」（X=三轮均速 Mbps，≥10 取整 / <10 保留一位小数；如 `【速度 19M】🇳🇱 荷兰 阿姆斯特丹 #4`）
    - 所有轮均无数据（超时/无响应）             -> 直接剔除，不写入正式版（--no-drop-timeout 可关闭）
    - 节点列表与各 proxy-groups 成员均按综合分从高到低排序
 5. 默认把备注写回 clash.yaml（节点名与 proxy-groups 里的引用同步改，超时节点移除，全空的分区组一并移除），
@@ -255,7 +255,7 @@ def build_group_map(doc, node_names):
 
 
 TAG_PREFIX_RE = re.compile(
-    r"^(?:【(?:还行|一般|差|快)(?:\s+\d+(?:\.\d+)?M)?】|速度\s+\d+(?:\.\d+)?\s*[M兆])\s*"
+    r"^(?:【(?:还行|一般|差|快|速度)(?:\s+\d+(?:\.\d+)?\s*[M兆])?】|速度\s+\d+(?:\.\d+)?\s*[M兆])\s*"
 )
 
 
@@ -333,7 +333,7 @@ def composite_score(mbps_avg, latency_ms):
 
 
 def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None):
-    """改名（前缀「速度 XM」）、按综合分排序、剔除超时节点并同步 proxy-groups 引用，置顶时间占位节点；不删保留节点、不改连接字段。写盘前过 guard。"""
+    """改名（前缀「【速度 XM】」）、按综合分排序、剔除超时节点并同步 proxy-groups 引用，置顶时间占位节点；不删保留节点、不改连接字段。写盘前过 guard。"""
     drop_names = set(drop_names or [])
     with open(path, encoding="utf8") as f:
         raw = f.read()
@@ -360,7 +360,7 @@ def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None):
         base = strip_tag(old)
         avg = float(avg_by_name.get(old, 0.0) or 0.0)
         speed_txt = f"{avg:.0f}" if avg >= 10 else f"{avg:.1f}"
-        new = f"速度 {speed_txt}M {base}"
+        new = f"【速度 {speed_txt}M】{base}"
         mapping[old] = new
     if len(set(mapping.values())) != len(mapping):
         raise RuntimeError("标注后节点名出现重复，拒绝写入")
@@ -441,14 +441,14 @@ def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None):
             continue
         header.append(l)
     header.append(
-        f"# 节点数: {len(items)} | 排除 openvpn / reality / 中国大陆 / 中东 | 本机 mihomo 下载测速（前缀「速度 XM」=均速 Mbps），"
+        f"# 节点数: {len(items)} | 排除 openvpn / reality / 中国大陆 / 中东 | 本机 mihomo 下载测速（前缀「【速度 XM】」=均速 Mbps），"
         f"超时/无响应节点已剔除（剔除 {dropped_present} 个） | 分组: "
         + " / ".join(
             f"{g.get('name')}:{len([m for m in (g.get('proxies') or []) if not is_advisory(m)])}"
             for g in new_groups if str(g.get("name") or "") != "🚀 总出口"
         )
     )
-    header.append("# 测速备注(三轮下载测速 + Google/GitHub/X/电报 4 目标 TTFB): 节点名前缀「速度 XM」=均速 Mbps；节点与各分组内按综合分排序（速度分60% + 延迟分40%，延迟分按4目标TTFB均值，500ms满分/2500ms零分）；三轮均无数据节点已剔除")
+    header.append("# 测速备注(三轮下载测速 + Google/GitHub/X/电报 4 目标 TTFB): 节点名前缀「【速度 XM】」=均速 Mbps；节点与各分组内按综合分排序（速度分60% + 延迟分40%，延迟分按4目标TTFB均值，500ms满分/2500ms零分）；三轮均无数据节点已剔除")
     header.append("# 置顶节点为生成时间占位（不可连接）: " + adv)
 
     body = yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=4096)
