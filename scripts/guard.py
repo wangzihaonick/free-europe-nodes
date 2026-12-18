@@ -145,7 +145,7 @@ def scan_yaml_structure(doc):
 
 
 def _proxy_strings(doc):
-    """收集 doc.proxies 内所有字符串叶子（公开节点字段，如 ws path /home/china）。"""
+    """收集 doc.proxies 内所有字符串叶子（公开节点字段，如 ws 的 path 值）。"""
     out = []
 
     def walk(o):
@@ -166,7 +166,7 @@ def _proxy_strings(doc):
 
 def scan_text(text, filename="", doc=None):
     """扫描文本中的个人信息/密钥特征，返回 [(rule, line_no)]。
-    doc 提供时：命中串若出现在代理节点公开字段里（如节点 ws path `/home/china`），
+    doc 提供时：命中串若出现在代理节点公开字段里（如节点 ws 的 path 值），
     属公开节点参数而非本机个人路径，豁免「个人路径.home」。"""
     exempt = _proxy_strings(doc) if doc is not None else []
     hits = []
