@@ -1,8 +1,9 @@
-# free-europe-nodes | 自动生成 2026-12-18 09:05 UTC
+# free-europe-nodes | 自动生成 2026-12-18 09:44 UTC
 # 配置链接固定不变
-# 节点数: 82 | 排除 openvpn / reality / 中国大陆 / 中东 | 本机 mihomo 下载测速（前缀「【速度 XM】」=均速 Mbps），超时/无响应节点已剔除（剔除 1952 个） | 分组: 🇪🇺 欧洲组:50 / 🇭🇰 香港组:1 / 🇹🇼 台湾组:2 / 🇺🇸 美国组:4 / 🌐 其他组:25
+# 本机最终判定、速度标签与超时剔除后生成正式 clash.yaml
+# 节点数: 82 | 排除 openvpn / reality / 中国大陆 / 中东 | 本机 mihomo 下载测速（前缀「【速度 XM】」=均速 Mbps），超时/无响应节点已剔除（剔除 300 个） | 分组: 🇪🇺 欧洲组:50 / 🇭🇰 香港组:1 / 🇹🇼 台湾组:2 / 🇺🇸 美国组:4 / 🌐 其他组:25
 # 测速备注(三轮下载测速 + Google/GitHub/X/电报 4 目标 TTFB): 节点名前缀「【速度 XM】」=均速 Mbps；节点与各分组内按综合分排序（速度分60% + 延迟分40%，延迟分按4目标TTFB均值，500ms满分/2500ms零分）；三轮均无数据节点已剔除
-# 置顶节点为生成时间占位（不可连接）: 更新时间 2026-12-18 17:26
+# 置顶节点为生成时间占位（不可连接）: 更新时间 2026-12-18 17:53
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -49,38 +50,19 @@ dns:
   - geosite:cn
   - geosite:private
 proxies:
-- name: 更新时间 2026-12-18 17:26
+- name: 更新时间 2026-12-18 17:53
   type: http
   server: 127.0.0.1
   port: 1
 - cipher: aes-256-gcm
-  name: '【速度 19M】🇩🇪 德国 #89'
+  name: 【速度 21M】🇩🇪 德国
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.62.163
   type: ss
 - alterId: 0
   cipher: auto
-  name: '【速度 22M】🇩🇪 德国 #92'
-  port: 1270
-  server: 82.153.62.89
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '【速度 25M】🇹🇼 台湾 #6'
-  server: mfjh645drfj1dr6j5.df6h451rh.xin
-  port: 443
-  type: anytls
-  password: 0324fbc29561
-  client-fingerprint: chrome
-  udp: true
-  sni: px.ads.linkedin.com
-  skip-cert-verify: true
-- alterId: 0
-  cipher: auto
-  name: '【速度 25M】🇩🇪 德国 #93'
+  name: '【速度 23M】🇩🇪 德国 #3'
   port: 11371
   server: 82.153.62.6
   servername: xmfhlpy.com
@@ -90,7 +72,7 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: '【速度 21M】🇧🇪 比利时 #37'
+  name: '【速度 24M】🇧🇪 比利时 #4'
   port: 11371
   server: 188.191.111.6
   servername: xmfhlpy.com
@@ -98,42 +80,113 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: 【速度 19M】🇳🇱 荷兰 哈勒姆
-  server: 51.159.225.197
-  port: 19362
+- name: '【速度 19M】🇳🇱 荷兰 阿姆斯特丹 #2'
+  server: 84.17.47.148
+  port: 9002
+  type: http
+  password: None
+  tls: true
+  skip-cert-verify: true
+- name: '【速度 17M】🇩🇪 德国 法兰克福 #2'
+  server: 158.173.154.1
+  port: 9002
   type: http
   tls: true
   skip-cert-verify: true
-- name: '【速度 18M】🇳🇱 荷兰 哈勒姆 #2'
-  server: 51.159.225.196
-  port: 23856
+- name: 【速度 17M】🇩🇪 德国 法兰克福
+  server: 158.173.154.5
+  port: 9002
   type: http
-  username: 'null'
-  password: 'null'
   tls: true
   skip-cert-verify: true
-- cipher: aes-256-gcm
-  name: '【速度 15M】🇺🇸 美国 #761'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 40.27.216.9
-  type: ss
+- name: '【速度 18M】🇳🇱 荷兰 阿姆斯特丹 #4'
+  server: 84.17.47.123
+  port: 9002
+  type: http
+  password: None
+  tls: true
+  skip-cert-verify: true
 - alterId: 0
   cipher: auto
-  name: '【速度 16M】🇺🇸 美国 #789'
+  name: '【速度 17M】🇨🇦 加拿大 #4'
+  network: raw
   port: 11371
-  server: 173.232.182.87
+  server: 178.93.212.96
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  delay: 1209
+- alterId: 0
+  cipher: auto
+  name: '【速度 17M】🇨🇦 加拿大 #13'
+  network: tcp
+  port: 11371
+  server: 178.93.212.150
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  delay: 898
+- name: 【速度 16M】🇩🇪 德国 纽伦堡
+  server: 213.109.163.119
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+- alterId: 0
+  cipher: auto
+  name: 【速度 17M】🇨🇦 加拿大
+  network: raw
+  port: 1270
+  server: 178.93.212.143
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  delay: 1135
+- alterId: 0
+  cipher: auto
+  name: '【速度 17M】🇨🇦 加拿大 #2'
+  network: raw
+  port: 11371
+  server: 178.93.212.222
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  delay: 1478
+- alterId: 0
+  cipher: auto
+  name: '【速度 16M】🇨🇦 加拿大 #6'
+  network: tcp
+  port: 1270
+  server: 178.93.212.161
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  delay: 885
+- alterId: 0
+  cipher: auto
+  name: '【速度 17M】🇨🇦 加拿大 #22'
+  port: 1270
+  server: 178.93.212.134
   servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '【速度 15M】🇨🇦 加拿大 #48'
-  server: 178.93.212.189
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - alterId: 0
   cipher: auto
   name: '【速度 16M】🇨🇦 加拿大 #11'
@@ -147,45 +200,38 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   delay: 2101
+- name: '【速度 15M】🇨🇦 加拿大 #25'
+  server: 178.93.212.189
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - alterId: 0
   cipher: auto
-  name: '【速度 16M】🇨🇦 加拿大 #46'
-  port: 1270
-  server: 178.93.212.35
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: '【速度 17M】🇨🇦 加拿大 #43'
-  port: 1270
-  server: 178.93.212.134
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: '【速度 17M】🇨🇦 加拿大 #3'
+  name: '【速度 16M】🇨🇦 加拿大 #20'
   network: tcp
   port: 11371
-  server: 178.93.212.168
+  server: 178.93.212.51
   servername: xmfhlpy.com
   skip-cert-verify: false
   tls: true
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 2644
-- name: '【速度 17M】🇳🇱 荷兰 阿姆斯特丹 #3'
-  server: 84.17.47.125
-  port: 9002
-  type: http
+  delay: 898
+- alterId: 0
+  cipher: auto
+  name: '【速度 16M】🇨🇦 加拿大 #5'
+  network: tcp
+  port: 1270
+  server: 178.93.212.233
+  servername: xmfhlpy.com
+  skip-cert-verify: false
   tls: true
-  skip-cert-verify: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  delay: 2210
 - alterId: 0
   cipher: auto
   name: '【速度 16M】🇨🇦 加拿大 #14'
@@ -201,17 +247,46 @@ proxies:
   delay: 1833
 - alterId: 0
   cipher: auto
-  name: '【速度 16M】🇨🇦 加拿大 #20'
+  name: '【速度 16M】🇨🇦 加拿大 #23'
+  port: 1270
+  server: 178.93.212.35
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: '【速度 16M】🇨🇦 加拿大 #10'
   network: tcp
   port: 11371
-  server: 178.93.212.51
+  server: 178.93.212.195
   servername: xmfhlpy.com
   skip-cert-verify: false
   tls: true
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 898
+  delay: 1492
+- alterId: 0
+  cipher: auto
+  name: '【速度 16M】🇨🇦 加拿大 #19'
+  network: raw
+  port: 11371
+  server: 178.93.212.105
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  delay: 1117
+- name: 【速度 17M】🇳🇱 荷兰 阿姆斯特丹
+  server: 84.17.47.124
+  port: 9002
+  type: http
+  tls: true
+  skip-cert-verify: true
 - alterId: 0
   cipher: auto
   name: '【速度 16M】🇨🇦 加拿大 #8'
@@ -238,6 +313,26 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   delay: 1828
+- name: '【速度 15M】🇳🇱 荷兰 阿姆斯特丹 #5'
+  server: 84.17.47.149
+  port: 9002
+  type: http
+  password: None
+  tls: true
+  skip-cert-verify: true
+- alterId: 0
+  cipher: auto
+  name: '【速度 16M】🇨🇦 加拿大 #17'
+  network: raw
+  port: 1270
+  server: 178.93.212.152
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  delay: 1147
 - alterId: 0
   cipher: auto
   name: '【速度 16M】🇨🇦 加拿大 #16'
@@ -253,175 +348,7 @@ proxies:
   delay: 883
 - alterId: 0
   cipher: auto
-  name: '【速度 16M】🇨🇦 加拿大 #15'
-  network: tcp
-  port: 11371
-  server: 178.93.212.159
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 2920
-- alterId: 0
-  cipher: auto
-  name: '【速度 16M】🇨🇦 加拿大 #21'
-  network: tcp
-  port: 1270
-  server: 178.93.212.98
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 892
-- alterId: 0
-  cipher: auto
-  name: '【速度 15M】🇨🇦 加拿大 #17'
-  network: raw
-  port: 1270
-  server: 178.93.212.152
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 1147
-- name: '【速度 14M】🇩🇪 德国 法兰克福 #2'
-  server: 158.173.154.1
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-- alterId: 0
-  cipher: auto
-  name: 【速度 15M】🇨🇦 加拿大
-  network: raw
-  port: 1270
-  server: 178.93.212.143
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 1135
-- alterId: 0
-  cipher: auto
-  name: '【速度 15M】🇨🇦 加拿大 #6'
-  network: tcp
-  port: 1270
-  server: 178.93.212.161
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 885
-- alterId: 0
-  cipher: auto
-  name: '【速度 15M】🇨🇦 加拿大 #19'
-  network: raw
-  port: 11371
-  server: 178.93.212.105
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 1117
-- name: 【速度 14M】🇩🇪 德国 法兰克福
-  server: 158.173.154.5
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-- alterId: 0
-  cipher: auto
-  name: '【速度 15M】🇨🇦 加拿大 #13'
-  network: tcp
-  port: 11371
-  server: 178.93.212.150
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 898
-- alterId: 0
-  cipher: auto
-  name: '【速度 15M】🇨🇦 加拿大 #2'
-  network: raw
-  port: 11371
-  server: 178.93.212.222
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 1478
-- alterId: 0
-  cipher: auto
-  name: '【速度 14M】🇨🇦 加拿大 #12'
-  network: tcp
-  port: 11371
-  server: 178.93.212.231
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 824
-- alterId: 0
-  cipher: auto
-  name: '【速度 15M】🇨🇦 加拿大 #18'
-  network: tcp
-  port: 11371
-  server: 178.93.212.78
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 1829
-- name: 【速度 14M】🇳🇱 荷兰 阿姆斯特丹
-  server: 84.17.47.124
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-- alterId: 0
-  cipher: auto
-  name: '【速度 15M】🇨🇦 加拿大 #10'
-  network: tcp
-  port: 11371
-  server: 178.93.212.195
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 1492
-- name: '【速度 12M】🇳🇱 荷兰 阿姆斯特丹 #2'
-  server: 84.17.47.148
-  port: 9002
-  type: http
-  password: None
-  tls: true
-  skip-cert-verify: true
-- alterId: 0
-  cipher: auto
-  name: '【速度 13M】🇨🇦 加拿大 #9'
+  name: '【速度 16M】🇨🇦 加拿大 #9'
   network: raw
   port: 1270
   server: 178.93.212.80
@@ -434,50 +361,61 @@ proxies:
   delay: 2163
 - alterId: 0
   cipher: auto
-  name: '【速度 12M】🇨🇦 加拿大 #4'
-  network: raw
+  name: '【速度 16M】🇨🇦 加拿大 #18'
+  network: tcp
   port: 11371
-  server: 178.93.212.96
+  server: 178.93.212.78
   servername: xmfhlpy.com
   skip-cert-verify: false
   tls: true
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 1209
+  delay: 1829
 - alterId: 0
   cipher: auto
-  name: '【速度 13M】🇪🇸 西班牙 #8'
+  name: '【速度 15M】🇨🇦 加拿大 #3'
+  network: tcp
   port: 11371
-  server: 151.247.78.24
+  server: 178.93.212.168
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  delay: 2644
+- alterId: 0
+  cipher: auto
+  name: '【速度 14M】🇺🇸 美国 #29'
+  port: 11371
+  server: 173.232.182.87
   servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '【速度 11M】🇳🇱 荷兰 阿姆斯特丹 #5'
-  server: 84.17.47.149
+- cipher: aes-256-gcm
+  name: '【速度 13M】🇺🇸 美国 #16'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 40.27.216.9
+  type: ss
+- name: 【速度 13M】🇳🇱 荷兰 哈勒姆
+  server: 51.159.225.197
+  port: 19362
+  type: http
+  tls: true
+  skip-cert-verify: true
+- name: '【速度 14M】🇳🇱 荷兰 阿姆斯特丹 #3'
+  server: 84.17.47.125
   port: 9002
   type: http
-  password: None
   tls: true
   skip-cert-verify: true
 - alterId: 0
   cipher: auto
-  name: '【速度 11M】🇨🇦 加拿大 #5'
-  network: tcp
-  port: 1270
-  server: 178.93.212.233
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 2210
-- alterId: 0
-  cipher: auto
-  name: '【速度 11M】🇺🇸 美国 #787'
+  name: '【速度 15M】🇺🇸 美国 #27'
   port: 1270
   server: 167.88.63.46
   servername: xmfhlpy.com
@@ -485,30 +423,194 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '【速度 8.0M】🇳🇱 荷兰 阿姆斯特丹 #4'
-  server: 84.17.47.123
-  port: 9002
+- alterId: 0
+  cipher: auto
+  name: '【速度 13M】🇨🇦 加拿大 #15'
+  network: tcp
+  port: 11371
+  server: 178.93.212.159
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  delay: 2920
+- name: '【速度 12M】🇳🇱 荷兰 哈勒姆 #2'
+  server: 51.159.225.196
+  port: 23856
   type: http
-  password: None
+  username: 'null'
+  password: 'null'
   tls: true
   skip-cert-verify: true
+- alterId: 0
+  cipher: auto
+  name: '【速度 14M】🇪🇸 西班牙 #3'
+  port: 11371
+  server: 151.247.78.24
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: '【速度 12M】🇨🇦 加拿大 #12'
+  network: tcp
+  port: 11371
+  server: 178.93.212.231
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  delay: 824
+- alterId: 0
+  cipher: auto
+  name: '【速度 11M】🇨🇦 加拿大 #21'
+  network: tcp
+  port: 1270
+  server: 178.93.212.98
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  delay: 892
 - cipher: aes-256-gcm
-  name: '【速度 7.2M】🇮🇹 意大利 #13'
+  name: '【速度 7.7M】🇮🇹 意大利 #13'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 2999
+  server: 202.50.253.45
+  type: ss
+- cipher: aes-256-gcm
+  name: '【速度 7.3M】🇩🇪 德国 #11'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 64.204.147.9
+  type: ss
+- cipher: aes-256-gcm
+  name: '【速度 7.3M】🇮🇹 意大利 米兰 #2'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.45
+  type: ss
+  udp: true
+  delay: 573
+- cipher: aes-256-gcm
+  name: '【速度 7.5M】🇮🇹 意大利 #15'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.54
+  type: ss
+- cipher: aes-256-gcm
+  name: '【速度 7.2M】🇮🇹 意大利 #10'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.63
   type: ss
 - cipher: aes-256-gcm
-  name: '【速度 7.3M】🇩🇪 德国 #98'
+  name: '【速度 7.7M】🇩🇪 德国 #8'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 64.204.147.225
   type: ss
 - cipher: aes-256-gcm
-  name: '【速度 6.8M】🇮🇹 意大利 #14'
+  name: '【速度 6.6M】🇮🇹 意大利 米兰 #3'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.36
+  type: ss
+  udp: true
+  delay: 606
+- cipher: aes-256-gcm
+  name: 【速度 6.6M】🇮🇹 意大利 米兰
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.27
+  type: ss
+  udp: true
+  delay: 604
+- cipher: aes-256-gcm
+  name: '【速度 6.0M】🌐 未知地区 #4'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.81
+  type: ss
+- name: '【速度 6.8M】🇮🇹 意大利 #5'
+  server: 202.50.253.45
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '【速度 7.4M】🇮🇹 意大利 米兰 #12'
+  server: 202.50.253.63
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '【速度 7.1M】🇮🇹 意大利 #11'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.99
+  type: ss
+- cipher: aes-256-gcm
+  name: '【速度 7.2M】🇮🇹 意大利 #9'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.72
+  type: ss
+- name: '【速度 5.9M】🇮🇹 意大利 #3'
+  server: 202.50.253.27
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '【速度 6.5M】🇺🇸 美国 #45'
+  server: sclass-c2.catcat321.com
+  port: 20003
+  type: trojan
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: hk.catxstar.com
+  skip-cert-verify: false
+- name: '【速度 4.2M】🇹🇼 台湾 #6'
+  server: mfjh645drfj1dr6j5.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 0324fbc29561
+  client-fingerprint: chrome
+  udp: true
+  sni: px.ads.linkedin.com
+  skip-cert-verify: true
+- name: '【速度 6.6M】🇮🇹 意大利 #4'
+  server: 202.50.253.36
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '【速度 6.6M】🇮🇹 意大利 #2'
+  server: 202.50.253.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '【速度 6.8M】🇮🇹 意大利 米兰 #6'
+  server: 202.50.253.45
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '【速度 6.2M】🇪🇸 西班牙 #7'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 93.177.115.9
   type: ss
 - name: '【速度 7.4M】🇮🇹 意大利 米兰 #9'
   server: 202.50.253.81
@@ -517,52 +619,57 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- cipher: aes-256-gcm
-  name: '【速度 6.4M】🌐 未知地区 #292'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.81
-  type: ss
-- name: '【速度 6.1M】🇮🇹 意大利 #2'
-  server: 202.50.253.18
+- name: '【速度 4.4M】🇮🇹 意大利 米兰 #11'
+  server: 202.50.253.90
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - cipher: aes-256-gcm
-  name: '【速度 6.9M】🇩🇪 德国 #100'
+  name: '【速度 6.2M】🇮🇹 意大利 #7'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 64.204.147.117
+  server: 202.50.253.36
   type: ss
-- cipher: aes-256-gcm
-  name: '【速度 6.8M】🇮🇹 意大利 #16'
+  udp: true
+- name: '【速度 7.9M】🇮🇹 意大利 米兰 #8'
+  server: 202.50.253.72
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 2999
-  server: 202.50.253.45
-  type: ss
-- name: '【速度 7.4M】🇮🇹 意大利 米兰 #7'
+  udp: true
+- name: '【速度 5.3M】🇮🇹 意大利 米兰 #7'
   server: 202.50.253.54
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- cipher: aes-256-gcm
-  name: '【速度 6.2M】🇮🇹 意大利 米兰 #3'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 【速度 6.3M】🇮🇹 意大利
+  server: 202.50.253.119
   port: 19999
-  server: 202.50.253.36
   type: ss
-  udp: true
-  delay: 606
-- cipher: aes-256-gcm
-  name: '【速度 7.1M】🇩🇪 德国 #101'
+  cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- alterId: 0
+  cipher: auto
+  name: '【速度 6.4M】🇪🇸 西班牙 #4'
+  port: 11371
+  server: 93.177.115.78
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '【速度 3.3M】🇩🇪 德国 #6'
+  server: 151.242.31.171
   port: 19999
-  server: 64.204.147.9
   type: ss
-- name: '【速度 6.4M】🇮🇹 意大利 米兰 #5'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '【速度 6.6M】🇮🇹 意大利 米兰 #5'
   server: 202.50.253.54
   port: 19999
   type: ss
@@ -571,178 +678,24 @@ proxies:
   cipher: aes-256-gcm
   delay: 617
 - cipher: aes-256-gcm
-  name: '【速度 5.8M】🇮🇹 意大利 #18'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.54
-  type: ss
-- cipher: aes-256-gcm
-  name: '【速度 7.1M】🇪🇸 西班牙 #11'
+  name: '【速度 6.4M】🇪🇸 西班牙 #6'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.81
   type: ss
-- name: '【速度 7.5M】🇮🇹 意大利 #5'
-  server: 202.50.253.45
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '【速度 6.7M】🇮🇹 意大利 米兰 #8'
-  server: 202.50.253.72
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 【速度 11M】🇭🇰 香港
-  server: 56481.df6h451rh.xin
-  port: 443
-  type: anytls
-  password: 2902c46c8493
-  client-fingerprint: chrome
-  udp: true
-  sni: images.ctfassets.net
-  skip-cert-verify: true
-- name: '【速度 6.7M】🇮🇹 意大利 米兰 #6'
-  server: 202.50.253.45
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - cipher: aes-256-gcm
-  name: '【速度 6.1M】🇪🇸 西班牙 #12'
+  name: '【速度 7.4M】🇩🇪 德国 #10'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 93.177.115.9
+  server: 64.204.147.117
   type: ss
 - cipher: aes-256-gcm
-  name: '【速度 4.9M】🇮🇹 意大利 #12'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.72
-  type: ss
-- cipher: aes-256-gcm
-  name: '【速度 7.0M】🇪🇸 西班牙 #6'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 93.177.115.45
-  type: ss
-- name: 【速度 7.0M】🇮🇹 意大利
-  server: 202.50.253.119
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- cipher: aes-256-gcm
-  name: '【速度 6.4M】🇮🇹 意大利 #10'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.36
-  type: ss
-  udp: true
-- name: '【速度 3.1M】🇩🇪 德国 #96'
-  server: 151.242.31.171
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- cipher: aes-256-gcm
-  name: '【速度 4.1M】🇮🇹 意大利 #15'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.90
-  type: ss
-- name: '【速度 6.6M】🇮🇹 意大利 #4'
-  server: 202.50.253.36
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- cipher: aes-256-gcm
-  name: '【速度 7.1M】🇮🇹 意大利 米兰 #2'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.45
-  type: ss
-  udp: true
-  delay: 573
-- cipher: aes-256-gcm
-  name: '【速度 6.1M】🇪🇸 西班牙 #4'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 93.177.115.18
-  type: ss
-- name: '【速度 3.6M】🇮🇹 意大利 米兰 #11'
-  server: 202.50.253.90
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '【速度 3.5M】🇩🇪 德国 #105'
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  port: 20003
-  server: sclass-c2.catcat321.com
-  sni: hk.catxstar.com
-  type: trojan
-- name: '【速度 3.4M】🇮🇹 意大利 #3'
-  server: 202.50.253.27
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '【速度 3.3M】🇺🇸 美国 #806'
-  server: sclass-c2.catcat321.com
-  port: 20003
-  type: trojan
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: hk.catxstar.com
-  skip-cert-verify: false
-- name: '【速度 7.1M】🇮🇹 意大利 米兰 #12'
-  server: 202.50.253.63
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '【速度 5.1M】🇩🇪 德国 #95'
-  server: 151.242.31.162
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- cipher: aes-256-gcm
-  name: '【速度 1.5M】🇮🇹 意大利 米兰 #4'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.90
-  type: ss
-  udp: true
-  delay: 594
-- cipher: aes-256-gcm
-  name: 【速度 1.5M】🇮🇹 意大利 米兰
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.27
-  type: ss
-  udp: true
-  delay: 604
-- cipher: aes-256-gcm
-  name: '【速度 1.4M】🇮🇹 意大利 #17'
+  name: '【速度 4.3M】🇮🇹 意大利 #14'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 2999
   server: 202.50.253.27
   type: ss
-- name: '【速度 1.4M】🇮🇹 意大利 米兰 #10'
-  server: 202.50.253.27
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '【速度 5.2M】🇹🇼 台湾 #5'
+- name: '【速度 2.5M】🇹🇼 台湾 #5'
   server: er8u54dh.df6h451rh.xin
   port: 443
   type: anytls
@@ -752,7 +705,50 @@ proxies:
   skip-cert-verify: true
 - alterId: 0
   cipher: auto
-  name: '【速度 0.7M】🇩🇪 德国 #94'
+  name: '【速度 8.2M】🇮🇹 意大利 #6'
+  port: 11371
+  server: 202.50.253.123
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '【速度 7.4M】🇮🇹 意大利 米兰 #10'
+  server: 202.50.253.27
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '【速度 3.4M】🇮🇹 意大利 米兰 #4'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.90
+  type: ss
+  udp: true
+  delay: 594
+- cipher: aes-256-gcm
+  name: '【速度 6.0M】🇪🇸 西班牙 #2'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 93.177.115.45
+  type: ss
+- name: '【速度 1.0M】🇩🇪 德国 #5'
+  server: 151.242.31.162
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- cipher: aes-256-gcm
+  name: '【速度 0.4M】🇮🇹 意大利 #12'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.90
+  type: ss
+- alterId: 0
+  cipher: auto
+  name: '【速度 1.4M】🇩🇪 德国 #4'
   port: 11371
   server: 151.242.31.60
   servername: xmfhlpy.com
@@ -760,121 +756,130 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: 【速度 0.1M】🇭🇰 香港
+  server: 56481.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 2902c46c8493
+  client-fingerprint: chrome
+  udp: true
+  sni: images.ctfassets.net
+  skip-cert-verify: true
 proxy-groups:
 - name: 🇪🇺 欧洲组
   type: url-test
   proxies:
-  - 更新时间 2026-12-18 17:26
-  - '【速度 19M】🇩🇪 德国 #89'
-  - '【速度 22M】🇩🇪 德国 #92'
-  - '【速度 25M】🇩🇪 德国 #93'
-  - '【速度 21M】🇧🇪 比利时 #37'
-  - 【速度 19M】🇳🇱 荷兰 哈勒姆
-  - '【速度 18M】🇳🇱 荷兰 哈勒姆 #2'
-  - '【速度 17M】🇳🇱 荷兰 阿姆斯特丹 #3'
-  - '【速度 14M】🇩🇪 德国 法兰克福 #2'
-  - 【速度 14M】🇩🇪 德国 法兰克福
-  - 【速度 14M】🇳🇱 荷兰 阿姆斯特丹
-  - '【速度 12M】🇳🇱 荷兰 阿姆斯特丹 #2'
-  - '【速度 13M】🇪🇸 西班牙 #8'
-  - '【速度 11M】🇳🇱 荷兰 阿姆斯特丹 #5'
-  - '【速度 8.0M】🇳🇱 荷兰 阿姆斯特丹 #4'
-  - '【速度 7.2M】🇮🇹 意大利 #13'
-  - '【速度 7.3M】🇩🇪 德国 #98'
-  - '【速度 6.8M】🇮🇹 意大利 #14'
-  - '【速度 7.4M】🇮🇹 意大利 米兰 #9'
-  - '【速度 6.1M】🇮🇹 意大利 #2'
-  - '【速度 6.9M】🇩🇪 德国 #100'
-  - '【速度 6.8M】🇮🇹 意大利 #16'
-  - '【速度 7.4M】🇮🇹 意大利 米兰 #7'
-  - '【速度 6.2M】🇮🇹 意大利 米兰 #3'
-  - '【速度 7.1M】🇩🇪 德国 #101'
-  - '【速度 6.4M】🇮🇹 意大利 米兰 #5'
-  - '【速度 5.8M】🇮🇹 意大利 #18'
-  - '【速度 7.1M】🇪🇸 西班牙 #11'
-  - '【速度 7.5M】🇮🇹 意大利 #5'
-  - '【速度 6.7M】🇮🇹 意大利 米兰 #8'
-  - '【速度 6.7M】🇮🇹 意大利 米兰 #6'
-  - '【速度 6.1M】🇪🇸 西班牙 #12'
-  - '【速度 4.9M】🇮🇹 意大利 #12'
-  - '【速度 7.0M】🇪🇸 西班牙 #6'
-  - 【速度 7.0M】🇮🇹 意大利
-  - '【速度 6.4M】🇮🇹 意大利 #10'
-  - '【速度 3.1M】🇩🇪 德国 #96'
-  - '【速度 4.1M】🇮🇹 意大利 #15'
+  - 更新时间 2026-12-18 17:53
+  - 【速度 21M】🇩🇪 德国
+  - '【速度 23M】🇩🇪 德国 #3'
+  - '【速度 24M】🇧🇪 比利时 #4'
+  - '【速度 19M】🇳🇱 荷兰 阿姆斯特丹 #2'
+  - '【速度 17M】🇩🇪 德国 法兰克福 #2'
+  - 【速度 17M】🇩🇪 德国 法兰克福
+  - '【速度 18M】🇳🇱 荷兰 阿姆斯特丹 #4'
+  - 【速度 16M】🇩🇪 德国 纽伦堡
+  - 【速度 17M】🇳🇱 荷兰 阿姆斯特丹
+  - '【速度 15M】🇳🇱 荷兰 阿姆斯特丹 #5'
+  - 【速度 13M】🇳🇱 荷兰 哈勒姆
+  - '【速度 14M】🇳🇱 荷兰 阿姆斯特丹 #3'
+  - '【速度 12M】🇳🇱 荷兰 哈勒姆 #2'
+  - '【速度 14M】🇪🇸 西班牙 #3'
+  - '【速度 7.7M】🇮🇹 意大利 #13'
+  - '【速度 7.3M】🇩🇪 德国 #11'
+  - '【速度 7.3M】🇮🇹 意大利 米兰 #2'
+  - '【速度 7.5M】🇮🇹 意大利 #15'
+  - '【速度 7.2M】🇮🇹 意大利 #10'
+  - '【速度 7.7M】🇩🇪 德国 #8'
+  - '【速度 6.6M】🇮🇹 意大利 米兰 #3'
+  - 【速度 6.6M】🇮🇹 意大利 米兰
+  - '【速度 6.8M】🇮🇹 意大利 #5'
+  - '【速度 7.4M】🇮🇹 意大利 米兰 #12'
+  - '【速度 7.1M】🇮🇹 意大利 #11'
+  - '【速度 7.2M】🇮🇹 意大利 #9'
+  - '【速度 5.9M】🇮🇹 意大利 #3'
   - '【速度 6.6M】🇮🇹 意大利 #4'
-  - '【速度 7.1M】🇮🇹 意大利 米兰 #2'
-  - '【速度 6.1M】🇪🇸 西班牙 #4'
-  - '【速度 3.6M】🇮🇹 意大利 米兰 #11'
-  - '【速度 3.5M】🇩🇪 德国 #105'
-  - '【速度 3.4M】🇮🇹 意大利 #3'
-  - '【速度 7.1M】🇮🇹 意大利 米兰 #12'
-  - '【速度 5.1M】🇩🇪 德国 #95'
-  - '【速度 1.5M】🇮🇹 意大利 米兰 #4'
-  - 【速度 1.5M】🇮🇹 意大利 米兰
-  - '【速度 1.4M】🇮🇹 意大利 #17'
-  - '【速度 1.4M】🇮🇹 意大利 米兰 #10'
-  - '【速度 0.7M】🇩🇪 德国 #94'
+  - '【速度 6.6M】🇮🇹 意大利 #2'
+  - '【速度 6.8M】🇮🇹 意大利 米兰 #6'
+  - '【速度 6.2M】🇪🇸 西班牙 #7'
+  - '【速度 7.4M】🇮🇹 意大利 米兰 #9'
+  - '【速度 4.4M】🇮🇹 意大利 米兰 #11'
+  - '【速度 6.2M】🇮🇹 意大利 #7'
+  - '【速度 7.9M】🇮🇹 意大利 米兰 #8'
+  - '【速度 5.3M】🇮🇹 意大利 米兰 #7'
+  - 【速度 6.3M】🇮🇹 意大利
+  - '【速度 6.4M】🇪🇸 西班牙 #4'
+  - '【速度 3.3M】🇩🇪 德国 #6'
+  - '【速度 6.6M】🇮🇹 意大利 米兰 #5'
+  - '【速度 6.4M】🇪🇸 西班牙 #6'
+  - '【速度 7.4M】🇩🇪 德国 #10'
+  - '【速度 4.3M】🇮🇹 意大利 #14'
+  - '【速度 8.2M】🇮🇹 意大利 #6'
+  - '【速度 7.4M】🇮🇹 意大利 米兰 #10'
+  - '【速度 3.4M】🇮🇹 意大利 米兰 #4'
+  - '【速度 6.0M】🇪🇸 西班牙 #2'
+  - '【速度 1.0M】🇩🇪 德国 #5'
+  - '【速度 0.4M】🇮🇹 意大利 #12'
+  - '【速度 1.4M】🇩🇪 德国 #4'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: 🇭🇰 香港组
   type: url-test
   proxies:
-  - 更新时间 2026-12-18 17:26
-  - 【速度 11M】🇭🇰 香港
+  - 更新时间 2026-12-18 17:53
+  - 【速度 0.1M】🇭🇰 香港
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: 🇹🇼 台湾组
   type: url-test
   proxies:
-  - 更新时间 2026-12-18 17:26
-  - '【速度 25M】🇹🇼 台湾 #6'
-  - '【速度 5.2M】🇹🇼 台湾 #5'
+  - 更新时间 2026-12-18 17:53
+  - '【速度 4.2M】🇹🇼 台湾 #6'
+  - '【速度 2.5M】🇹🇼 台湾 #5'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: 🇺🇸 美国组
   type: url-test
   proxies:
-  - 更新时间 2026-12-18 17:26
-  - '【速度 15M】🇺🇸 美国 #761'
-  - '【速度 16M】🇺🇸 美国 #789'
-  - '【速度 11M】🇺🇸 美国 #787'
-  - '【速度 3.3M】🇺🇸 美国 #806'
+  - 更新时间 2026-12-18 17:53
+  - '【速度 14M】🇺🇸 美国 #29'
+  - '【速度 13M】🇺🇸 美国 #16'
+  - '【速度 15M】🇺🇸 美国 #27'
+  - '【速度 6.5M】🇺🇸 美国 #45'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: 🌐 其他组
   type: url-test
   proxies:
-  - 更新时间 2026-12-18 17:26
-  - '【速度 15M】🇨🇦 加拿大 #48'
+  - 更新时间 2026-12-18 17:53
+  - '【速度 17M】🇨🇦 加拿大 #4'
+  - '【速度 17M】🇨🇦 加拿大 #13'
+  - 【速度 17M】🇨🇦 加拿大
+  - '【速度 17M】🇨🇦 加拿大 #2'
+  - '【速度 16M】🇨🇦 加拿大 #6'
+  - '【速度 17M】🇨🇦 加拿大 #22'
   - '【速度 16M】🇨🇦 加拿大 #11'
-  - '【速度 16M】🇨🇦 加拿大 #46'
-  - '【速度 17M】🇨🇦 加拿大 #43'
-  - '【速度 17M】🇨🇦 加拿大 #3'
-  - '【速度 16M】🇨🇦 加拿大 #14'
+  - '【速度 15M】🇨🇦 加拿大 #25'
   - '【速度 16M】🇨🇦 加拿大 #20'
+  - '【速度 16M】🇨🇦 加拿大 #5'
+  - '【速度 16M】🇨🇦 加拿大 #14'
+  - '【速度 16M】🇨🇦 加拿大 #23'
+  - '【速度 16M】🇨🇦 加拿大 #10'
+  - '【速度 16M】🇨🇦 加拿大 #19'
   - '【速度 16M】🇨🇦 加拿大 #8'
   - '【速度 16M】🇨🇦 加拿大 #7'
+  - '【速度 16M】🇨🇦 加拿大 #17'
   - '【速度 16M】🇨🇦 加拿大 #16'
-  - '【速度 16M】🇨🇦 加拿大 #15'
-  - '【速度 16M】🇨🇦 加拿大 #21'
-  - '【速度 15M】🇨🇦 加拿大 #17'
-  - 【速度 15M】🇨🇦 加拿大
-  - '【速度 15M】🇨🇦 加拿大 #6'
-  - '【速度 15M】🇨🇦 加拿大 #19'
-  - '【速度 15M】🇨🇦 加拿大 #13'
-  - '【速度 15M】🇨🇦 加拿大 #2'
-  - '【速度 14M】🇨🇦 加拿大 #12'
-  - '【速度 15M】🇨🇦 加拿大 #18'
-  - '【速度 15M】🇨🇦 加拿大 #10'
-  - '【速度 13M】🇨🇦 加拿大 #9'
-  - '【速度 12M】🇨🇦 加拿大 #4'
-  - '【速度 11M】🇨🇦 加拿大 #5'
-  - '【速度 6.4M】🌐 未知地区 #292'
+  - '【速度 16M】🇨🇦 加拿大 #9'
+  - '【速度 16M】🇨🇦 加拿大 #18'
+  - '【速度 15M】🇨🇦 加拿大 #3'
+  - '【速度 13M】🇨🇦 加拿大 #15'
+  - '【速度 12M】🇨🇦 加拿大 #12'
+  - '【速度 11M】🇨🇦 加拿大 #21'
+  - '【速度 6.0M】🌐 未知地区 #4'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
