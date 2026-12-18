@@ -7,14 +7,15 @@
 2. 先用 Clash API 测一次 generate_204 延迟（毫秒）。
 3. 每个节点经自己的 socks listener 真实下载固定字节（默认 4MB，Cloudflare __down），
    共跑 --rounds 轮（默认 3 轮），按 (总耗时 - 首字节时间) 算 Mbps。
-4. 按均速（成功轮平均 Mbps，即分数）分档写备注（节点名前缀写成 【标签 均速M】）：
-   - 均速 >= --fast-mbps (默认 10)             -> 「【还行 xx.xM】」
+4. 打分（综合分 = 速度分 x 60% + 延迟分 x 40%）：
+   - 速度分 = min(100, 均速 Mbps / 20 * 100)   （20Mbps 及以上满分）
+   - 延迟分 = 4 个目标（Google / GitHub / X / 电报网页）TTFB 均值线性映射：
+     500ms 及以下满分 100，2500ms 及以上 0 分；某目标全部失败按 3000ms 惩罚
+   - 节点名前缀统一写成 「速度 XM」（X=三轮均速 Mbps，≥10 取整 / <10 保留一位小数；如 `速度 19M 🇳🇱 荷兰 阿姆斯特丹 #4`）
    - 所有轮均无数据（超时/无响应）             -> 直接剔除，不写入正式版（--no-drop-timeout 可关闭）
-   - 均速 < --low-mbps (默认 3)               -> 「【差 xx.xM】」
-   - 其余（3 <= 均速 < 10）                    -> 「【一般 xx.xM】」
-   - 标签完全由分数决定：分数降序即 还行 -> 一般 -> 差；节点列表与各 proxy-groups 成员均按均速分数从高到低排序
+   - 节点列表与各 proxy-groups 成员均按综合分从高到低排序
 5. 默认把备注写回 clash.yaml（节点名与 proxy-groups 里的引用同步改，超时节点移除，全空的分区组一并移除），
-   写盘前过 guard，连接参数不变；节点与分组按均速分数从高到低排序。--no-annotate 只测速不改文件。
+   写盘前过 guard，连接参数不变；节点与分组按综合分从高到低排序。--no-annotate 只测速不改文件。
 6. 结果同时写 logs/speedtest-YYYY-MM-DD.json（本地日志，不上传）。
 """
 import argparse
@@ -39,9 +40,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.path.join(ROOT, "clash.yaml")
 SPEED_URL = "https://speed.cloudflare.com/__down?bytes={bytes}"
 DELAY_URL = "http://www.gstatic.com/generate_204"
-TAG_FAST, TAG_NORMAL, TAG_BAD = "【还行】", "【一般】", "【差】"
-TAG_ORDER = (TAG_FAST, TAG_NORMAL, TAG_BAD)
-TAG_RANK = {TAG_FAST: 0, TAG_NORMAL: 1, TAG_BAD: 2}
+# 综合评分：速度 60% + 延迟 40%（延迟 = Google / GitHub / X / 电报网页 4 个目标 TTFB 均值）
+W_SPEED, W_LATENCY = 0.6, 0.4
+SPEED_FULL_MBPS = 20.0          # 均速 >= 20Mbps 速度分满分
+LAT_BEST_MS, LAT_WORST_MS = 500.0, 2500.0  # TTFB 500ms 满分、2500ms 0 分
+LAT_FAIL_MS = 3000.0            # 某目标全部失败时的惩罚 TTFB
+TARGETS = {
+    "google": "https://www.google.com/generate_204",
+    "github": "https://github.com/robots.txt",
+    "x": "https://x.com/robots.txt",
+    "telegram": "https://web.telegram.org/",
+}
+TARGET_TIMEOUT_S = 6
+TARGET_REPEATS = 2
 # 置顶的提示虚拟节点（不可用，仅作说明；固定排第一）：名字 = 配置生成时间（北京时间），手机上更新订阅即可看到
 ADVISORY_LEGACY = "提示：免费节点，快慢不代表当前速度"
 ADVISORY_PREFIX = "更新时间 "
@@ -243,7 +254,9 @@ def build_group_map(doc, node_names):
     return gmap
 
 
-TAG_PREFIX_RE = re.compile(r"^【(?:还行|一般|差|快)(?:\s+\d+(?:\.\d+)?M)?】\s*")
+TAG_PREFIX_RE = re.compile(
+    r"^(?:【(?:还行|一般|差|快)(?:\s+\d+(?:\.\d+)?M)?】|速度\s+\d+(?:\.\d+)?\s*[M兆])\s*"
+)
 
 
 def strip_tag(name):
@@ -265,21 +278,62 @@ def strip_tag(name):
     return name
 
 
-def classify(samples, fast_mbps, low_mbps, bad_mbps=0.0):
-    """按均速（成功轮平均 Mbps）分档：>= fast_mbps 还行；< low_mbps 差；其余一般。无成功轮 -> 差（会被剔除）。"""
-    oks = [s["mbps"] for s in samples if s.get("ok")]
-    if not oks:
-        return TAG_BAD
-    avg = sum(oks) / len(oks)
-    if avg >= fast_mbps:
-        return TAG_FAST
-    if avg < low_mbps:
-        return TAG_BAD
-    return TAG_NORMAL
+def measure_target(port, url, timeout_s):
+    """经节点 socks listener 请求目标 URL，返回 TTFB 毫秒；非 200/204 或失败返回 None。"""
+    fmt = '{"code":%{http_code},"ttfb":%{time_starttransfer}}'
+    cmd = [
+        "curl", "-sL", "--socks5-hostname", f"127.0.0.1:{port}",
+        "--max-time", str(timeout_s), "--connect-timeout", "6",
+        "-o", "/dev/null", "-w", fmt, url,
+    ]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s + 4)
+        d = json.loads(r.stdout.strip() or "{}")
+        code = int(d.get("code") or 0)
+        ttfb = float(d.get("ttfb") or 0)
+        if code in (200, 204) and ttfb > 0:
+            return round(ttfb * 1000.0)
+    except Exception:
+        pass
+    return None
 
 
-def annotate_clash(path, tag_by_name, avg_by_name, drop_names=None):
-    """改名（标签前缀）、排序、剔除超时节点并同步 proxy-groups 引用，置顶提示虚拟节点；不删保留节点、不改连接字段。写盘前过 guard。"""
+def _target_samples(port, url, repeats, timeout_s):
+    vals = []
+    for _ in range(max(1, repeats)):
+        v = measure_target(port, url, timeout_s)
+        if v is not None:
+            vals.append(v)
+    return vals
+
+
+def measure_targets(port, repeats, timeout_s):
+    """并发测 4 个目标的 TTFB（毫秒），每目标 repeats 次；返回 {目标: [成功样本ms...]}。"""
+    out = {}
+    with ThreadPoolExecutor(max_workers=len(TARGETS)) as ex:
+        futs = {ex.submit(_target_samples, port, url, repeats, timeout_s): k for k, url in TARGETS.items()}
+        for fut in as_completed(futs):
+            out[futs[fut]] = fut.result()
+    return out
+
+
+def score_speed(mbps_avg):
+    return max(0.0, min(100.0, float(mbps_avg or 0.0) / SPEED_FULL_MBPS * 100.0))
+
+
+def score_latency(latency_ms):
+    if latency_ms is None:
+        return 0.0
+    v = (LAT_WORST_MS - float(latency_ms)) / (LAT_WORST_MS - LAT_BEST_MS) * 100.0
+    return max(0.0, min(100.0, v))
+
+
+def composite_score(mbps_avg, latency_ms):
+    return round(W_SPEED * score_speed(mbps_avg) + W_LATENCY * score_latency(latency_ms), 1)
+
+
+def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None):
+    """改名（前缀「速度 XM」）、按综合分排序、剔除超时节点并同步 proxy-groups 引用，置顶时间占位节点；不删保留节点、不改连接字段。写盘前过 guard。"""
     drop_names = set(drop_names or [])
     with open(path, encoding="utf8") as f:
         raw = f.read()
@@ -304,30 +358,26 @@ def annotate_clash(path, tag_by_name, avg_by_name, drop_names=None):
     mapping = {}
     for old in old_names:
         base = strip_tag(old)
-        tag = tag_by_name.get(old, "")
         avg = float(avg_by_name.get(old, 0.0) or 0.0)
-        if tag:
-            inner = str(tag).strip("【】")
-            new = f"【{inner} {avg:.1f}M】{base}"
-        else:
-            new = base
+        speed_txt = f"{avg:.0f}" if avg >= 10 else f"{avg:.1f}"
+        new = f"速度 {speed_txt}M {base}"
         mapping[old] = new
     if len(set(mapping.values())) != len(mapping):
         raise RuntimeError("标注后节点名出现重复，拒绝写入")
 
     def sort_key(item):
-        # 按分数（成功轮均速 Mbps）从高到低排序；同分按标签、名字稳定排序
-        p, new, tag, avg = item
-        return (-float(avg or 0), TAG_RANK.get(tag, 9), new)
+        # 按综合分（速度60%+延迟40%）从高到低；同分按均速、名字稳定排序
+        p, new, avg, sc = item
+        return (-float(sc or 0), -float(avg or 0), new)
 
     items = []
     for p in proxies:
         old = str(p.get("name") or "")
-        tag = tag_by_name.get(old, "")
         new = mapping[old]
         avg = avg_by_name.get(old, 0.0)
+        sc = (score_by_name or {}).get(old, avg)
         p["name"] = new
-        items.append((p, new, tag, avg))
+        items.append((p, new, avg, sc))
     items.sort(key=sort_key)
     doc["proxies"] = [{"name": adv, "type": "http", "server": "127.0.0.1", "port": 1}] + [it[0] for it in items]
     kept_new = {it[1] for it in items}
@@ -391,14 +441,14 @@ def annotate_clash(path, tag_by_name, avg_by_name, drop_names=None):
             continue
         header.append(l)
     header.append(
-        f"# 节点数: {len(items)} | 排除 openvpn / reality / 中国大陆 / 中东 | 本机 mihomo 下载测速（{TAG_FAST}/{TAG_NORMAL}/{TAG_BAD}），"
+        f"# 节点数: {len(items)} | 排除 openvpn / reality / 中国大陆 / 中东 | 本机 mihomo 下载测速（前缀「速度 XM」=均速 Mbps），"
         f"超时/无响应节点已剔除（剔除 {dropped_present} 个） | 分组: "
         + " / ".join(
             f"{g.get('name')}:{len([m for m in (g.get('proxies') or []) if not is_advisory(m)])}"
             for g in new_groups if str(g.get("name") or "") != "🚀 总出口"
         )
     )
-    header.append("# 测速备注(三轮下载测速，节点名前缀标【标签 均速M】=分数): 【还行】均速>=10Mbps / 【一般】均速3-10Mbps / 【差】均速<3Mbps；三轮均无数据节点已剔除；节点列表与各分组内按均速从高到低排序")
+    header.append("# 测速备注(三轮下载测速 + Google/GitHub/X/电报 4 目标 TTFB): 节点名前缀「速度 XM」=均速 Mbps；节点与各分组内按综合分排序（速度分60% + 延迟分40%，延迟分按4目标TTFB均值，500ms满分/2500ms零分）；三轮均无数据节点已剔除")
     header.append("# 置顶节点为生成时间占位（不可连接）: " + adv)
 
     body = yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=4096)
@@ -428,8 +478,9 @@ def main():
     ap.add_argument("--concurrency", type=int, default=5, help="并发节点数")
     ap.add_argument("--rounds", type=int, default=3, help="测速轮数（默认 3；全部轮次无数据才剔除）")
     ap.add_argument("--delay-workers", type=int, default=32, help="延迟测试并发")
-    ap.add_argument("--fast-mbps", type=float, default=10.0, help="【还行】阈值（Mbps，均速）")
-    ap.add_argument("--low-mbps", type=float, default=3.0, help="【差】阈值（Mbps）")
+    ap.add_argument("--target-repeats", type=int, default=TARGET_REPEATS, help="每个目标 TTFB 测几次（默认 2）")
+    ap.add_argument("--target-timeout", type=int, default=TARGET_TIMEOUT_S, help="单次目标请求超时秒数（默认 6）")
+    ap.add_argument("--target-concurrency", type=int, default=8, help="目标延迟并发节点数（默认 8）")
     ap.add_argument("--no-annotate", action="store_true", help="只测速并输出清单，不修改 clash.yaml")
     ap.add_argument("--drop-timeout", action=argparse.BooleanOptionalAction, default=True,
                     help="剔除所有轮次下载均无数据（超时/无响应）的节点，默认开启；--no-drop-timeout 保留在文件里")
@@ -463,7 +514,19 @@ def main():
                 for fut in as_completed(futs):
                     delays[futs[fut]] = fut.result()
             alive = [n for n in names if delays.get(n) is not None]
-            print(f"[INFO] 延迟可达 {len(alive)} / {len(names)}")
+            print(f"[INFO] 延迟可达 {len(alive)} / {len(names)}", flush=True)
+
+            tgt = {n: {} for n in names}
+            print(f"[INFO] 目标延迟：{len(names)} 节点 × {len(TARGETS)} 目标（{'/'.join(TARGETS)}）× {args.target_repeats} 次", flush=True)
+            done_t = 0
+            with ThreadPoolExecutor(max_workers=max(1, args.target_concurrency)) as ex:
+                futs = {ex.submit(measure_targets, ports[n], args.target_repeats, args.target_timeout): n for n in names}
+                for fut in as_completed(futs):
+                    n = futs[fut]
+                    tgt[n] = fut.result()
+                    done_t += 1
+                    if done_t % 20 == 0 or done_t == len(names):
+                        print(f"[INFO] 目标延迟进度 {done_t}/{len(names)} ({time.time()-t_start:.0f}s)", flush=True)
 
             for rnd in range(1, rounds + 1):
                 done = 0
@@ -494,7 +557,12 @@ def main():
         samples = results[n]
         oks = [s["mbps"] for s in samples if s.get("ok")]
         avg = round(sum(oks) / len(oks), 2) if oks else 0.0
-        tag = classify(samples, args.fast_mbps, args.low_mbps)
+        tg = tgt.get(n) or {}
+        lat_parts = []
+        for k in TARGETS:
+            vals = [v for v in (tg.get(k) or []) if v]
+            lat_parts.append(sum(vals) / len(vals) if vals else LAT_FAIL_MS)
+        lat = round(sum(lat_parts) / len(lat_parts), 1) if lat_parts else None
         rows.append({
             "name": n,
             "group": gmap.get(n, "?"),
@@ -502,18 +570,22 @@ def main():
             "rounds": [{"ok": s.get("ok", False), "mbps": s.get("mbps", 0.0),
                         "secs": s.get("secs", 0), "note": s.get("note", "")} for s in samples],
             "mbps_avg": avg,
-            "tag": tag,
+            "targets": {k: (tg.get(k) or []) for k in TARGETS},
+            "latency_ms": lat,
+            "speed_score": round(score_speed(avg), 1),
+            "latency_score": round(score_latency(lat), 1),
+            "score": composite_score(avg, lat),
             "dropped": n in drop,
         })
-    rows.sort(key=lambda x: (-x["mbps_avg"], x["name"]))
+    rows.sort(key=lambda x: (-x["score"], -x["mbps_avg"], x["name"]))
 
     ok_cnt = sum(1 for r in rows if any(s["ok"] for s in r["rounds"]))
-    print(f"\n=== 速度清单（{rounds} 轮均值 Mbps，高→低）===")
-    print(f"{'#':>2} {'均值Mbps':>8} {'各轮Mbps':>12} {'延迟ms':>6}  {'节点':<30} {'备注':<6}")
+    print(f"\n=== 综合分清单（速度60%+延迟40%，高→低）===")
+    print(f"{'#':>2} {'综合':>5} {'均速Mbps':>8} {'目标延迟ms':>10} {'各轮Mbps':>12}  节点")
     for i, r in enumerate(rows, 1):
-        dly = "-" if r["delay_ms"] is None else str(r["delay_ms"])
+        lat = "-" if r["latency_ms"] is None else f"{r['latency_ms']:.0f}"
         per = "/".join(f"{s['mbps']:.1f}" if s["ok"] else "0" for s in r["rounds"])
-        print(f"{i:>2} {r['mbps_avg']:>8.2f} {per:>12} {dly:>6}  {r['name']:<30} {r['tag']:<6}")
+        print(f"{i:>2} {r['score']:>5.1f} {r['mbps_avg']:>8.2f} {lat:>10} {per:>12}  {r['name']}")
 
     print("\n=== 分组汇总 ===")
     groups = OrderedDict()
@@ -525,42 +597,40 @@ def main():
             print(f"{g}: 全部失败（{len(items)}）")
             continue
         med = speeds[len(speeds) // 2]
-        fast = sum(1 for r in items if r["tag"] == TAG_FAST)
-        print(f"{g}: 节点 {len(items)} | 有响应 {len(speeds)} | 均值中位 {med:.2f} | 最快 {speeds[0]:.2f} | 【还行】{fast}")
+        scores = [r["score"] for r in items if not r.get("dropped")]
+        avg_sc = sum(scores) / len(scores) if scores else 0.0
+        print(f"{g}: 节点 {len(items)} | 有响应 {len(speeds)} | 均值中位 {med:.2f} | 最快 {speeds[0]:.2f} | 平均综合分 {avg_sc:.1f}")
 
-    tag_counts = {t: sum(1 for r in rows if r["tag"] == t and not r.get("dropped")) for t in TAG_ORDER}
-    print("\n=== 备注统计 ===")
-    print(" | ".join(f"{t}:{c}" for t, c in tag_counts.items()) + f" | 剔除超时:{len(drop)}")
-
-    fake = [r for r in rows if r["delay_ms"] is not None and r["delay_ms"] < 1000
-            and r["mbps_avg"] < args.low_mbps and r["tag"] != TAG_BAD]
-    if fake:
-        print(f"\n=== 延迟 <1000ms 但速度 <{args.low_mbps}Mbps（{len(fake)} 个）===")
-        for r in fake:
-            print(f"  延迟 {r['delay_ms']}ms | 均值 {r['mbps_avg']:.2f} | {r['tag']} | {r['name']}")
+    alive_rows = [r for r in rows if not r.get("dropped")]
+    print("\n=== 打分统计 ===")
+    if alive_rows:
+        scs = sorted(r["score"] for r in alive_rows)
+        print(f"保留 {len(alive_rows)} | 综合分 最高 {scs[-1]:.1f} / 中位 {scs[len(scs)//2]:.1f} / 最低 {scs[0]:.1f} | 剔除超时 {len(drop)}")
 
     changed = None
     dropped_n = 0
     if not args.no_annotate:
-        tag_by_name = {r["name"]: r["tag"] for r in rows if not r.get("dropped")}
         avg_by_name = {r["name"]: r["mbps_avg"] for r in rows if not r.get("dropped")}
-        changed, total, dropped_n = annotate_clash(args.config, tag_by_name, avg_by_name, drop_names=drop)
-        print(f"\n[ANNOTATE] clash.yaml 已更新: 改名 {changed} / 正式版总节点 {total}（含1个置顶时间节点）/ 剔除超时 {dropped_n}，已按标签与速度排序")
+        score_by_name = {r["name"]: r["score"] for r in rows if not r.get("dropped")}
+        changed, total, dropped_n = annotate_clash(args.config, avg_by_name, drop_names=drop, score_by_name=score_by_name)
+        print(f"\n[ANNOTATE] clash.yaml 已更新: 改名 {changed} / 正式版总节点 {total}（含1个置顶时间节点）/ 剔除超时 {dropped_n}，已按综合分排序")
 
     json_path = args.json or os.path.join(ROOT, "logs", f"speedtest-{datetime.now().strftime('%Y-%m-%d')}.json")
     try:
         os.makedirs(os.path.dirname(json_path), exist_ok=True)
         with open(json_path, "w", encoding="utf8") as f:
             json.dump({"time": datetime.now().isoformat(timespec="seconds"),
-                       "fast_mbps": args.fast_mbps, "low_mbps": args.low_mbps,
+                       "weights": {"speed": W_SPEED, "latency": W_LATENCY},
+                       "targets": list(TARGETS),
                        "rounds": rounds, "dropped": len(drop), "nodes": rows}, f, ensure_ascii=False, indent=2)
         print(f"[INFO] 明细已写入 {os.path.relpath(json_path, ROOT)}")
     except Exception as exc:
         print(f"[WARN] 写 JSON 失败: {exc}")
 
+    kept = len(rows) - len(drop)
+    avg_score = (sum(r["score"] for r in rows if not r.get("dropped")) / kept) if kept else 0.0
     print(f"\n[SUMMARY] total={len(rows)} ok={ok_cnt} fail={len(rows)-ok_cnt} dropped={len(drop)} "
-          f"fast={tag_counts[TAG_FAST]} normal={tag_counts[TAG_NORMAL]} "
-          f"bad={tag_counts[TAG_BAD]} elapsed={time.time()-t_start:.0f}s")
+          f"kept={kept} avg_score={avg_score:.1f} elapsed={time.time()-t_start:.0f}s")
     return 0
 
 
