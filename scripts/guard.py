@@ -144,19 +144,48 @@ def scan_yaml_structure(doc):
     return errors
 
 
-def scan_text(text, filename=""):
-    """扫描文本中的个人信息/密钥特征，返回 [(rule, line_no)]。"""
+def _proxy_strings(doc):
+    """收集 doc.proxies 内所有字符串叶子（公开节点字段，如 ws path /home/china）。"""
+    out = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+        elif isinstance(o, str):
+            out.append(o)
+
+    if isinstance(doc, dict):
+        for p in doc.get("proxies") or []:
+            walk(p)
+    return out
+
+
+def scan_text(text, filename="", doc=None):
+    """扫描文本中的个人信息/密钥特征，返回 [(rule, line_no)]。
+    doc 提供时：命中串若出现在代理节点公开字段里（如节点 ws path `/home/china`），
+    属公开节点参数而非本机个人路径，豁免「个人路径.home」。"""
+    exempt = _proxy_strings(doc) if doc is not None else []
     hits = []
     for idx, line in enumerate(text.splitlines(), 1):
         for rule, pat in TEXT_RULES:
-            if pat.search(line):
-                hits.append((rule, idx))
+            m = pat.search(line)
+            if not m:
+                continue
+            if rule == "个人路径.home" and exempt:
+                frag = m.group(0)
+                if any(frag in s for s in exempt):
+                    continue
+            hits.append((rule, idx))
     return hits
 
 
 def scan_clash_text(text, doc=None):
     """扫描 Clash 配置文本 + 已解析的 doc 结构。返回 [(rule, line_no_or_detail)]。"""
-    hits = [(rule, line) for rule, line in scan_text(text)]
+    hits = [(rule, line) for rule, line in scan_text(text, doc=doc)]
     if doc is not None:
         for rule, detail in scan_yaml_structure(doc):
             hits.append((rule, detail))
@@ -172,16 +201,17 @@ def scan_file(path, clash_mode=None):
         return [("无法读取", str(exc))]
     if clash_mode is None:
         clash_mode = os.path.basename(path).startswith("clash") and path.endswith((".yaml", ".yml"))
-    hits = scan_text(text)
+    doc = None
     if clash_mode:
         try:
             import yaml
             doc = yaml.safe_load(text)
         except Exception:
             doc = None
-        if doc is not None:
-            for rule, detail in scan_yaml_structure(doc):
-                hits.append((rule, detail))
+    hits = scan_text(text, doc=doc)
+    if doc is not None:
+        for rule, detail in scan_yaml_structure(doc):
+            hits.append((rule, detail))
     return hits
 
 
