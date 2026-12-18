@@ -202,6 +202,14 @@ def measure_delay(api, name, timeout_ms=5000):
     return None
 
 
+def measure_delay_retry(api, name, timeout_ms):
+    """本机延迟预筛用：首次失败再试一次，避免抖动节点被误杀。"""
+    d = measure_delay(api, name, timeout_ms)
+    if d is None:
+        d = measure_delay(api, name, timeout_ms)
+    return d
+
+
 def measure_speed(port, name, nbytes, timeout_s):
     url = SPEED_URL.format(bytes=nbytes)
     fmt = '{"http_code":%{http_code},"size":%{size_download},"time_total":%{time_total},"ttfb":%{time_starttransfer}}'
@@ -478,6 +486,10 @@ def main():
     ap.add_argument("--concurrency", type=int, default=5, help="并发节点数")
     ap.add_argument("--rounds", type=int, default=3, help="测速轮数（默认 3；全部轮次无数据才剔除）")
     ap.add_argument("--delay-workers", type=int, default=32, help="延迟测试并发")
+    ap.add_argument("--no-prefilter", action="store_true", help="关闭本机延迟预筛（全部节点都做完整测速）")
+    ap.add_argument("--prefilter-workers", type=int, default=64, help="本机延迟预筛并发（默认 64）")
+    ap.add_argument("--prefilter-delay", type=int, default=2000, help="本机延迟预筛阈值毫秒（默认 2000，失败重试一次）")
+    ap.add_argument("--prefilter-per-group", type=int, default=50, help="预筛后每组按本机延迟保留前 N（默认 50；0=不限）")
     ap.add_argument("--target-repeats", type=int, default=TARGET_REPEATS, help="每个目标 TTFB 测几次（默认 2）")
     ap.add_argument("--target-timeout", type=int, default=TARGET_TIMEOUT_S, help="单次目标请求超时秒数（默认 6）")
     ap.add_argument("--target-concurrency", type=int, default=8, help="目标延迟并发节点数（默认 8）")
@@ -509,36 +521,55 @@ def main():
         proc, api, ports = start_mihomo(clash_bin, proxies, tmpdir)
         try:
             delays = {}
-            with ThreadPoolExecutor(max_workers=args.delay_workers) as ex:
-                futs = {ex.submit(measure_delay, api, n): n for n in names}
+            with ThreadPoolExecutor(max_workers=max(1, args.prefilter_workers)) as ex:
+                futs = {ex.submit(measure_delay_retry, api, n, args.prefilter_delay): n for n in names}
                 for fut in as_completed(futs):
                     delays[futs[fut]] = fut.result()
             alive = [n for n in names if delays.get(n) is not None]
-            print(f"[INFO] 延迟可达 {len(alive)} / {len(names)}", flush=True)
+            if args.no_prefilter:
+                kept_names = list(names)
+                pre_dropped = set()
+                print(f"[INFO] 本机延迟探测（未启用预筛）: 可达 {len(alive)} / {len(names)}", flush=True)
+            else:
+                buckets = OrderedDict()
+                for n in alive:
+                    buckets.setdefault(gmap.get(n, "?"), []).append(n)
+                kept_names = []
+                for g, items in buckets.items():
+                    items.sort(key=lambda x: (delays.get(x) or 999999, x))
+                    if args.prefilter_per_group > 0:
+                        items = items[: args.prefilter_per_group]
+                    kept_names.extend(items)
+                pre_dropped = set(names) - set(kept_names)
+                print(
+                    f"[INFO] 本机延迟预筛(≤{args.prefilter_delay}ms，失败重试1次): 存活 {len(alive)} / {len(names)} | "
+                    f"每组前 {args.prefilter_per_group or '不限'} -> 进入完整测速 {len(kept_names)} | 预筛剔除 {len(pre_dropped)}",
+                    flush=True,
+                )
 
-            tgt = {n: {} for n in names}
-            print(f"[INFO] 目标延迟：{len(names)} 节点 × {len(TARGETS)} 目标（{'/'.join(TARGETS)}）× {args.target_repeats} 次", flush=True)
+            tgt = {n: {} for n in kept_names}
+            print(f"[INFO] 目标延迟：{len(kept_names)} 节点 × {len(TARGETS)} 目标（{'/'.join(TARGETS)}）× {args.target_repeats} 次", flush=True)
             done_t = 0
             with ThreadPoolExecutor(max_workers=max(1, args.target_concurrency)) as ex:
-                futs = {ex.submit(measure_targets, ports[n], args.target_repeats, args.target_timeout): n for n in names}
+                futs = {ex.submit(measure_targets, ports[n], args.target_repeats, args.target_timeout): n for n in kept_names}
                 for fut in as_completed(futs):
                     n = futs[fut]
                     tgt[n] = fut.result()
                     done_t += 1
-                    if done_t % 20 == 0 or done_t == len(names):
-                        print(f"[INFO] 目标延迟进度 {done_t}/{len(names)} ({time.time()-t_start:.0f}s)", flush=True)
+                    if done_t % 20 == 0 or done_t == len(kept_names):
+                        print(f"[INFO] 目标延迟进度 {done_t}/{len(kept_names)} ({time.time()-t_start:.0f}s)", flush=True)
 
             for rnd in range(1, rounds + 1):
                 done = 0
                 with ThreadPoolExecutor(max_workers=max(1, args.concurrency)) as ex:
-                    futs = {ex.submit(measure_speed, ports[n], n, args.bytes, args.timeout): n for n in names}
+                    futs = {ex.submit(measure_speed, ports[n], n, args.bytes, args.timeout): n for n in kept_names}
                     for fut in as_completed(futs):
                         n, res = fut.result()
                         res["round"] = rnd
                         results[n].append(res)
                         done += 1
-                        if done % 20 == 0 or done == len(names):
-                            print(f"[INFO] 第 {rnd}/{rounds} 轮进度 {done}/{len(names)} ({time.time()-t_start:.0f}s)", flush=True)
+                        if done % 20 == 0 or done == len(kept_names):
+                            print(f"[INFO] 第 {rnd}/{rounds} 轮进度 {done}/{len(kept_names)} ({time.time()-t_start:.0f}s)", flush=True)
         finally:
             proc.terminate()
             try:
@@ -548,9 +579,8 @@ def main():
 
     drop = set()
     if args.drop_timeout:
-        # 超时/无响应节点：所有轮次下载均无数据（0 字节/连不上）才剔除，不写入正式版。
-        # 不再单看延迟：实测存在延迟测试 None、但后续轮次能下载的抖动节点，不能在延迟阶段直接判死
-        drop = {n for n in names if not any(s.get("ok") for s in results[n])}
+        # 本机延迟预筛剔除（不可达 / 超过阈值 / 组内裁剪）+ 完整测速三轮均无数据的节点
+        drop = set(pre_dropped) | {n for n in kept_names if not any(s.get("ok") for s in results[n])}
 
     rows = []
     for n in names:
@@ -575,6 +605,7 @@ def main():
             "speed_score": round(score_speed(avg), 1),
             "latency_score": round(score_latency(lat), 1),
             "score": composite_score(avg, lat),
+            "prefilter_dropped": n in pre_dropped,
             "dropped": n in drop,
         })
     rows.sort(key=lambda x: (-x["score"], -x["mbps_avg"], x["name"]))
@@ -622,6 +653,8 @@ def main():
             json.dump({"time": datetime.now().isoformat(timespec="seconds"),
                        "weights": {"speed": W_SPEED, "latency": W_LATENCY},
                        "targets": list(TARGETS),
+                       "prefilter": {"enabled": not args.no_prefilter, "delay_ms": args.prefilter_delay,
+                                     "per_group": args.prefilter_per_group, "dropped": len(pre_dropped)},
                        "rounds": rounds, "dropped": len(drop), "nodes": rows}, f, ensure_ascii=False, indent=2)
         print(f"[INFO] 明细已写入 {os.path.relpath(json_path, ROOT)}")
     except Exception as exc:
