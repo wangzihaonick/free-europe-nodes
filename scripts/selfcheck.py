@@ -21,8 +21,14 @@ import guard  # noqa: E402
 
 # 短命名格式：[前缀测速标签] 国旗(2 个区域指示符)或 🌐 + 空格 + 中文地区 + 可选城市 + 可选 " #N"
 # 测速备注由 speedtest.py 加在名字前缀：【还行】/【一般】/【差】（兼容旧标签【快】与旧后缀标签）
-# 置顶提示虚拟节点（speedtest.py 写入）豁免命名规则
-ADVISORY_NAME = "提示：免费节点，快慢不代表当前速度"
+# 置顶时间占位虚拟节点（speedtest.py 写入，名字=生成时间）豁免命名规则
+ADVISORY_LEGACY = "提示：免费节点，快慢不代表当前速度"
+ADVISORY_PREFIX = "更新时间 "
+
+
+def is_advisory(name):
+    n = str(name or "")
+    return n == ADVISORY_LEGACY or n.startswith(ADVISORY_PREFIX)
 NAMING_RE = re.compile(
     r"^(?:【(?:还行|快|一般|差)(?: \d+(?:\.\d+)?M)?】)?"
     r"(?:[\U0001F1E6-\U0001F1FF]{2}|\U0001F310) [^\s#]+(?: [^\s#]+)?(?: #\d+)?"
@@ -66,7 +72,7 @@ def main():
         name = str(p.get("name") or "").strip()
         if not name:
             errs.append(f"proxies[{i}] 缺 name")
-        elif name != ADVISORY_NAME and not NAMING_RE.match(name):
+        elif not is_advisory(name) and not NAMING_RE.match(name):
             errs.append(f"节点名不符合统一格式: {name}")
         names.append(name)
         ptype = str(p.get("type") or "").lower()
