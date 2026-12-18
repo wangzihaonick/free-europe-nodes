@@ -20,7 +20,7 @@ import update  # noqa: E402
 import guard  # noqa: E402
 
 # 短命名格式：[前缀测速标签] 国旗(2 个区域指示符)或 🌐 + 空格 + 中文地区 + 可选城市 + 可选 " #N"
-# 测速备注由 speedtest.py 加在名字前缀：速度 X 兆（兼容旧格式 【还行 16.9M】 与旧后缀标签）
+# 测速备注由 speedtest.py 加在名字前缀：速度 19M（兼容旧格式 【还行 16.9M】 / 速度 19 兆 与旧后缀标签）
 # 置顶时间占位虚拟节点（speedtest.py 写入，名字=生成时间）豁免命名规则
 ADVISORY_LEGACY = "提示：免费节点，快慢不代表当前速度"
 ADVISORY_PREFIX = "更新时间 "
@@ -30,7 +30,7 @@ def is_advisory(name):
     n = str(name or "")
     return n == ADVISORY_LEGACY or n.startswith(ADVISORY_PREFIX)
 NAMING_RE = re.compile(
-    r"^(?:【(?:还行|快|一般|差)(?: \d+(?:\.\d+)?M)?】|速度 \d+(?:\.\d+)? ?兆 ?)?"
+    r"^(?:【(?:还行|快|一般|差)(?: \d+(?:\.\d+)?M)?】|速度 \d+(?:\.\d+)? ?[M兆] ?)?"
     r"(?:[\U0001F1E6-\U0001F1FF]{2}|\U0001F310) [^\s#]+(?: [^\s#]+)?(?: #\d+)?"
     r"(?: (?:【还行】|【快】|【一般】|【差】|⚡|🚶|🐢|🐌|❌|快|普通|低质量|差|不可用))?$"
 )
