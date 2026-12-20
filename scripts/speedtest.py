@@ -104,6 +104,13 @@ def free_port():
         return s.getsockname()[1]
 
 
+def chunks(items, size):
+    """按批切分，配合 --batch-size 控制单次 mihomo 的 listener/句柄数量。"""
+    size = max(1, int(size))
+    for i in range(0, len(items), size):
+        yield items[i:i + size]
+
+
 def alloc_ports(count):
     """一次同时占住再释放，保证返回的端口互不重复（Linux 上逐个 free_port 会拿到同一个端口导致 listener 重名）。"""
     socks = []
@@ -262,6 +269,62 @@ def build_group_map(doc, node_names):
     return gmap
 
 
+# ===== 地区过滤规则（Master 2026-12-21 定） =====
+# 从节点名识别 ISO 地区码（国旗 emoji 或中文名），用于按地区应用速度门槛
+_FLAG_RE = re.compile(r"[\U0001F1E6-\U0001F1FF]{2}")
+_REGION_CN = {
+    "香港": "HK", "台湾": "TW", "日本": "JP", "新加坡": "SG", "韩国": "KR",
+    "马来西亚": "MY", "泰国": "TH", "越南": "VN", "印尼": "ID", "菲律宾": "PH",
+    "印度": "IN", "美国": "US", "加拿大": "CA",
+}
+_ASIA_CODES = {"KR", "MY", "TH", "VN", "ID", "PH", "IN"}
+# 与 update.py 的 EU_CODES 保持一致（含 EEA/英国/巴尔干/东欧）
+_EU_CODES = {
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR",
+    "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL",
+    "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+    "GB", "UK", "CH", "NO", "IS", "LI", "AD", "MC", "SM", "VA",
+    "AL", "BA", "ME", "MK", "RS", "MD", "UA", "BY", "RU",
+}
+# 港台日：全部保留，不设速度门槛（只剔 0M/无数据）；新加坡 >=10M 才留；其他亚洲国家直接删
+_KEEP_SLOW_ASIA = {"HK", "TW", "JP"}
+# 0M/无速度判定阈值（显示会四舍五入成 0.0M 的视为 0M）
+ZERO_MBPS = 0.05
+
+
+def region_code(name):
+    """从节点名提取地区码：优先国旗 emoji，其次中文国名。"""
+    nm = str(name or "")
+    flags = _FLAG_RE.findall(nm)
+    if flags:
+        return "".join(chr(ord(c) - 0x1F1E6 + 65) for c in flags[0])
+    for cn, code in _REGION_CN.items():
+        if cn in nm:
+            return code
+    return ""
+
+
+def region_action(name, avg):
+    """返回 (action, reason)：drop=删除 / keep=保留 / cap=参与地区数量上限（按速度排序选取）。
+    0M/无速度一律删除；港台日全部保留不设门槛；SG >=10M；其他亚洲国家删；
+    欧洲 >=15M 且按速度取前 20；美加不设速度兜底、按速度取前 10（不足 10 全留）；其他 >=10M。"""
+    code = region_code(name)
+    # 0M / 无速度：一律删除，东亚核心区也不留（小水管是低速，不是 0M）
+    if avg is None or float(avg) < ZERO_MBPS:
+        return "drop", "0M/无速度"
+    if code in _KEEP_SLOW_ASIA:
+        return "keep", "港台日全部保留"
+    if code == "SG":
+        return ("keep", "新加坡 >=10M") if avg >= 10 else ("drop", "新加坡 <10M")
+    if code in _ASIA_CODES:
+        return "drop", "其他亚洲国家"
+    if code in _EU_CODES:
+        return ("cap", "欧洲 >=15M 前20") if avg >= 15 else ("drop", "欧洲 <15M")
+    if code in {"US", "CA"}:
+        return "cap", "美加按速度前10"
+    return ("keep", "其他 >=10M") if avg >= 10 else ("drop", "其他 <10M")
+
+
 TAG_PREFIX_RE = re.compile(
     r"^(?:【(?:还行|一般|差|快|速度)(?:\s+\d+(?:\.\d+)?\s*[M兆])?】|速度\s+\d+(?:\.\d+)?\s*[M兆])\s*"
 )
@@ -387,6 +450,36 @@ def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None):
         p["name"] = new
         items.append((p, new, avg, sc))
     items.sort(key=sort_key)
+
+    # 地区过滤（Master 2026-12-21 规则）：先按动作分类，再对 EU/US/CA 按均速降序取前 N（不足 N 全留）
+    cap_limit = {"EU": 20, "US": 10, "CA": 10}
+    cap_pool = {}
+    region_kept = []
+    region_drop_names = set()
+    for it in items:
+        p, new_name, avg, sc = it
+        base = strip_tag(new_name)
+        code = region_code(base)
+        action, reason = region_action(base, avg)
+        if action == "drop":
+            region_drop_names.add(new_name)
+            continue
+        if action == "cap":
+            gkey = "EU" if code in _EU_CODES else code
+            cap_pool.setdefault(gkey, []).append(it)
+            continue
+        region_kept.append(it)
+    for gkey, pool in cap_pool.items():
+        # 配额选取按均速 Mbps 从高到低（同速按综合分、名字稳定排序）
+        pool.sort(key=lambda it: (-float(it[2] or 0), -float(it[3] or 0), it[1]))
+        limit = cap_limit.get(gkey, 999)
+        region_kept.extend(pool[:limit])
+        for it in pool[limit:]:
+            region_drop_names.add(it[1])
+    region_drop = len(region_drop_names)
+    if region_drop:
+        print(f"[INFO] 地区规则剔除 {region_drop} 个（港台日全留 / 新加坡>=10M / 其他亚洲删 / 欧洲>=15M按速度前20 / 美加按速度前10 / 其他>=10M）", flush=True)
+    items = [it for it in items if it[1] not in region_drop_names]
     doc["proxies"] = [{"name": adv, "type": "http", "server": "127.0.0.1", "port": 1}] + [it[0] for it in items]
     kept_new = {it[1] for it in items}
     order = {it[1]: i for i, it in enumerate(items)}
@@ -457,6 +550,7 @@ def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None):
         )
     )
     header.append("# 测速备注(三轮下载测速 + Google/GitHub/X/电报 4 目标 TTFB): 节点名前缀「【速度 XM】」=均速 Mbps；节点与各分组内按综合分排序（速度分60% + 延迟分40%，延迟分按4目标TTFB均值，500ms满分/2500ms零分）；三轮均无数据节点已剔除")
+    header.append("# 地区规则: 0M全删；港/台/日全部保留不设门槛；新加坡>=10M；其他亚洲国家删；欧洲>=15M按速度取前20；美国/加拿大按速度各取前10（不足10全留）；其他>=10M")
     header.append("# 置顶节点为生成时间占位（不可连接）: " + adv)
 
     body = yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=4096)
@@ -484,12 +578,14 @@ def main():
     ap.add_argument("--bytes", type=int, default=4_000_000, help="单节点单轮下载字节数")
     ap.add_argument("--timeout", type=int, default=15, help="单节点单轮下载超时（秒）")
     ap.add_argument("--concurrency", type=int, default=5, help="并发节点数")
+    ap.add_argument("--batch-size", type=int, default=120,
+                    help="每批节点数（每批单独起一个 mihomo，控制同时打开的 listener/文件句柄数，默认 120）")
     ap.add_argument("--rounds", type=int, default=3, help="测速轮数（默认 3；全部轮次无数据才剔除）")
     ap.add_argument("--delay-workers", type=int, default=32, help="延迟测试并发")
     ap.add_argument("--no-prefilter", action="store_true", help="关闭本机延迟预筛（全部节点都做完整测速）")
     ap.add_argument("--prefilter-workers", type=int, default=64, help="本机延迟预筛并发（默认 64）")
     ap.add_argument("--prefilter-delay", type=int, default=2000, help="本机延迟预筛阈值毫秒（默认 2000，失败重试一次）")
-    ap.add_argument("--prefilter-per-group", type=int, default=50, help="预筛后每组按本机延迟保留前 N（默认 50；0=不限）")
+    ap.add_argument("--prefilter-per-group", type=int, default=50, help="预筛后每组按本机延迟保留前 N（默认 50；0=不限；港/台/日组始终不限）")
     ap.add_argument("--target-repeats", type=int, default=TARGET_REPEATS, help="每个目标 TTFB 测几次（默认 2）")
     ap.add_argument("--target-timeout", type=int, default=TARGET_TIMEOUT_S, help="单次目标请求超时秒数（默认 6）")
     ap.add_argument("--target-concurrency", type=int, default=8, help="目标延迟并发节点数（默认 8）")
@@ -517,70 +613,103 @@ def main():
           f"超时 {args.timeout}s | 并发 {args.concurrency}")
 
     results = {n: [] for n in names}
-    with tempfile.TemporaryDirectory(prefix="mihomo-speed-") as tmpdir:
-        proc, api, ports = start_mihomo(clash_bin, proxies, tmpdir)
-        try:
-            delays = {}
-            with ThreadPoolExecutor(max_workers=max(1, args.prefilter_workers)) as ex:
-                futs = {ex.submit(measure_delay_retry, api, n, args.prefilter_delay): n for n in names}
-                for fut in as_completed(futs):
-                    delays[futs[fut]] = fut.result()
-            alive = [n for n in names if delays.get(n) is not None]
-            if args.no_prefilter:
-                kept_names = list(names)
-                pre_dropped = set()
-                print(f"[INFO] 本机延迟探测（未启用预筛）: 可达 {len(alive)} / {len(names)}", flush=True)
-            else:
-                buckets = OrderedDict()
-                for n in alive:
-                    buckets.setdefault(gmap.get(n, "?"), []).append(n)
-                kept_names = []
-                for g, items in buckets.items():
-                    items.sort(key=lambda x: (delays.get(x) or 999999, x))
-                    if args.prefilter_per_group > 0:
-                        items = items[: args.prefilter_per_group]
-                    kept_names.extend(items)
-                pre_dropped = set(names) - set(kept_names)
-                print(
-                    f"[INFO] 本机延迟预筛(≤{args.prefilter_delay}ms，失败重试1次): 存活 {len(alive)} / {len(names)} | "
-                    f"每组前 {args.prefilter_per_group or '不限'} -> 进入完整测速 {len(kept_names)} | 预筛剔除 {len(pre_dropped)}",
-                    flush=True,
-                )
+    proxy_by_name = {str(p["name"]): p for p in proxies}
 
-            tgt = {n: {} for n in kept_names}
-            print(f"[INFO] 目标延迟：{len(kept_names)} 节点 × {len(TARGETS)} 目标（{'/'.join(TARGETS)}）× {args.target_repeats} 次", flush=True)
-            done_t = 0
+    def run_with_batch_mihomo(batch_proxies, fn):
+        """一批节点起一个临时 mihomo，返回 fn(api, ports) 的结果，用完立即关闭。"""
+        with tempfile.TemporaryDirectory(prefix="mihomo-speed-") as tmpdir:
+            proc, api, ports = start_mihomo(clash_bin, batch_proxies, tmpdir)
+            try:
+                return fn(api, ports)
+            finally:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except Exception:
+                    proc.kill()
+
+    delay_batches = list(chunks(proxies, args.batch_size))
+    print(f"[INFO] 分 {len(delay_batches)} 批延迟预筛（每批≤{args.batch_size} 节点）", flush=True)
+    delays = {}
+    for bi, batch in enumerate(delay_batches, 1):
+        bnames = [str(p["name"]) for p in batch]
+
+        def probe_delay(api, ports, bnames=bnames):
+            out = {}
+            with ThreadPoolExecutor(max_workers=max(1, args.prefilter_workers)) as ex:
+                futs = {ex.submit(measure_delay_retry, api, n, args.prefilter_delay): n for n in bnames}
+                for fut in as_completed(futs):
+                    out[futs[fut]] = fut.result()
+            return out
+
+        delays.update(run_with_batch_mihomo(batch, probe_delay))
+        print(f"[INFO] 延迟批次 {bi}/{len(delay_batches)} 完成（{len(bnames)} 节点，累计 {time.time()-t_start:.0f}s）", flush=True)
+
+    alive = [n for n in names if delays.get(n) is not None]
+    if args.no_prefilter:
+        kept_names = list(names)
+        pre_dropped = set()
+        print(f"[INFO] 本机延迟探测（未启用预筛）: 可达 {len(alive)} / {len(names)}", flush=True)
+    else:
+        buckets = OrderedDict()
+        for n in alive:
+            buckets.setdefault(gmap.get(n, "?"), []).append(n)
+        kept_names = []
+        for g, items in buckets.items():
+            items.sort(key=lambda x: (delays.get(x) or 999999, x))
+            # 港/台/日全部保留（不设速度门槛）：不做每组前 N 预筛裁剪，可达即进入完整测速
+            if args.prefilter_per_group > 0 and g not in ("🇭🇰 香港组", "🇹🇼 台湾组", "🇯🇵 日本组"):
+                items = items[: args.prefilter_per_group]
+            kept_names.extend(items)
+        pre_dropped = set(names) - set(kept_names)
+        print(
+            f"[INFO] 本机延迟预筛(≤{args.prefilter_delay}ms，失败重试1次): 存活 {len(alive)} / {len(names)} | "
+            f"每组前 {args.prefilter_per_group or '不限'} -> 进入完整测速 {len(kept_names)} | 预筛剔除 {len(pre_dropped)}",
+            flush=True,
+        )
+
+    tgt = {n: {} for n in kept_names}
+    kept_batches = list(chunks(kept_names, args.batch_size))
+    print(f"[INFO] 目标延迟+测速分 {len(kept_batches)} 批（{len(kept_names)} 节点）：{len(TARGETS)} 目标 × {args.target_repeats} 次，"
+          f"下载 {rounds} 轮 × {args.bytes/1e6:.1f}MB", flush=True)
+    done_t = 0
+    done_round = {r: 0 for r in range(1, rounds + 1)}
+    for bi, batch_names in enumerate(kept_batches, 1):
+        batch_proxies = [proxy_by_name[n] for n in batch_names]
+
+        def full_test(api, ports, batch_names=batch_names):
+            nonlocal done_t
             with ThreadPoolExecutor(max_workers=max(1, args.target_concurrency)) as ex:
-                futs = {ex.submit(measure_targets, ports[n], args.target_repeats, args.target_timeout): n for n in kept_names}
+                futs = {ex.submit(measure_targets, ports[n], args.target_repeats, args.target_timeout): n for n in batch_names}
                 for fut in as_completed(futs):
                     n = futs[fut]
                     tgt[n] = fut.result()
                     done_t += 1
                     if done_t % 20 == 0 or done_t == len(kept_names):
                         print(f"[INFO] 目标延迟进度 {done_t}/{len(kept_names)} ({time.time()-t_start:.0f}s)", flush=True)
-
             for rnd in range(1, rounds + 1):
-                done = 0
                 with ThreadPoolExecutor(max_workers=max(1, args.concurrency)) as ex:
-                    futs = {ex.submit(measure_speed, ports[n], n, args.bytes, args.timeout): n for n in kept_names}
+                    futs = {ex.submit(measure_speed, ports[n], n, args.bytes, args.timeout): n for n in batch_names}
                     for fut in as_completed(futs):
                         n, res = fut.result()
                         res["round"] = rnd
                         results[n].append(res)
-                        done += 1
-                        if done % 20 == 0 or done == len(kept_names):
-                            print(f"[INFO] 第 {rnd}/{rounds} 轮进度 {done}/{len(kept_names)} ({time.time()-t_start:.0f}s)", flush=True)
-        finally:
-            proc.terminate()
-            try:
-                proc.wait(timeout=5)
-            except Exception:
-                proc.kill()
+                        done_round[rnd] += 1
+                        if done_round[rnd] % 20 == 0 or done_round[rnd] == len(kept_names):
+                            print(f"[INFO] 第 {rnd}/{rounds} 轮进度 {done_round[rnd]}/{len(kept_names)} ({time.time()-t_start:.0f}s)", flush=True)
+
+        run_with_batch_mihomo(batch_proxies, full_test)
+        print(f"[INFO] 测速批次 {bi}/{len(kept_batches)} 完成（{len(batch_names)} 节点，累计 {time.time()-t_start:.0f}s）", flush=True)
 
     drop = set()
     if args.drop_timeout:
         # 本机延迟预筛剔除（不可达 / 超过阈值 / 组内裁剪）+ 完整测速三轮均无数据的节点
         drop = set(pre_dropped) | {n for n in kept_names if not any(s.get("ok") for s in results[n])}
+        # 0 兆剔除：三轮均速 <ZERO_MBPS（四舍五入显示 0.0M）视为 0M 不可用；港台日也不留 0M
+        zero = {n for n in kept_names if sum(float(s.get("mbps") or 0) for s in results[n]) / max(1, len(results[n])) < ZERO_MBPS}
+        drop |= zero
+        if zero:
+            print(f"[INFO] 0 兆/极低速剔除 {len(zero)} 个: {list(zero)[:5]}", flush=True)
 
     rows = []
     for n in names:
