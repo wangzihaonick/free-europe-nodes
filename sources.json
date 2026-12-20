@@ -18,5 +18,42 @@
   {
     "name": "anaer",
     "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+  },
+  {
+    "name": "au-sg",
+    "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/clash-SG.yaml",
+    "country": "SG"
+  },
+  {
+    "name": "au-jp",
+    "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/clash-JP.yaml",
+    "country": "JP"
+  },
+  {
+    "name": "au-hk",
+    "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/clash-HK.yaml",
+    "country": "HK"
+  },
+  {
+    "name": "au-kr",
+    "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/clash-KR.yaml",
+    "country": "KR"
+  },
+  {
+    "name": "au-tw",
+    "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/clash-TW.yaml",
+    "country": "TW"
+  },
+  {
+    "name": "ermaozi",
+    "url": "https://blog.ermao.net/sub/clash/ermao.net"
+  },
+  {
+    "name": "vpnsub",
+    "url": "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml"
+  },
+  {
+    "name": "legacy-agg",
+    "url": "legacy.yaml"
   }
 ]
