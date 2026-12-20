@@ -569,7 +569,9 @@ def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None):
     with open(tmp, "w", encoding="utf8") as f:
         f.write(full_text)
     os.replace(tmp, path)
-    return changed, len(doc["proxies"]), dropped_present
+    inv = {new: old for old, new in mapping.items()}
+    region_drop_old = {inv.get(n, n) for n in region_drop_names}
+    return changed, len(doc["proxies"]), dropped_present, region_drop_old
 
 
 def main():
@@ -772,8 +774,15 @@ def main():
     if not args.no_annotate:
         avg_by_name = {r["name"]: r["mbps_avg"] for r in rows if not r.get("dropped")}
         score_by_name = {r["name"]: r["score"] for r in rows if not r.get("dropped")}
-        changed, total, dropped_n = annotate_clash(args.config, avg_by_name, drop_names=drop, score_by_name=score_by_name)
-        print(f"\n[ANNOTATE] clash.yaml 已更新: 改名 {changed} / 正式版总节点 {total}（含1个置顶时间节点）/ 剔除超时 {dropped_n}，已按综合分排序")
+        changed, total, dropped_n, region_drop_old = annotate_clash(args.config, avg_by_name, drop_names=drop, score_by_name=score_by_name)
+        # 地区规则剔除的节点同步标记到结果 JSON/README，避免统计口径与正式配置不一致
+        if region_drop_old:
+            dropped_set = set(drop) | region_drop_old
+            for r in rows:
+                if r["name"] in region_drop_old:
+                    r["dropped"] = True
+            drop = dropped_set
+        print(f"\n[ANNOTATE] clash.yaml 已更新: 改名 {changed} / 正式版总节点 {total}（含1个置顶时间节点）/ 剔除超时 {dropped_n} / 地区规则剔除 {len(region_drop_old)}，已按综合分排序")
 
     json_path = args.json or os.path.join(ROOT, "logs", f"speedtest-{datetime.now().strftime('%Y-%m-%d')}.json")
     try:
