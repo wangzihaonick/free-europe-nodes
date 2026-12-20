@@ -9,7 +9,7 @@
 - 排除中国大陆节点与中东节点（香港/台湾保留在各自分组）
 - 抓取源顺序：先走本机代理（LOCAL_PROXY，默认 127.0.0.1:7890）→ ghfast.top 加速镜像 → 直连 raw（jsDelivr 最后兜底）
 - 用 mihomo 内核真实发起 generate_204 请求测延迟，低质量/超时节点全部丢弃
-- 分组：欧洲 / 香港 / 日本 / 台湾 / 美国 / 其他 + 总出口
+- 分组：总出口 → 欧洲 / 香港 / 台湾 / 日本 / 美国 / 其他（Master 2026-12-21 定序）
 - 所有节点名统一为短名「国旗 + 中文地区（+ 城市）」（如 🇧🇪 比利时、🇯🇵 日本 东京），重名追加 #2/#3，未知地区标 🌐 未知地区；速度标签由 speedtest.py 加在名字最前面（如 【还行】🇧🇪 比利时）
 - 不内嵌任何个人 FlClash 配置或 secret
 - 任一源失败不影响其他源；节点全空时非 0 退出，避免发布空配置
@@ -65,12 +65,12 @@ ALLOWED_TYPES = {
     "socks5", "http",
 }
 
-REGION_ORDER = ["eu", "hk", "jp", "tw", "us", "other"]
+REGION_ORDER = ["eu", "hk", "tw", "jp", "us", "other"]
 REGION_GROUPS = OrderedDict([
     ("eu", "🇪🇺 欧洲组"),
     ("hk", "🇭🇰 香港组"),
-    ("jp", "🇯🇵 日本组"),
     ("tw", "🇹🇼 台湾组"),
+    ("jp", "🇯🇵 日本组"),
     ("us", "🇺🇸 美国组"),
     ("other", "🌐 其他组"),
 ])
@@ -524,6 +524,22 @@ def valid_proxy(p):
     name = str(p.get("name") or "").strip()
     if not name or "undefined" in name.lower() or INFO_NAME_RE.search(name):
         return False
+    # 广告推广节点：sni/path 等连接字段里塞 t.me / http(s) 推广链接，guard 会拦截 URL 域名白名单，
+    # 且这类节点质量差，收集阶段直接剔除（含 URL 编码形式 %3a%2f%2f / %253a%252f%252f）
+    def _has_promo_url(o):
+        if isinstance(o, dict):
+            return any(_has_promo_url(v) for v in o.values())
+        if isinstance(o, list):
+            return any(_has_promo_url(v) for v in o)
+        if isinstance(o, str):
+            low = o.lower()
+            if "t.me/" in low or "vip.a3f.xyz" in low:
+                return True
+            if "http" in low and ("%3a" in low or "%253a" in low or "://" in low):
+                return True
+        return False
+    if _has_promo_url(p):
+        return False
     return True
 
 
@@ -609,7 +625,7 @@ def start_mihomo(clash_bin, proxies, tmpdir):
     err_file = open(err_path, "wb")
     proc = subprocess.Popen(
         [clash_bin, "-d", tmpdir, "-f", cfg_path],
-        stdout=subprocess.DEVNULL, stderr=err_file,
+        stdout=err_file, stderr=err_file,
     )
     api = f"http://127.0.0.1:{port}"
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -768,6 +784,12 @@ def main():
             seen_names.add(final)
             q = dict(p)
             q["name"] = final
+            # 源级地区标记：Au1rxx by-country 文件节点名无地区（hysteria2-xxx），
+            # 用 sources.json 里的 country 字段打标，保证 classify_region / readable_name 能识别。
+            # 注意不能改名——同名会让 mihomo 解析失败，显示名由后面 readable_name 统一生成
+            src_country = str(src.get("country") or "").strip().upper()
+            if src_country:
+                q["country"] = src_country
             if is_legacy:
                 q["_legacy"] = True
             kept.append(q)
@@ -886,8 +908,18 @@ def main():
     for k in REGION_ORDER:
         for p in buckets[k]:
             p["name"] = readable_name(p, used_display)
+            # country 仅为内部归类/命名用的辅助字段，不写入 clash 节点（非标准字段，且源里格式杂乱）
+            p.pop("country", None)
 
-    proxy_groups = []
+    chain = [REGION_GROUPS[k] for k in REGION_ORDER if buckets[k]] + ["DIRECT"]
+    # 总出口组放第一位，其后按 REGION_ORDER（欧洲 → 香港 → 台湾 → 日本 → 美国 → 其他）
+    proxy_groups = [{
+        "name": GROUP_OUT,
+        "type": "fallback",
+        "proxies": chain,
+        "url": HEALTH_URL,
+        "interval": 300,
+    }]
     for k in REGION_ORDER:
         if not buckets[k]:
             continue
@@ -899,15 +931,6 @@ def main():
             "interval": 300,
             "tolerance": 50,
         })
-    chain = [REGION_GROUPS[k] for k in REGION_ORDER if buckets[k]] + ["DIRECT"]
-
-    proxy_groups.append({
-        "name": GROUP_OUT,
-        "type": "fallback",
-        "proxies": chain,
-        "url": HEALTH_URL,
-        "interval": 300,
-    })
 
     cfg = {
         "mixed-port": 7890,
@@ -976,7 +999,8 @@ def main():
     )
     if args.pre:
         header += (
-            "# 阶段: 云端收集预处理版(clash-pre)，未做本机延迟/下载测速；延迟筛选、速度标签与超时剔除由本机流程生成正式 clash.yaml\n"
+            "# 阶段: 云端收集预处理版(clash-pre)，云端仅做协议解析校验（不做延迟筛选），未做本机延迟/下载测速；\n"
+            "# 本机最终判定、速度标签与超时剔除后生成正式 clash.yaml\n"
         )
     body = yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=4096)
     full_text = header + body
