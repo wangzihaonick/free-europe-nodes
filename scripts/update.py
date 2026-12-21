@@ -8,9 +8,9 @@
 - 严格排除 reality 协议节点（reality-opts）
 - 排除中国大陆节点与中东节点（香港/台湾保留在各自分组）
 - 抓取源顺序：先走本机代理（LOCAL_PROXY，默认 127.0.0.1:7890）→ ghfast.top 加速镜像 → 直连 raw（jsDelivr 最后兜底）
-- 用 mihomo 内核真实发起 generate_204 请求测延迟，低质量/超时节点全部丢弃
+- 云端不做延迟筛选（runner 出口与本机不同，延迟不可比）：只做协议解析校验 + 剔除未知地区 + 同 server 去重，快节点去留交本机实测
 - 分组：总出口 → 欧洲 / 香港 / 台湾 / 日本 / 美国 / 其他（Master 2026-12-21 定序）
-- 所有节点名统一为短名「国旗 + 中文地区（+ 城市）」（如 🇧🇪 比利时、🇯🇵 日本 东京），重名追加 #2/#3，未知地区标 🌐 未知地区；速度标签由 speedtest.py 加在名字最前面（如 【还行】🇧🇪 比利时）
+- 所有节点名统一为短名「国旗 + 中文地区（+ 城市）」（如 🇧🇪 比利时、🇯🇵 日本 东京），重名追加 #2/#3（云端已剔除识别不出地区的节点）；速度标签由 speedtest.py 加在名字最前面（如 【还行】🇧🇪 比利时）
 - 不内嵌任何个人 FlClash 配置或 secret
 - 任一源失败不影响其他源；节点全空时非 0 退出，避免发布空配置
 """
@@ -879,6 +879,28 @@ def main():
         print("[FAIL] 测活后无可用节点，拒绝覆盖现有配置")
         return 1
 
+    # 云端确定性裁剪（Master 2026-12-21 方案 A）：不加延迟筛选，只剔除识别不出地区的节点，
+    # 并按 server（IP/域名）去重，减少 pre 体积；快节点去留仍由本机测速决定。
+    before_prune = len(all_nodes)
+    pruned = [p for p in all_nodes if _country_code_from(p)]
+    unknown_pruned = before_prune - len(pruned)
+    seen_server = set()
+    deduped = []
+    for p in pruned:
+        key = str(p.get("server") or "").strip().lower() or f"__{p.get('port')}_{p.get('name')}"
+        if key in seen_server:
+            continue
+        seen_server.add(key)
+        deduped.append(p)
+    server_deduped = len(pruned) - len(deduped)
+    if unknown_pruned or server_deduped:
+        print(
+            f"[INFO] 云端裁剪: 未知地区剔除 {unknown_pruned} + 同 server 去重 {server_deduped}"
+            f" -> 保留 {len(deduped)}（不做延迟筛选）",
+            flush=True,
+        )
+    all_nodes = deduped
+
     # 按地区分组，每组按延迟升序取前 N 个
     buckets = OrderedDict((k, []) for k in REGION_ORDER)
     for p in all_nodes:
@@ -989,7 +1011,7 @@ def main():
 
     group_summary = " / ".join(f"{REGION_GROUPS[k]}:{len(buckets[k])}" for k in REGION_ORDER if buckets[k])
     if args.no_delay_filter:
-        filter_note = "云端只收集（协议解析校验，不做延迟筛选，交本机测速判定）"
+        filter_note = "云端只收集（协议解析校验 + 未知地区剔除 + 同 server 去重，不做延迟筛选，交本机测速判定）"
     else:
         filter_note = f"mihomo 实测延迟 <= {args.max_delay}ms"
     header = (
@@ -999,7 +1021,7 @@ def main():
     )
     if args.pre:
         header += (
-            "# 阶段: 云端收集预处理版(clash-pre)，云端仅做协议解析校验（不做延迟筛选），未做本机延迟/下载测速；\n"
+            "# 阶段: 云端收集预处理版(clash-pre)，云端只做协议解析校验 + 未知地区剔除 + 同 server 去重（不做延迟筛选），未做本机延迟/下载测速；\n"
             "# 本机最终判定、速度标签与超时剔除后生成正式 clash.yaml\n"
         )
     body = yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=4096)
