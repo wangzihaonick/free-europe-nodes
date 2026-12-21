@@ -23,7 +23,18 @@ LOGDIR = os.path.join(ROOT, "logs")
 START = "<!-- SPEEDTEST:START -->"
 END = "<!-- SPEEDTEST:END -->"
 
-GROUP_ORDER = ["🇪🇺 欧洲组", "🇭🇰 香港组", "🇹🇼 台湾组", "🇯🇵 日本组", "🇺🇸 美国组", "🌐 其他组"]
+# FlClash 模板口径的地区组顺序（与 scripts/flclash_template.yaml 一致）
+GROUP_ORDER = ["🇭🇰 香港节点", "🇹🇼 台湾节点", "🇺🇸 美国节点", "🇯🇵 日本节点",
+               "🇸🇬 新加坡节点", "🇪🇺 欧洲节点", "🌍 其他节点"]
+# 兼容历史 speedtest JSON 里的旧版组名（🇪🇺 欧洲组 …）与 GEO 校正前分组
+GROUP_ALIASES = {
+    "🇪🇺 欧洲组": "🇪🇺 欧洲节点",
+    "🇭🇰 香港组": "🇭🇰 香港节点",
+    "🇹🇼 台湾组": "🇹🇼 台湾节点",
+    "🇯🇵 日本组": "🇯🇵 日本节点",
+    "🇺🇸 美国组": "🇺🇸 美国节点",
+    "🌐 其他组": "🌍 其他节点",
+}
 
 
 def latest_json(explicit=None):
@@ -52,6 +63,7 @@ def build_block(data):
     fastest = 0.0
     for n in nodes:
         g = str(n.get("group") or "未分组")
+        g = GROUP_ALIASES.get(g, g)
         groups.setdefault(g, []).append(n)
         try:
             fastest = max(fastest, float(n.get("mbps_avg") or 0.0))
