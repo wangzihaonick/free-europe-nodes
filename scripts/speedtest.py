@@ -5,17 +5,19 @@
 流程：
 1. 读取 clash.yaml 的 proxies，起一个临时 mihomo（每个节点绑一个本地 socks listener）。
 2. 先用 Clash API 测一次 generate_204 延迟（毫秒）。
-3. 每个节点经自己的 socks listener 真实下载固定字节（默认 4MB，Cloudflare __down），
-   共跑 --rounds 轮（默认 3 轮），按 (总耗时 - 首字节时间) 算 Mbps。
+3. 每个节点经自己的 socks listener 真实下载固定字节（Cloudflare __down；日常由 daily_update.sh 传 9MB × 2 轮 × 并发 2），
+   共跑 --rounds 轮，按 (总耗时 - 首字节时间) 算 Mbps；429 限流自动等 2s 重试 1 次。
 4. 打分（综合分 = 速度分 x 60% + 延迟分 x 40%）：
    - 速度分 = min(100, 均速 Mbps / 20 * 100)   （20Mbps 及以上满分）
    - 延迟分 = 4 个目标（Google / GitHub / X / 电报网页）TTFB 均值线性映射：
      500ms 及以下满分 100，2500ms 及以上 0 分；某目标全部失败按 3000ms 惩罚
-   - 节点名前缀统一写成 「【速度 XM】」（X=三轮均速 Mbps，≥10 取整 / <10 保留一位小数；如 `【速度 19M】🇳🇱 荷兰 阿姆斯特丹 #4`）
+   - 节点名前缀统一写成 「【速度 XM】」（X=多轮均速 Mbps，≥10 取整 / <10 保留一位小数；如 `【速度 19M】🇳🇱 荷兰 阿姆斯特丹 #4`）
    - 所有轮均无数据（超时/无响应）             -> 直接剔除，不写入正式版（--no-drop-timeout 可关闭）
    - 节点列表与各 proxy-groups 成员均按综合分从高到低排序
-5. 默认把备注写回 clash.yaml（节点名与 proxy-groups 里的引用同步改，超时节点移除，全空的分区组一并移除），
-   写盘前过 guard，连接参数不变；节点与分组按综合分从高到低排序。--no-annotate 只测速不改文件。
+5. 默认把备注写回 clash.yaml：按 FlClash 参考模板 scripts/flclash_template.yaml 重新组装完整配置
+   （端口/DNS/TUN/MITM/策略组属性与图标/rule-providers/分流与去广告 rules 来自模板），填入本轮实测节点
+   （自动选择 / 地区组 / 手动选择 / 各服务选择组），保留动态「更新时间 YYYY-MM-DD HH:MM」展示组；空地区组整组移除。
+   写盘前过 guard，节点连接参数不变；节点按综合分从高到低排序。--no-annotate 只测速不改文件。
 6. 结果同时写 logs/speedtest-YYYY-MM-DD.json（本地日志，不上传）。
 """
 import argparse
@@ -217,7 +219,7 @@ def measure_delay_retry(api, name, timeout_ms):
     return d
 
 
-def measure_speed(port, name, nbytes, timeout_s):
+def measure_speed(port, name, nbytes, timeout_s, retry_429=1):
     url = SPEED_URL.format(bytes=nbytes)
     fmt = '{"http_code":%{http_code},"size":%{size_download},"time_total":%{time_total},"ttfb":%{time_starttransfer}}'
     cmd = [
@@ -226,46 +228,66 @@ def measure_speed(port, name, nbytes, timeout_s):
         "-o", "/dev/null", "-w", fmt, url,
     ]
     t0 = time.time()
-    try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s + 6)
-        rc = r.returncode
+    last_429 = False
+    for attempt in range(retry_429 + 1):
         try:
-            data = json.loads(r.stdout.strip() or "{}")
-        except Exception:
-            data = {}
-        code = int(data.get("http_code") or 0)
-        size = int(data.get("size") or 0)
-        total = float(data.get("time_total") or 0)
-        ttfb = float(data.get("ttfb") or 0)
-        if size <= 0 or total <= 0:
-            return name, {"ok": False, "mbps": 0.0, "size": size, "secs": round(time.time() - t0, 2),
-                          "note": f"无数据 rc={rc} http={code}"}
-        if code != 200:
-            return name, {"ok": False, "mbps": 0.0, "size": size, "secs": round(total, 2),
-                          "note": f"http={code}"}
-        win = total - ttfb
-        if win <= 0.05:
-            win = total
-        mbps = size * 8 / 1e6 / win
-        partial = rc == 28 or size < nbytes
-        note = "部分(超时)" if partial else ""
-        return name, {"ok": True, "mbps": round(mbps, 2), "size": size,
-                      "secs": round(total, 2), "note": note, "code": code}
-    except subprocess.TimeoutExpired:
-        return name, {"ok": False, "mbps": 0.0, "size": 0, "secs": round(time.time() - t0, 2), "note": "进程超时"}
-    except Exception as exc:
-        return name, {"ok": False, "mbps": 0.0, "size": 0, "secs": round(time.time() - t0, 2), "note": str(exc)[:60]}
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s + 6)
+            rc = r.returncode
+            try:
+                data = json.loads(r.stdout.strip() or "{}")
+            except Exception:
+                data = {}
+            code = int(data.get("http_code") or 0)
+            size = int(data.get("size") or 0)
+            total = float(data.get("time_total") or 0)
+            ttfb = float(data.get("ttfb") or 0)
+            if code == 429 and attempt < retry_429:
+                # Cloudflare 测速端点对同出口并发限流：等 2s 重试一次，避免把 429 误判成 0M 剔除
+                last_429 = True
+                time.sleep(2)
+                continue
+            if size <= 0 or total <= 0:
+                note = f"无数据 rc={rc} http={code}"
+                if last_429:
+                    note += "(429重试)"
+                return name, {"ok": False, "mbps": 0.0, "size": size, "secs": round(time.time() - t0, 2),
+                              "note": note}
+            if code != 200:
+                note = f"http={code}"
+                if code == 429:
+                    note += "(429重试后仍限流)"
+                return name, {"ok": False, "mbps": 0.0, "size": size, "secs": round(total, 2),
+                              "note": note}
+            win = total - ttfb
+            if win <= 0.05:
+                win = total
+            mbps = size * 8 / 1e6 / win
+            partial = rc == 28 or size < nbytes
+            note = "部分(超时)" if partial else ""
+            if last_429:
+                note = (note + " 429重试后成功").strip()
+            return name, {"ok": True, "mbps": round(mbps, 2), "size": size,
+                          "secs": round(total, 2), "note": note, "code": code}
+        except subprocess.TimeoutExpired:
+            return name, {"ok": False, "mbps": 0.0, "size": 0, "secs": round(time.time() - t0, 2), "note": "进程超时"}
+        except Exception as exc:
+            return name, {"ok": False, "mbps": 0.0, "size": 0, "secs": round(time.time() - t0, 2), "note": str(exc)[:60]}
+    return name, {"ok": False, "mbps": 0.0, "size": 0, "secs": round(time.time() - t0, 2), "note": "429重试后仍限流"}
 
 
 def build_group_map(doc, node_names):
     gmap = {}
     for g in doc.get("proxy-groups") or []:
-        gname = g.get("name") or ""
-        if gname == "🚀 总出口":
+        gname = str(g.get("name") or "")
+        if gname in ("🚀 总出口", MAIN_GROUP_NAME, AUTO_GROUP_NAME):
             continue
+        # 只从分区 url-test 组取初始归属；新模板的「🚀 手动选择」/服务选择组会列出全部节点，不能当归属依据
+        if str(g.get("type") or "") != "url-test":
+            continue
+        cname = canonical_group_name(gname)
         for n in g.get("proxies") or []:
             if n in node_names and n not in gmap:
-                gmap[n] = gname
+                gmap[n] = cname
     return gmap
 
 
@@ -290,6 +312,141 @@ _EU_CODES = {
 _KEEP_SLOW_ASIA = {"HK", "TW", "JP"}
 # 0M/无速度判定阈值（显示会四舍五入成 0.0M 的视为 0M）
 ZERO_MBPS = 0.05
+
+# ===== 真实 IP 归属校正（Master 2026-12-21 定） =====
+# 节点名里的国旗/地区是源方自标，经常把德国机房标成丹麦；本机解析 IP 真实归属后纠正命名与分组。
+# 只对 IP 型 server 校正：域名型多为 CDN 前置（解析到 Cloudflare/国内中转 IP），A 记录 ≠ 出口 IP。
+#
+# ===== FlClash 完整格式输出（Master 2026-12-22 定，参考 hhh.yaml） =====
+# 正式 clash.yaml 改按 Master 提供的 FlClash 参考配置生成：参考配置已清洗固化为 scripts/flclash_template.yaml，
+# 保留其端口/DNS/TUN/MITM / 策略组骨架与图标 / rule-providers / 分流与去广告 rules；
+# 测速脚本只负责把实测节点动态填进各策略组。旧的改名/剔除/地区规则/去重/综合分排序逻辑保持不变；
+# 输入仍兼容云端旧格式 clash-pre.yaml 与历史 clash.yaml。
+FLCLASH_TEMPLATE = os.path.join(ROOT, "scripts", "flclash_template.yaml")
+MAIN_GROUP_NAME = "🚀 手动选择"
+AUTO_GROUP_NAME = "♻️ 自动选择"
+DIRECT_GROUP_NAME = "🎯 全球直连"
+OTHER_GROUP_NAME = "🌍 其他节点"
+# 模板中地区 url-test 组的顺序（与参考文件一致：香港→台湾→美国→日本→新加坡→欧洲→其他）
+REGION_GROUPS_NEW = ["🇭🇰 香港节点", "🇹🇼 台湾节点", "🇺🇸 美国节点", "🇯🇵 日本节点",
+                     "🇸🇬 新加坡节点", "🇪🇺 欧洲节点", "🌍 其他节点"]
+# 旧版分区组名（云端 clash-pre.yaml / 历史 clash.yaml）→ 新模板分区组名
+LEGACY_GROUP_ALIASES = {
+    "🇪🇺 欧洲组": "🇪🇺 欧洲节点",
+    "🇭🇰 香港组": "🇭🇰 香港节点",
+    "🇹🇼 台湾组": "🇹🇼 台湾节点",
+    "🇯🇵 日本组": "🇯🇵 日本节点",
+    "🇺🇸 美国组": "🇺🇸 美国节点",
+    "🌐 其他组": "🌍 其他节点",
+}
+# 港/台/日：延迟预筛不按每组前 N 裁剪（新旧组名都认）
+UNBOUNDED_PREFILTER_GROUPS = {"🇭🇰 香港组", "🇹🇼 台湾组", "🇯🇵 日本组",
+                              "🇭🇰 香港节点", "🇹🇼 台湾节点", "🇯🇵 日本节点"}
+
+
+def canonical_group_name(gname):
+    """旧版分区组名统一成新模板组名。"""
+    g = str(gname or "")
+    return LEGACY_GROUP_ALIASES.get(g, g)
+
+
+def load_flclash_template(path=None):
+    """加载清洗后的 FlClash 参考模板（只读原料，不上传）；每次重新解析，避免修改全局缓存。"""
+    p = path or FLCLASH_TEMPLATE
+    with open(p, encoding="utf8") as f:
+        doc = yaml.safe_load(f) or {}
+    if not isinstance(doc, dict) or not isinstance(doc.get("proxy-groups"), list):
+        raise RuntimeError(f"FlClash 模板无效（缺少 proxy-groups）: {p}")
+    return doc
+GEO_ME_CODES = {"AE", "SA", "QA", "KW", "BH", "OM", "YE", "JO", "LB", "SY",
+                "IQ", "IR", "IL", "PS", "TR", "EG"}
+GEO_COUNTRY_CN = {
+    "AT": "奥地利", "BE": "比利时", "BG": "保加利亚", "HR": "克罗地亚", "CY": "塞浦路斯",
+    "CZ": "捷克", "DK": "丹麦", "EE": "爱沙尼亚", "FI": "芬兰", "FR": "法国",
+    "DE": "德国", "GR": "希腊", "HU": "匈牙利", "IE": "爱尔兰", "IT": "意大利",
+    "LV": "拉脱维亚", "LT": "立陶宛", "LU": "卢森堡", "MT": "马耳他", "NL": "荷兰",
+    "PL": "波兰", "PT": "葡萄牙", "RO": "罗马尼亚", "SK": "斯洛伐克", "SI": "斯洛文尼亚",
+    "ES": "西班牙", "SE": "瑞典", "GB": "英国", "CH": "瑞士", "NO": "挪威",
+    "IS": "冰岛", "LI": "列支敦士登", "AL": "阿尔巴尼亚", "BA": "波黑", "ME": "黑山",
+    "MK": "北马其顿", "RS": "塞尔维亚", "MD": "摩尔多瓦", "UA": "乌克兰", "BY": "白俄罗斯",
+    "RU": "俄罗斯", "CN": "中国", "HK": "香港", "TW": "台湾", "MO": "澳门", "JP": "日本",
+    "KR": "韩国", "SG": "新加坡", "MY": "马来西亚", "TH": "泰国", "VN": "越南",
+    "ID": "印度尼西亚", "PH": "菲律宾", "IN": "印度", "PK": "巴基斯坦", "KZ": "哈萨克斯坦",
+    "AZ": "阿塞拜疆", "GE": "格鲁吉亚", "AM": "亚美尼亚", "US": "美国", "CA": "加拿大",
+    "MX": "墨西哥", "BR": "巴西", "AR": "阿根廷", "CL": "智利", "CO": "哥伦比亚",
+    "PE": "秘鲁", "AU": "澳大利亚", "NZ": "新西兰", "ZA": "南非", "NG": "尼日利亚",
+    "KE": "肯尼亚", "EG": "埃及", "TR": "土耳其", "AE": "阿联酋", "SA": "沙特",
+    "QA": "卡塔尔", "IL": "以色列", "IR": "伊朗", "IQ": "伊拉克", "LB": "黎巴嫩",
+    "JO": "约旦", "KW": "科威特", "OM": "阿曼", "BH": "巴林", "YE": "也门",
+}
+GEO_CITY_CN = {
+    "frankfurt am main": "法兰克福", "frankfurt": "法兰克福", "nuremberg": "纽伦堡",
+    "munich": "慕尼黑", "berlin": "柏林", "amsterdam": "阿姆斯特丹", "haarlem": "哈勒姆",
+    "london": "伦敦", "city of london": "伦敦", "paris": "巴黎", "milan": "米兰",
+    "zurich": "苏黎世", "stockholm": "斯德哥尔摩", "warsaw": "华沙", "madrid": "马德里",
+    "lisbon": "里斯本", "vienna": "维也纳", "brussels": "布鲁塞尔", "prague": "布拉格",
+    "bucharest": "布加勒斯特", "helsinki": "赫尔辛基", "oslo": "奥斯陆",
+    "copenhagen": "哥本哈根", "dublin": "都柏林", "athens": "雅典", "budapest": "布达佩斯",
+    "sofia": "索菲亚", "kyiv": "基辅", "moscow": "莫斯科", "riga": "里加",
+    "tallinn": "塔林", "vilnius": "维尔纽斯", "los angeles": "洛杉矶", "new york": "纽约",
+    "seattle": "西雅图", "chicago": "芝加哥", "dallas": "达拉斯", "miami": "迈阿密",
+    "washington": "华盛顿", "atlanta": "亚特兰大", "boston": "波士顿", "ashburn": "阿什本",
+    "newark": "纽瓦克", "tokyo": "东京", "osaka": "大阪", "seoul": "首尔",
+    "singapore": "新加坡", "hong kong": "香港", "taipei": "台北", "toronto": "多伦多",
+    "vancouver": "温哥华", "montreal": "蒙特利尔", "reykjavik": "雷克雅未克",
+    "san jose": "圣何塞", "san francisco": "旧金山", "santa clara": "圣克拉拉",
+    "denver": "丹佛", "ottawa": "渥太华", "falkenstein": "法尔肯施泰因",
+    "schorfheide": "绍尔夫海德", "gravelines": "格拉夫林", "belgrade": "贝尔格莱德",
+    "limburg an der lahn": "兰河畔林堡", "astana": "阿斯塔纳", "chisinau": "基希讷乌",
+    "hillsboro": "希尔斯伯勒", "istanbul": "伊斯坦布尔", "tehran": "德黑兰",
+    "phoenix": "凤凰城", "houston": "休斯敦", "portland": "波特兰", "kansas city": "堪萨斯城",
+    "las vegas": "拉斯维加斯", "salt lake city": "盐湖城", "philadelphia": "费城",
+    "detroit": "底特律", "minneapolis": "明尼阿波利斯", "st louis": "圣路易斯",
+    "charlotte": "夏洛特", "orlando": "奥兰多", "san diego": "圣迭戈", "austin": "奥斯汀",
+    "tampa": "坦帕", "seoul": "首尔", "osaka": "大阪", "tokyo": "东京",
+    "hong kong island": "香港", "taipei city": "台北", "kaohsiung": "高雄",
+    "taichung": "台中",
+}
+
+
+def geo_group_of(code):
+    """真实国家码 -> 新模板地区节点组名（US/CA 合并美国节点；SG 单独成组）。"""
+    code = str(code or "").upper()
+    if code == "HK":
+        return "🇭🇰 香港节点"
+    if code == "TW":
+        return "🇹🇼 台湾节点"
+    if code == "JP":
+        return "🇯🇵 日本节点"
+    if code == "SG":
+        return "🇸🇬 新加坡节点"
+    if code in ("US", "CA"):
+        return "🇺🇸 美国节点"
+    if code in _EU_CODES:
+        return "🇪🇺 欧洲节点"
+    return OTHER_GROUP_NAME
+
+
+def _flag_emoji(code):
+    code = str(code or "").upper()
+    if len(code) == 2 and code.isalpha():
+        return "".join(chr(0x1F1E6 + ord(ch) - 65) for ch in code)
+    return "🏳"
+
+
+def geo_corrected_base(base, geo):
+    """按真实归属纠正节点基础名（国旗 + 中文国名 + 城市）。
+    返回 (new_base, claimed, real)；无需纠正时 new_base == base。"""
+    cc = str((geo or {}).get("cc") or "").upper()
+    if not cc:
+        return base, "", ""
+    claimed = region_code(base)
+    if claimed == cc:
+        return base, claimed, cc
+    cn = GEO_COUNTRY_CN.get(cc) or cc
+    city = GEO_CITY_CN.get(str(geo.get("city") or "").strip().lower(), "")
+    new_base = f"{_flag_emoji(cc)} {cn}" + (f" {city}" if city else "")
+    return new_base, claimed, cc
 
 
 def region_code(name):
@@ -403,9 +560,13 @@ def composite_score(mbps_avg, latency_ms):
     return round(W_SPEED * score_speed(mbps_avg) + W_LATENCY * score_latency(latency_ms), 1)
 
 
-def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None):
-    """改名（前缀「【速度 XM】」）、按综合分排序、剔除超时节点并同步 proxy-groups 引用，置顶时间占位节点；不删保留节点、不改连接字段。写盘前过 guard。"""
+def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None, geo_by_name=None, template_path=None):
+    """改名（前缀「【速度 XM】」）、按综合分排序、剔除超时节点、地区规则筛选、同 server 去重；然后按 FlClash 参考模板
+    （scripts/flclash_template.yaml，源自 hhh.yaml 清洗）重新组装 clash.yaml：填入 proxies / 自动选择 / 地区组 / 手动选择 /
+    服务选择组，并保留动态更新时间展示组。不删保留节点、不改连接字段；写盘前过 guard。
+    geo_by_name: {旧节点名: 真实归属 {cc, city, ...}}，有则按真实国家纠正国旗/国名/城市并重新归组。"""
     drop_names = set(drop_names or [])
+    geo_by_name = geo_by_name or {}
     with open(path, encoding="utf8") as f:
         raw = f.read()
     doc = yaml.safe_load(raw) or {}
@@ -427,14 +588,48 @@ def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None):
 
     old_names = [str(p.get("name") or "") for p in proxies]
     mapping = {}
+    geo_fixed = {}          # 旧名 -> {claimed, real, city, as}
+    # 第一遍：算出每个节点的理想新名（不做 #N 去重）
+    ideal = {}
     for old in old_names:
         base = strip_tag(old)
+        g = geo_by_name.get(old)
+        if g:
+            nb, claimed, real = geo_corrected_base(base, g)
+            if nb != base:
+                geo_fixed[old] = {"claimed": claimed, "real": real,
+                                  "city": g.get("city") or "", "as": g.get("as") or ""}
+                # 被纠正的节点去掉旧 #N 序号，交给编号逻辑按新名字统一排
+                nb = re.sub(r"\s*#\d+$", "", nb)
+            base = nb
         avg = float(avg_by_name.get(old, 0.0) or 0.0)
         speed_txt = f"{avg:.0f}" if avg >= 10 else f"{avg:.1f}"
-        new = f"【速度 {speed_txt}M】{base}"
-        mapping[old] = new
-    if len(set(mapping.values())) != len(mapping):
-        raise RuntimeError("标注后节点名出现重复，拒绝写入")
+        ideal[old] = f"【速度 {speed_txt}M】{base}"
+    # 第二遍：重名处理——唯一名优先占位；冲突组第一个拿干净名，其余按 #2/#3 递增，
+    # 追加序号时跳过所有已占用的名字（含其他节点的唯一名），保证最终全局唯一。
+    counts = {}
+    for old in old_names:
+        counts[ideal[old]] = counts.get(ideal[old], 0) + 1
+    used_new = set()
+    for old in old_names:
+        if counts[ideal[old]] == 1:
+            used_new.add(ideal[old])
+            mapping[old] = ideal[old]
+    for old in old_names:
+        base_new = ideal[old]
+        if counts[base_new] == 1:
+            continue
+        if base_new not in used_new:
+            used_new.add(base_new)
+            mapping[old] = base_new
+            continue
+        n = 2
+        cand = f"{base_new} #{n}"
+        while cand in used_new:
+            n += 1
+            cand = f"{base_new} #{n}"
+        used_new.add(cand)
+        mapping[old] = cand
 
     def sort_key(item):
         # 按综合分（速度60%+延迟40%）从高到低；同分按均速、名字稳定排序
@@ -480,86 +675,136 @@ def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None):
     if region_drop:
         print(f"[INFO] 地区规则剔除 {region_drop} 个（港台日全留 / 新加坡>=10M / 其他亚洲删 / 欧洲>=15M按速度前20 / 美加按速度前10 / 其他>=10M）", flush=True)
     items = [it for it in items if it[1] not in region_drop_names]
-    doc["proxies"] = [{"name": adv, "type": "http", "server": "127.0.0.1", "port": 1}] + [it[0] for it in items]
-    kept_new = {it[1] for it in items}
-    order = {it[1]: i for i, it in enumerate(items)}
+    region_rule_n = len(region_drop_names)
+
+    # 按 server IP 去重（Master 2026-12-21）：源把同一出口 IP 标成德国/英国/日本/未知地区等多个节点，
+    # 同一出口只保留综合分最高的一个，避免重复出口占用正式版名额。域名型 server 同样按字符串去重。
+    def _server_key(p):
+        s = str(p.get("server") or "").strip().lower()
+        return s or f"__noserver__{p.get('port')}_{p.get('name')}"
+
+    best_idx = {}
+    for i, it in enumerate(items):
+        k = _server_key(it[0])
+        sc = float(it[3] or 0)
+        if k not in best_idx or sc > float(items[best_idx[k]][3] or 0):
+            best_idx[k] = i
+    dedup_drop_names = {it[1] for i, it in enumerate(items) if best_idx[_server_key(it[0])] != i}
+    dedup_n = len(dedup_drop_names)
+    if dedup_n:
+        items = [it for i, it in enumerate(items) if best_idx[_server_key(it[0])] == i]
+        region_drop_names |= dedup_drop_names
+        print(f"[INFO] 按 server IP 去重 {dedup_n} 个（同一出口只留综合分最高节点）", flush=True)
+
     changed = sum(1 for old, new in mapping.items() if old != new)
 
-    # 分区组：只保留仍在正式版里的节点；成员全被剔除的分区组一并移除（避免空组）
-    groups_in = doc.get("proxy-groups") or []
-    before_group_names = {str(g.get("name") or "") for g in groups_in if isinstance(g, dict)}
-    new_groups = []
-    for g in groups_in:
+    # ===== 按 FlClash 参考模板组装正式配置（Master 2026-12-22 定，参考 hhh.yaml） =====
+    # 改名/超时剔除/地区规则/同 server 去重/综合分排序都已经在上面完成；这里只负责把实测结果填进模板骨架：
+    #   proxies             = 全部保留节点（按综合分降序）
+    #   ♻️ 自动选择          = 全部保留节点（按均速降序，沿用旧逻辑；url-test 由客户端自动选延迟最低）
+    #   7 个地区 url-test 组 = 各自归属节点（按综合分降序）；某地区一个节点都没有则整组不输出，避免空组
+    #   🚀 手动选择          = ♻️ 自动选择 → 存在的地区组 → 全部保留节点 → 更新时间展示组（select，store-selected 记住选择）
+    #   9 个服务选择组       = 模板原有组引用顺序（手动/自动/直连/地区组）→ 全部保留节点 → 更新时间展示组
+    #   🎯 全球直连          = 模板固定 DIRECT；更新时间展示组 = select(DIRECT)，组名每次生成刷新，放 proxy-groups 最末
+    #   其余静态段（端口/DNS/TUN/MITM/rule-providers/分流与去广告 rules 等）原样来自模板
+    template_doc = load_flclash_template(template_path)
+    tpl_groups = template_doc["proxy-groups"]
+    tpl_by_name = {}
+    for g in tpl_groups:
+        if isinstance(g, dict) and g.get("name"):
+            tpl_by_name[str(g["name"])] = g
+    missing = [n for n in [MAIN_GROUP_NAME, AUTO_GROUP_NAME, DIRECT_GROUP_NAME, *REGION_GROUPS_NEW] if n not in tpl_by_name]
+    if missing:
+        raise RuntimeError(f"flclash_template.yaml 缺少策略组: {missing}")
+
+    node_names_sorted = [it[1] for it in items]
+    speed_order = sorted(items, key=lambda it: (-float(it[2] or 0), -float(it[3] or 0), it[1]))
+    speed_names = [it[1] for it in speed_order]
+
+    # 目标地区组：按「纠正后的最终节点名」里的国旗/中文地区判定（SG 单独成组；US/CA 合并美国节点组；其余沿用旧规则）
+    region_members = {rn: [] for rn in REGION_GROUPS_NEW}
+    for it in items:
+        tg = geo_group_of(region_code(strip_tag(it[1])))
+        if tg not in region_members:
+            tg = OTHER_GROUP_NAME
+        region_members[tg].append(it[1])
+    available_regions = [rn for rn in REGION_GROUPS_NEW if region_members.get(rn)]
+    empty_regions = [rn for rn in REGION_GROUPS_NEW if not region_members.get(rn)]
+    kept_groups = {str(g.get("name") or "") for g in tpl_groups if isinstance(g, dict)}
+    kept_groups -= set(empty_regions)
+    kept_groups.add(adv)
+
+    # 1) 自动选择 / 地区组：成员直接是节点名
+    tpl_by_name[AUTO_GROUP_NAME]["proxies"] = list(speed_names)
+    for rn in REGION_GROUPS_NEW:
+        tpl_by_name[rn]["proxies"] = list(region_members.get(rn) or [])
+
+    # 2) 🚀 手动选择：自动选择 → 存在的地区组 → 全部保留节点（综合分序）→ 更新时间展示组
+    tpl_by_name[MAIN_GROUP_NAME]["proxies"] = [AUTO_GROUP_NAME] + available_regions + node_names_sorted + [adv]
+
+    # 3) 服务选择组：保留模板原有的「组引用」选项顺序并过滤掉不存在的地区组/旧时间组；旧节点名一律丢弃后填入本轮节点
+    reference_ok = kept_groups | {"DIRECT", "REJECT"}
+    for g in tpl_groups:
         if not isinstance(g, dict):
             continue
-        members = g.get("proxies")
-        if not isinstance(members, list):
-            new_groups.append(g)
+        gn = str(g.get("name") or "")
+        if gn in (MAIN_GROUP_NAME, AUTO_GROUP_NAME, DIRECT_GROUP_NAME, *REGION_GROUPS_NEW):
             continue
-        gname = str(g.get("name") or "")
-        if gname == "🚀 总出口":
-            new_groups.append(g)
+        if str(g.get("type") or "") != "select":
             continue
-        mapped = []
-        for m in members:
-            nm = mapping.get(m, m)
-            if nm in kept_new and nm not in mapped:
-                mapped.append(nm)
-        mapped.sort(key=lambda m: order.get(m, 9999))
-        if mapped:
-            g = dict(g)
-            g["proxies"] = [adv] + mapped
-            new_groups.append(g)
-    kept_group_names = {str(g.get("name") or "") for g in new_groups}
-    removed_groups = before_group_names - kept_group_names
-    for g in new_groups:
-        gname = str(g.get("name") or "")
-        members = g.get("proxies")
-        if gname != "🚀 总出口" or not isinstance(members, list):
-            continue
-        cleaned = []
-        for m in members:
-            if m in removed_groups:
+        prefix = []
+        for m in g.get("proxies") or []:
+            ms = str(m)
+            if is_advisory(ms):
                 continue
-            if m in kept_new or m in kept_group_names or m in ("DIRECT", "REJECT"):
-                if m not in cleaned:
-                    cleaned.append(m)
-        g["proxies"] = cleaned
-    doc["proxy-groups"] = new_groups
+            if ms in reference_ok and ms not in prefix:
+                prefix.append(ms)
+        g["proxies"] = prefix + node_names_sorted + [adv]
 
-    # header：保留文件顶部注释头，替换统计行与测速备注行
-    header_in = []
-    for line in raw.splitlines():
-        if line.startswith("#"):
-            header_in.append(line)
+    # 4) 组装输出文档：保持模板顶层键顺序，proxies 插在 proxy-groups 之前；空地区组整组移除；更新时间展示组放最末
+    final_groups = []
+    for g in tpl_groups:
+        if isinstance(g, dict) and str(g.get("name") or "") in empty_regions:
+            continue
+        final_groups.append(g)
+    final_groups.append({"name": adv, "type": "select", "proxies": ["DIRECT"]})
+    out_doc = {}
+    inserted = False
+    for k, v in template_doc.items():
+        if k == "proxy-groups":
+            out_doc["proxies"] = [it[0] for it in items]
+            out_doc["proxy-groups"] = final_groups
+            inserted = True
+        elif k == "proxies":
+            continue
         else:
-            break
-    header = []
-    for l in header_in:
-        if l.startswith("# 测速备注") or l.startswith("# 置顶节点为") or l.startswith("# 节点数:"):
-            continue
-        if l.startswith("# 阶段:"):
-            continue
-        header.append(l)
-    header.append(
-        f"# 节点数: {len(items)} | 排除 openvpn / reality / 中国大陆 / 中东 | 本机 mihomo 下载测速（前缀「【速度 XM】」=均速 Mbps），"
-        f"超时/无响应节点已剔除（剔除 {dropped_present} 个） | 分组: "
-        + " / ".join(
-            f"{g.get('name')}:{len([m for m in (g.get('proxies') or []) if not is_advisory(m)])}"
-            for g in new_groups if str(g.get("name") or "") != "🚀 总出口"
-        )
-    )
-    header.append("# 测速备注(三轮下载测速 + Google/GitHub/X/电报 4 目标 TTFB): 节点名前缀「【速度 XM】」=均速 Mbps；节点与各分组内按综合分排序（速度分60% + 延迟分40%，延迟分按4目标TTFB均值，500ms满分/2500ms零分）；三轮均无数据节点已剔除")
-    header.append("# 地区规则: 0M全删；港/台/日全部保留不设门槛；新加坡>=10M；其他亚洲国家删；欧洲>=15M按速度取前20；美国/加拿大按速度各取前10（不足10全留）；其他>=10M")
-    header.append("# 置顶节点为生成时间占位（不可连接）: " + adv)
+            out_doc[k] = v
+    if not inserted:
+        raise RuntimeError("flclash_template.yaml 缺少 proxy-groups")
 
-    body = yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=4096)
+    # header：每次生成重写（动态更新时间在组名里；这里也记录本次生成时间，便于核对版本）
+    now_bj = datetime.now(timezone(timedelta(hours=8)))
+    region_summary = " / ".join(f"{rn}:{len(region_members[rn])}" for rn in available_regions)
+    header = [
+        f"# free-europe-nodes | 自动生成 {now_bj.strftime('%Y-%m-%d %H:%M')}（北京时间）",
+        "# 配置链接固定不变",
+        "# 格式: FlClash 完整配置（按参考模板 scripts/flclash_template.yaml 生成：端口/DNS/TUN/MITM / 带图标策略组 / rule-providers / 分流与去广告 rules）",
+        f"# 节点数: {len(items)} | 排除 openvpn / reality / 中国大陆 / 中东 | 本机 mihomo 下载测速（前缀「【速度 XM】」=均速 Mbps），超时/无响应节点已剔除（剔除 {dropped_present} 个） | 分组: {region_summary}",
+        "# 测速备注(多轮下载测速 + Google/GitHub/X/电报 4 目标 TTFB): 节点名前缀「【速度 XM】」=均速 Mbps；proxies 与各地区组内按综合分降序（速度分60% + 延迟分40%，延迟分按4目标TTFB均值，500ms满分/2500ms零分）；♻️ 自动选择 为 url-test（全部保留节点按均速降序展示）；🚀 手动选择 为 select 手动组：♻️ 自动选择 → 各地区组 → 全部保留节点 → 更新时间展示组；各服务选择组（流媒体/AI服务/谷歌/苹果/微软/社交通讯/游戏平台/其他服务/漏网之鱼）按模板 rules 分流；profile.store-selected=true 记住上次选择；全部轮次无数据节点已剔除",
+        "# 去广告: 模板内置 rule-providers.AWAvenue-Ads 与规则 RULE-SET,AWAvenue-Ads,REJECT（AWAvenue 去广告规则）",
+        "# 地区规则: 0M全删；港/台/日全部保留不设门槛；新加坡>=10M；其他亚洲国家删；欧洲>=15M按速度取前20；美国/加拿大按速度各取前10（不足10全留）；其他>=10M",
+        "# 归属校正: 节点名国旗/地区来自源方自标；本机按真实 IP 归属（ip-api）纠正国旗/国名/城市并重新归组，已纠正 %d 个" % len(geo_fixed),
+        "# 去重规则: 同一 server（IP/域名）只保留综合分最高节点，避免同一出口被多源标成不同国家重复入选",
+        "# 更新时间展示组（proxy-groups 最末，组名=生成时间；同时列在 🚀 手动选择 与各服务选择组末尾；成员 DIRECT，选它=DIRECT 仅展示勿选）: " + adv,
+    ]
+
+    body = yaml.safe_dump(out_doc, allow_unicode=True, sort_keys=False, width=4096)
     full_text = "\n".join(header) + "\n" + body
 
     # 写盘前敏感信息闸门
     try:
         import guard  # noqa: E402
-        leak = guard.scan_clash_text(full_text, doc)
+        leak = guard.scan_clash_text(full_text, out_doc)
         if leak:
             raise RuntimeError(f"标注结果被 guard 拦截: {leak[:3]}")
     except ImportError:
@@ -571,18 +816,19 @@ def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None):
     os.replace(tmp, path)
     inv = {new: old for old, new in mapping.items()}
     region_drop_old = {inv.get(n, n) for n in region_drop_names}
-    return changed, len(doc["proxies"]), dropped_present, region_drop_old
+    return (changed, len(out_doc["proxies"]), dropped_present, region_drop_old, region_rule_n,
+            dedup_n, geo_fixed)
 
 
 def main():
     ap = argparse.ArgumentParser(description="mihomo 节点下载速度实测 + 备注标注")
     ap.add_argument("--config", default=CONFIG, help="clash.yaml 路径")
-    ap.add_argument("--bytes", type=int, default=4_000_000, help="单节点单轮下载字节数")
-    ap.add_argument("--timeout", type=int, default=15, help="单节点单轮下载超时（秒）")
-    ap.add_argument("--concurrency", type=int, default=5, help="并发节点数")
+    ap.add_argument("--bytes", type=int, default=9_000_000, help="单节点单轮下载字节数（默认 9MB；Cloudflare __down 上限 <10MB，>=10000000 会 429）")
+    ap.add_argument("--timeout", type=int, default=40, help="单节点单轮下载超时（秒）")
+    ap.add_argument("--concurrency", type=int, default=2, help="并发节点数（默认 2：300M 宽带下不压读数）")
     ap.add_argument("--batch-size", type=int, default=120,
                     help="每批节点数（每批单独起一个 mihomo，控制同时打开的 listener/文件句柄数，默认 120）")
-    ap.add_argument("--rounds", type=int, default=3, help="测速轮数（默认 3；全部轮次无数据才剔除）")
+    ap.add_argument("--rounds", type=int, default=2, help="测速轮数（默认 2；全部轮次无数据才剔除）")
     ap.add_argument("--delay-workers", type=int, default=32, help="延迟测试并发")
     ap.add_argument("--no-prefilter", action="store_true", help="关闭本机延迟预筛（全部节点都做完整测速）")
     ap.add_argument("--prefilter-workers", type=int, default=64, help="本机延迟预筛并发（默认 64）")
@@ -592,12 +838,18 @@ def main():
     ap.add_argument("--target-timeout", type=int, default=TARGET_TIMEOUT_S, help="单次目标请求超时秒数（默认 6）")
     ap.add_argument("--target-concurrency", type=int, default=8, help="目标延迟并发节点数（默认 8）")
     ap.add_argument("--no-annotate", action="store_true", help="只测速并输出清单，不修改 clash.yaml")
+    ap.add_argument("--no-geoip", action="store_true", help="关闭真实 IP 归属校正（默认对预筛存活节点做 ip-api 归属查询并纠正命名/分组）")
     ap.add_argument("--drop-timeout", action=argparse.BooleanOptionalAction, default=True,
                     help="剔除所有轮次下载均无数据（超时/无响应）的节点，默认开启；--no-drop-timeout 保留在文件里")
     ap.add_argument("--json", default="", help="结果 JSON 路径（默认 logs/speedtest-YYYY-MM-DD.json）")
+    ap.add_argument("--verbose", action="store_true", help="打印全部节点综合分清单（默认只打印保留节点，避免刷屏）")
     ap.add_argument("--clash-bin", default="")
     args = ap.parse_args()
     load_local_env()
+    # Cloudflare __down 单次上限：bytes >= 10,000,000 直接 429（Retry-After ~1300s），9999999 仍 200
+    if args.bytes >= 10_000_000:
+        print(f"[WARN] --bytes {args.bytes} 超过 Cloudflare __down 上限（>=10000000 会固定 429），已下调为 9999999", flush=True)
+        args.bytes = 9_999_999
 
     with open(args.config, encoding="utf8") as f:
         doc = yaml.safe_load(f) or {}
@@ -660,13 +912,50 @@ def main():
         for g, items in buckets.items():
             items.sort(key=lambda x: (delays.get(x) or 999999, x))
             # 港/台/日全部保留（不设速度门槛）：不做每组前 N 预筛裁剪，可达即进入完整测速
-            if args.prefilter_per_group > 0 and g not in ("🇭🇰 香港组", "🇹🇼 台湾组", "🇯🇵 日本组"):
+            if args.prefilter_per_group > 0 and g not in UNBOUNDED_PREFILTER_GROUPS:
                 items = items[: args.prefilter_per_group]
             kept_names.extend(items)
         pre_dropped = set(names) - set(kept_names)
         print(
             f"[INFO] 本机延迟预筛(≤{args.prefilter_delay}ms，失败重试1次): 存活 {len(alive)} / {len(names)} | "
             f"每组前 {args.prefilter_per_group or '不限'} -> 进入完整测速 {len(kept_names)} | 预筛剔除 {len(pre_dropped)}",
+            flush=True,
+        )
+
+    # 真实 IP 归属校正（Master 2026-12-21 定）：只对预筛后进入完整测速的节点查（几十~两三百个），
+    # 高并发批量查 ip-api（不落缓存，实测全量 ~1s，免费无 key 不耗积分）。
+    geo_by_name = {}
+    geo_stat = {}
+    if not args.no_geoip:
+        import geoip  # noqa: E402
+        t_geo = time.time()
+        geo_by_server, geo_stat = geoip.resolve_geo(
+            [str(proxy_by_name[n].get("server") or "") for n in kept_names],
+            log=lambda m: print(m, flush=True),
+        )
+        for n in kept_names:
+            srv = str(proxy_by_name[n].get("server") or "").strip()
+            g = geo_by_server.get(srv)
+            if not g:
+                continue
+            # 域名型只对「名字标称与解析 IP 一致」的做校验记录，不做改名（CDN 前置，A 记录≠出口）
+            if g.get("domain"):
+                continue
+            geo_by_name[n] = g
+        fixed = 0
+        for n in kept_names:
+            g = geo_by_name.get(n)
+            if not g:
+                continue
+            base = strip_tag(n)
+            nb, claimed, real = geo_corrected_base(base, g)
+            if nb != base:
+                fixed += 1
+                print(f"[GEO] 纠正: {base} -> {nb}（真实 {real} {g.get('city','')} | {str(g.get('as',''))[:32]}）", flush=True)
+        print(
+            f"[INFO] 真实归属校正: 节点 {geo_stat.get('servers',0)} | 查询 {geo_stat.get('queried',0)} | "
+            f"域名解析 {geo_stat.get('domains_resolved',0)}/{geo_stat.get('domains',0)} | "
+            f"纠正 {fixed} 个 | 耗时 {time.time()-t_geo:.1f}s",
             flush=True,
         )
 
@@ -705,13 +994,23 @@ def main():
 
     drop = set()
     if args.drop_timeout:
-        # 本机延迟预筛剔除（不可达 / 超过阈值 / 组内裁剪）+ 完整测速三轮均无数据的节点
+        # 本机延迟预筛剔除（不可达 / 超过阈值 / 组内裁剪）+ 完整测速全部轮次均无数据的节点
         drop = set(pre_dropped) | {n for n in kept_names if not any(s.get("ok") for s in results[n])}
-        # 0 兆剔除：三轮均速 <ZERO_MBPS（四舍五入显示 0.0M）视为 0M 不可用；港台日也不留 0M
+        # 0 兆剔除：全部轮次均速 <ZERO_MBPS（四舍五入显示 0.0M）视为 0M 不可用；港台日也不留 0M
         zero = {n for n in kept_names if sum(float(s.get("mbps") or 0) for s in results[n]) / max(1, len(results[n])) < ZERO_MBPS}
         drop |= zero
         if zero:
             print(f"[INFO] 0 兆/极低速剔除 {len(zero)} 个: {list(zero)[:5]}", flush=True)
+
+    def final_group_label(n):
+        """测速明细/README 用的最终分组名（新模板口径）：优先真实归属，其次纠正后的节点名，最后退回输入分组。"""
+        g = geo_by_name.get(n)
+        if g and g.get("cc"):
+            return geo_group_of(g["cc"])
+        code = region_code(strip_tag(n))
+        if code:
+            return geo_group_of(code)
+        return gmap.get(n, "?")
 
     rows = []
     for n in names:
@@ -726,7 +1025,7 @@ def main():
         lat = round(sum(lat_parts) / len(lat_parts), 1) if lat_parts else None
         rows.append({
             "name": n,
-            "group": gmap.get(n, "?"),
+            "group": final_group_label(n),
             "delay_ms": delays.get(n),
             "rounds": [{"ok": s.get("ok", False), "mbps": s.get("mbps", 0.0),
                         "secs": s.get("secs", 0), "note": s.get("note", "")} for s in samples],
@@ -736,15 +1035,19 @@ def main():
             "speed_score": round(score_speed(avg), 1),
             "latency_score": round(score_latency(lat), 1),
             "score": composite_score(avg, lat),
+            "geo": {k: geo_by_name[n].get(k) for k in ("cc", "city", "as", "ip")} if n in geo_by_name else None,
             "prefilter_dropped": n in pre_dropped,
             "dropped": n in drop,
         })
     rows.sort(key=lambda x: (-x["score"], -x["mbps_avg"], x["name"]))
 
     ok_cnt = sum(1 for r in rows if any(s["ok"] for s in r["rounds"]))
-    print(f"\n=== 综合分清单（速度60%+延迟40%，高→低）===")
+    # 默认只打印保留（未剔除）节点清单，避免几千行全量清单刷屏耗 token；
+    # 完整全量明细见 logs/speedtest-YYYY-MM-DD.json，需要看全部时加 --verbose
+    shown = rows if args.verbose else [r for r in rows if not r.get("dropped")]
+    print(f"\n=== 综合分清单（速度60%+延迟40%，高→低）{'（全部节点）' if args.verbose else f'（仅保留节点 {len(shown)} 个；全量见 JSON，--verbose 打印全部）'} ===")
     print(f"{'#':>2} {'综合':>5} {'均速Mbps':>8} {'目标延迟ms':>10} {'各轮Mbps':>12}  节点")
-    for i, r in enumerate(rows, 1):
+    for i, r in enumerate(shown, 1):
         lat = "-" if r["latency_ms"] is None else f"{r['latency_ms']:.0f}"
         per = "/".join(f"{s['mbps']:.1f}" if s["ok"] else "0" for s in r["rounds"])
         print(f"{i:>2} {r['score']:>5.1f} {r['mbps_avg']:>8.2f} {lat:>10} {per:>12}  {r['name']}")
@@ -774,7 +1077,7 @@ def main():
     if not args.no_annotate:
         avg_by_name = {r["name"]: r["mbps_avg"] for r in rows if not r.get("dropped")}
         score_by_name = {r["name"]: r["score"] for r in rows if not r.get("dropped")}
-        changed, total, dropped_n, region_drop_old = annotate_clash(args.config, avg_by_name, drop_names=drop, score_by_name=score_by_name)
+        changed, total, dropped_n, region_drop_old, region_rule_n, dedup_n, geo_fixed = annotate_clash(args.config, avg_by_name, drop_names=drop, score_by_name=score_by_name, geo_by_name=geo_by_name)
         # 地区规则剔除的节点同步标记到结果 JSON/README，避免统计口径与正式配置不一致
         if region_drop_old:
             dropped_set = set(drop) | region_drop_old
@@ -782,7 +1085,7 @@ def main():
                 if r["name"] in region_drop_old:
                     r["dropped"] = True
             drop = dropped_set
-        print(f"\n[ANNOTATE] clash.yaml 已更新: 改名 {changed} / 正式版总节点 {total}（含1个置顶时间节点）/ 剔除超时 {dropped_n} / 地区规则剔除 {len(region_drop_old)}，已按综合分排序")
+        print(f"\n[ANNOTATE] clash.yaml 已更新: 改名 {changed} / 正式版总节点 {total}（FlClash 完整格式，另含1个更新时间展示组）/ 剔除超时 {dropped_n} / 地区规则剔除 {region_rule_n} / 按IP去重 {dedup_n} / 归属纠正 {len(geo_fixed)}，已按综合分排序")
 
     json_path = args.json or os.path.join(ROOT, "logs", f"speedtest-{datetime.now().strftime('%Y-%m-%d')}.json")
     try:
@@ -793,6 +1096,7 @@ def main():
                        "targets": list(TARGETS),
                        "prefilter": {"enabled": not args.no_prefilter, "delay_ms": args.prefilter_delay,
                                      "per_group": args.prefilter_per_group, "dropped": len(pre_dropped)},
+                       "geoip": {"enabled": not args.no_geoip, **geo_stat},
                        "rounds": rounds, "dropped": len(drop), "nodes": rows}, f, ensure_ascii=False, indent=2)
         print(f"[INFO] 明细已写入 {os.path.relpath(json_path, ROOT)}")
     except Exception as exc:
