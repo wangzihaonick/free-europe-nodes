@@ -1,11 +1,11 @@
-# free-europe-nodes | 自动生成 2026-12-21 03:54 UTC
+# free-europe-nodes | 自动生成 2026-12-21 09:05 UTC
 # 配置链接固定不变
 # 本机最终判定、速度标签与超时剔除后生成正式 clash.yaml
-# 节点数: 28 | 排除 openvpn / reality / 中国大陆 / 中东 | 本机 mihomo 下载测速（前缀「【速度 XM】」=均速 Mbps），超时/无响应节点已剔除（剔除 2578 个） | 分组: 🇪🇺 欧洲组:14 / 🇭🇰 香港组:2 / 🇹🇼 台湾组:1 / 🇺🇸 美国组:10 / 🌐 其他组:1
+# 节点数: 39 | 排除 openvpn / reality / 中国大陆 / 中东 | 本机 mihomo 下载测速（前缀「【速度 XM】」=均速 Mbps），超时/无响应节点已剔除（剔除 2570 个） | 分组: 🇪🇺 欧洲组:20 / 🇭🇰 香港组:3 / 🇯🇵 日本组:3 / 🇺🇸 美国组:10 / 🌐 其他组:3
 # 测速备注(三轮下载测速 + Google/GitHub/X/电报 4 目标 TTFB): 节点名前缀「【速度 XM】」=均速 Mbps；节点与各分组内按综合分排序（速度分60% + 延迟分40%，延迟分按4目标TTFB均值，500ms满分/2500ms零分）；三轮均无数据节点已剔除
 # 地区规则: 0M全删；港/台/日全部保留不设门槛；新加坡>=10M；其他亚洲国家删；欧洲>=15M按速度取前20；美国/加拿大按速度各取前10（不足10全留）；其他>=10M
 # 去重规则: 同一 server（IP/域名）只保留综合分最高节点，避免同一出口被多源标成不同国家重复入选
-# 置顶节点为生成时间占位（不可连接）: 更新时间 2026-12-21 12:00
+# 置顶节点为生成时间占位（不可连接）: 更新时间 2026-12-21 17:12
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -52,30 +52,11 @@ dns:
   - geosite:cn
   - geosite:private
 proxies:
-- name: 更新时间 2026-12-21 12:00
+- name: 更新时间 2026-12-21 17:12
   type: http
   server: 127.0.0.1
   port: 1
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  port: 25673
-  protocol: udp
-  server: 137.175.82.41
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-  name: '【速度 20M】🇺🇸 美国 #1280'
-- name: 【速度 22M】🇩🇰 丹麦
-  port: 9002
-  server: 158.173.154.1
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: '【速度 21M】🇩🇰 丹麦 #2'
+- name: '【速度 23M】🇩🇰 丹麦 #2'
   password: None
   port: 9002
   server: 158.173.154.4
@@ -83,14 +64,58 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '【速度 19M】🇩🇰 丹麦 #3'
+- port: 9002
+  server: 158.173.154.3
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 【速度 21M】🇩🇪 德国
+- name: 【速度 22M】🇩🇰 丹麦
+  port: 9002
+  server: 158.173.154.1
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '【速度 22M】🇩🇰 丹麦 #3'
   port: 9002
   server: 158.173.154.5
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-- name: '【速度 20M】🇳🇱 荷兰 哈勒姆 #2'
+- name: '【速度 20M】🇷🇴 罗马尼亚 #15'
+  port: 9002
+  server: 193.176.84.26
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+- name: '【速度 21M】🇳🇱 荷兰 #65'
+  password: 'null'
+  port: 9002
+  server: 84.17.47.123
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+  x-toolall-mihomo: true
+- name: '【速度 20M】🇺🇸 美国 #1224'
+  server: 173.244.56.9
+  port: 443
+  type: ss
+  cipher: aes-128-gcm
+  password: shadowsocks
+- name: '【速度 22M】🇫🇷 法国 #3'
+  port: 6103
+  server: 87.98.174.157
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '【速度 19M】🇳🇱 荷兰 哈勒姆 #2'
   server: 51.159.225.196
   port: 23856
   type: http
@@ -98,20 +123,91 @@ proxies:
   password: 'null'
   tls: true
   skip-cert-verify: true
-- port: 9002
-  server: 138.199.35.206
-  skip-cert-verify: true
-  sni: 138.199.35.206
-  tls: true
-  type: http
-  name: '【速度 21M】🇺🇸 美国 #19'
-- name: 【速度 23M】🇩🇪 德国 纽伦堡
-  server: 213.109.163.119
+- name: '【速度 19M】🇺🇸 美国 #1223'
+  server: 173.244.56.6
   port: 443
+  type: ss
+  cipher: aes-128-gcm
+  password: shadowsocks
+- name: '【速度 19M】🇳🇱 荷兰 #4'
+  password: 'null'
+  port: 9002
+  server: 84.17.47.147
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+- name: '【速度 19M】🇷🇴 罗马尼亚 #17'
+  port: 9002
+  server: 193.176.84.40
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
+- name: 【速度 18M】🇳🇱 荷兰 哈勒姆
+  server: 51.159.225.197
+  port: 19362
   type: http
   tls: true
   skip-cert-verify: true
-- name: '【速度 22M】🇺🇸 美国 #1278'
+- alterId: 0
+  cipher: auto
+  name: '【速度 18M】🇺🇸 美国 #1190'
+  port: 11371
+  server: 173.232.182.114
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: 【速度 18M】🇷🇴 罗马尼亚
+  password: None
+  port: 9002
+  server: 193.176.84.24
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '【速度 18M】🇳🇱 荷兰 #5'
+  password: None
+  port: 9002
+  server: 84.17.47.149
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '【速度 21M】🇳🇱 荷兰 #61'
+  server: 109.201.152.181
+  port: 443
+  type: ss
+  cipher: aes-128-cfb
+  password: shadowsocks
+- name: '【速度 20M】🇳🇱 荷兰 #60'
+  server: 108.181.122.170
+  port: 443
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: CJmTCCx7Ltud
+- name: '【速度 17M】🇳🇱 荷兰 #2'
+  password: 'null'
+  port: 9002
+  server: 84.17.47.148
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+- name: '【速度 18M】🇳🇱 荷兰 #3'
+  password: 'null'
+  port: 9002
+  server: 84.17.47.125
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+- name: '【速度 17M】🇺🇸 美国 #1268'
   password: 'null'
   port: 9002
   server: 138.199.35.207
@@ -122,181 +218,169 @@ proxies:
   udp: true
   username: 'null'
   x-toolall-mihomo: true
-- port: 443
-  server: 172.64.68.89
+- cipher: chacha20-ietf-poly1305
+  name: '【速度 19M】🇪🇸 西班牙 #35'
+  password: qItG8SueYQcP
+  port: 443
+  server: 108.181.121.170
+  type: ss
+- name: '【速度 19M】🇯🇵 日本 #16'
+  network: tcp
+  port: 443
+  server: 85.234.83.253
+  servername: 85.234.83.253
   skip-cert-verify: true
   tls: true
-  type: http
-  name: '【速度 26M】🇩🇪 德国 #127'
-- name: 【速度 19M】🇳🇱 荷兰 哈勒姆
-  server: 51.159.225.197
-  port: 19362
-  type: http
-  tls: true
+  type: vless
+  udp: true
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+- alterId: 0
+  cipher: auto
+  name: '【速度 13M】🇺🇸 美国 #1201'
+  port: 1270
+  server: 158.173.6.208
+  servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '【速度 27M】🇺🇸 美国 #25'
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '【速度 16M】🇺🇸 美国 #11'
   port: 443
   server: 172.64.69.89
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-- password: 'null'
-  port: 9002
-  server: 138.199.35.209
+- name: '【速度 19M】🇭🇰 香港 #7'
+  password: UX82473651
+  port: 443
+  server: 185.14.47.138
   skip-cert-verify: true
-  sni: 138.199.35.209
-  tls: true
-  type: http
-  username: 'null'
-  name: '【速度 20M】🇺🇸 美国 #15'
-- name: '【速度 29M】🇭🇰 香港 #18'
-  server: f01.fzvip1.com
-  port: 27120
+  sni: peaceful-lamprey.otter826.click
   type: trojan
-  password: 5a7a23b9-0699-4bd6-b558-cc57fe3f8ed4
-  sni: www.biliimg.com
-  skip-cert-verify: true
   udp: true
-- name: '【速度 19M】🇺🇸 美国 #2'
-  server: 158.173.6.208
-  port: 1270
+- name: 【速度 21M】🇩🇪 德国 纽伦堡
+  server: 213.109.163.119
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+- name: '【速度 18M】🇺🇸 美国 #395'
   type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: ws
+  server: 54.37.131.126
+  port: 80
+  uuid: d6f852a4-7eee-4d79-bca6-824e52193ba1
+  skip-cert-verify: true
   alterId: 0
   cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-- password: 'null'
-  port: 9002
-  server: 138.199.35.199
-  skip-cert-verify: true
-  sni: 138.199.35.199
-  tls: true
-  type: http
-  username: 'null'
-  name: '【速度 19M】🇺🇸 美国 #17'
-- name: '【速度 18M】🇺🇸 美国 #1206'
-  server: 173.232.182.114
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-- password: 'null'
-  port: 9002
-  server: 138.199.35.198
-  skip-cert-verify: true
-  sni: 138.199.35.198
-  tls: true
-  type: http
-  username: 'null'
-  name: '【速度 18M】🇺🇸 美国 #18'
-- name: '【速度 18M】🇳🇱 荷兰 #2'
-  password: 'null'
-  port: 9002
-  server: 84.17.47.148
+  ws-opts:
+    headers:
+      Host: google.whatsapp.snapp.torob.basalam.hesanid8.ir.
+    path: /
+- name: '【速度 17M】🇺🇸 美国 #733'
+  type: vless
+  network: tcp
+  server: 216.106.187.170
+  port: 443
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+  servername: kuruish.org
   skip-cert-verify: true
   tls: true
-  type: http
   udp: true
-  username: 'null'
-- name: '【速度 18M】🇳🇱 荷兰 #67'
-  password: 'null'
-  port: 9002
-  server: 84.17.47.123
+  tfo: false
+  client-fingerprint: chrome
+- name: '【速度 18M】🇭🇰 香港 #6'
+  password: UX82473651
+  port: 443
+  server: peaceful-lamprey.otter826.click
   skip-cert-verify: true
-  tls: true
-  type: http
+  sni: ''
+  type: trojan
   udp: true
-  username: 'null'
-  x-toolall-mihomo: true
-- name: '【速度 17M】🇳🇱 荷兰 #4'
-  password: 'null'
-  port: 9002
-  server: 84.17.47.147
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: '【速度 17M】🇳🇱 荷兰 #6'
-  port: 9002
-  server: 84.17.47.124
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: '【速度 17M】🇷🇴 罗马尼亚 #15'
-  port: 9002
-  server: 193.176.84.26
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
-- name: '【速度 16M】🇳🇱 荷兰 #3'
-  password: 'null'
-  port: 9002
-  server: 84.17.47.125
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: '【速度 15M】🇳🇱 荷兰 #5'
-  password: None
-  port: 9002
-  server: 84.17.47.149
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '100'
-  name: '【速度 18M】🇺🇸 美国 #1279'
-  port: 35678
-  server: 204.202.24.20
-  skip-cert-verify: true
-  type: hysteria
-  up: '100'
-  x-toolall-mihomo: true
-- password: c0a34a
-  port: 62000
-  server: 66.80.2.252
-  type: socks5
-  username: usereb7d
-  name: '【速度 16M】🇸🇬 新加坡 #2'
 - port: 443
-  server: fan.240104.xyz
+  server: 82.64.255.151
   skip-cert-verify: true
-  sni: fan.240104.xyz
   tls: true
   type: http
-  name: 【速度 1.7M】🇭🇰 香港
-- alpn:
-  - h2
-  - http/1.1
-  name: '【速度 0.4M】🇹🇼 台湾 #11'
-  password: 06def026-5c0e-4161-b983-54c1d700964b
-  port: 27456
-  server: taiji.lol
+  name: '【速度 21M】🇫🇷 法国 #2'
+- name: '【速度 16M】🇯🇵 日本 #14'
+  password: UX82473651
+  port: 443
+  server: logical-kodiak.otter826.click
   skip-cert-verify: true
-  type: anytls
+  sni: logical-kodiak.otter826.click
+  type: trojan
   udp: true
+- name: '【速度 16M】🇯🇵 日本 #15'
+  password: UX82473651
+  port: 443
+  server: 94.177.131.173
+  skip-cert-verify: true
+  sni: logical-kodiak.otter826.click
+  type: trojan
+  udp: true
+- name: '【速度 20M】🇦🇺 澳大利亚 #28'
+  port: 443
+  server: 103.62.50.130
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: '【速度 16M】🇸🇬 新加坡 #19'
+  password: UX82473651
+  port: 443
+  server: 45.135.228.80
+  skip-cert-verify: true
+  sni: faithful-lemming.otter826.click
+  type: trojan
+  udp: true
+- cipher: chacha20-ietf-poly1305
+  name: '【速度 15M】🇿🇦 南非 #3'
+  password: aduB9HGxQHjA2SBMRjkHX6
+  port: 443
+  server: 102.37.156.224
+  type: ss
+- name: '【速度 17M】🇭🇰 香港 #16'
+  server: ibsdsf.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 2902c46c8493
+  client-fingerprint: chrome
+  udp: true
+  sni: docs.microsoft.com
+  skip-cert-verify: true
+- name: '【速度 11M】🇺🇸 美国 #26'
+  type: vless
+  network: ws
+  server: ov-france1.09vpn.com
+  port: 80
+  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
+  servername: ov-france1.09vpn.com
+  tls: false
+  ws-opts:
+    headers:
+      Host: ov-france1.09vpn.com
+    path: /vless/
+- name: '【速度 9.2M】🇺🇸 美国 #606'
+  type: vless
+  network: ws
+  server: 152.228.162.19
+  port: 80
+  uuid: 5ce84688-f535-46ad-a512-37b17becf6ea
+  skip-cert-verify: false
+  tls: false
+  encryption: none
+  ws-opts:
+    headers:
+      Host: akamaized.net
+    path: /vless/
 proxy-groups:
 - name: 🚀 总出口
   type: fallback
   proxies:
   - 🇪🇺 欧洲组
   - 🇭🇰 香港组
-  - 🇹🇼 台湾组
+  - 🇯🇵 日本组
   - 🇺🇸 美国组
   - 🌐 其他组
   - DIRECT
@@ -305,63 +389,74 @@ proxy-groups:
 - name: 🇪🇺 欧洲组
   type: url-test
   proxies:
-  - 更新时间 2026-12-21 12:00
+  - 更新时间 2026-12-21 17:12
+  - '【速度 23M】🇩🇰 丹麦 #2'
+  - 【速度 21M】🇩🇪 德国
   - 【速度 22M】🇩🇰 丹麦
-  - '【速度 21M】🇩🇰 丹麦 #2'
-  - '【速度 19M】🇩🇰 丹麦 #3'
-  - '【速度 20M】🇳🇱 荷兰 哈勒姆 #2'
-  - 【速度 23M】🇩🇪 德国 纽伦堡
-  - '【速度 26M】🇩🇪 德国 #127'
-  - 【速度 19M】🇳🇱 荷兰 哈勒姆
-  - '【速度 18M】🇳🇱 荷兰 #2'
-  - '【速度 18M】🇳🇱 荷兰 #67'
-  - '【速度 17M】🇳🇱 荷兰 #4'
-  - '【速度 17M】🇳🇱 荷兰 #6'
-  - '【速度 17M】🇷🇴 罗马尼亚 #15'
-  - '【速度 16M】🇳🇱 荷兰 #3'
-  - '【速度 15M】🇳🇱 荷兰 #5'
+  - '【速度 22M】🇩🇰 丹麦 #3'
+  - '【速度 20M】🇷🇴 罗马尼亚 #15'
+  - '【速度 21M】🇳🇱 荷兰 #65'
+  - '【速度 22M】🇫🇷 法国 #3'
+  - '【速度 19M】🇳🇱 荷兰 哈勒姆 #2'
+  - '【速度 19M】🇳🇱 荷兰 #4'
+  - '【速度 19M】🇷🇴 罗马尼亚 #17'
+  - 【速度 18M】🇳🇱 荷兰 哈勒姆
+  - 【速度 18M】🇷🇴 罗马尼亚
+  - '【速度 18M】🇳🇱 荷兰 #5'
+  - '【速度 21M】🇳🇱 荷兰 #61'
+  - '【速度 20M】🇳🇱 荷兰 #60'
+  - '【速度 17M】🇳🇱 荷兰 #2'
+  - '【速度 18M】🇳🇱 荷兰 #3'
+  - '【速度 19M】🇪🇸 西班牙 #35'
+  - 【速度 21M】🇩🇪 德国 纽伦堡
+  - '【速度 21M】🇫🇷 法国 #2'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: 🇭🇰 香港组
   type: url-test
   proxies:
-  - 更新时间 2026-12-21 12:00
-  - '【速度 29M】🇭🇰 香港 #18'
-  - 【速度 1.7M】🇭🇰 香港
+  - 更新时间 2026-12-21 17:12
+  - '【速度 19M】🇭🇰 香港 #7'
+  - '【速度 18M】🇭🇰 香港 #6'
+  - '【速度 17M】🇭🇰 香港 #16'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
-- name: 🇹🇼 台湾组
+- name: 🇯🇵 日本组
   type: url-test
   proxies:
-  - 更新时间 2026-12-21 12:00
-  - '【速度 0.4M】🇹🇼 台湾 #11'
+  - 更新时间 2026-12-21 17:12
+  - '【速度 19M】🇯🇵 日本 #16'
+  - '【速度 16M】🇯🇵 日本 #14'
+  - '【速度 16M】🇯🇵 日本 #15'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: 🇺🇸 美国组
   type: url-test
   proxies:
-  - 更新时间 2026-12-21 12:00
-  - '【速度 20M】🇺🇸 美国 #1280'
-  - '【速度 21M】🇺🇸 美国 #19'
-  - '【速度 22M】🇺🇸 美国 #1278'
-  - '【速度 27M】🇺🇸 美国 #25'
-  - '【速度 20M】🇺🇸 美国 #15'
-  - '【速度 19M】🇺🇸 美国 #2'
-  - '【速度 19M】🇺🇸 美国 #17'
-  - '【速度 18M】🇺🇸 美国 #1206'
-  - '【速度 18M】🇺🇸 美国 #18'
-  - '【速度 18M】🇺🇸 美国 #1279'
+  - 更新时间 2026-12-21 17:12
+  - '【速度 20M】🇺🇸 美国 #1224'
+  - '【速度 19M】🇺🇸 美国 #1223'
+  - '【速度 18M】🇺🇸 美国 #1190'
+  - '【速度 17M】🇺🇸 美国 #1268'
+  - '【速度 13M】🇺🇸 美国 #1201'
+  - '【速度 16M】🇺🇸 美国 #11'
+  - '【速度 18M】🇺🇸 美国 #395'
+  - '【速度 17M】🇺🇸 美国 #733'
+  - '【速度 11M】🇺🇸 美国 #26'
+  - '【速度 9.2M】🇺🇸 美国 #606'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: 🌐 其他组
   type: url-test
   proxies:
-  - 更新时间 2026-12-21 12:00
-  - '【速度 16M】🇸🇬 新加坡 #2'
+  - 更新时间 2026-12-21 17:12
+  - '【速度 20M】🇦🇺 澳大利亚 #28'
+  - '【速度 16M】🇸🇬 新加坡 #19'
+  - '【速度 15M】🇿🇦 南非 #3'
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
