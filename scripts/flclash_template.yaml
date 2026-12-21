@@ -1,0 +1,437 @@
+# FlClash 完整格式模板（源自 Master 2026-12-22 提供的 hhh.yaml 参考配置，清洗后固化；供 scripts/speedtest.py 生成 clash.yaml 使用）
+# 仅作本地生成原料，不上传；已清除 proxies/secret/authentication/proxy-providers/tls/external-controller-tls、
+# rule-providers.path 与 mesh.tailscale.hostname 等节点或客户端私有字段；profile.store-selected 已设为 true（记住手动选择）
+# 本文件只保留静态骨架（端口/DNS/TUN/MITM/策略组属性与图标/rule-providers/分流与去广告 rules），动态成员由测速脚本每轮填充：
+#   proxies（实测节点，按综合分排序）、♻️ 自动选择、7 个地区 url-test 组、🚀 手动选择、各服务选择组的候选节点
+# 动态更新时间保留为「更新时间 YYYY-MM-DD HH:MM」展示组（proxy-groups 最末 + 🚀 手动选择 与各服务选择组末尾，每次生成自动刷新）
+# 去广告：rule-providers.AWAvenue-Ads + rules 第 3 条 RULE-SET,AWAvenue-Ads,REJECT（AWAvenue 去广告规则）
+port: 0
+socks-port: 0
+redir-port: 0
+tproxy-port: 0
+mixed-port: 7890
+skip-auth-prefixes: []
+allow-lan: false
+bind-address: '*'
+lan-allowed-ips:
+- 0.0.0.0/0
+- ::/0
+lan-disallowed-ips: null
+mode: rule
+unified-delay: true
+log-level: error
+ipv6: false
+external-controller: ''
+interface-name: ''
+routing-mark: 0
+geo-auto-update: true
+geo-update-interval: 120
+tcp-concurrent: true
+find-process-mode: strict
+global-ua: FlClash/v0.9.6 clash-verge Platform/android
+keep-alive-idle: 15
+keep-alive-interval: 30
+disable-keep-alive: false
+memory-watchdog: false
+memory-limit: 0
+memory-safety-margin: 0
+memory-report-only: false
+rule-providers:
+  AWAvenue-Ads:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash-Classical-No.Unwelcome.yaml
+    interval: 86400
+  Custom_Direct_Domain:
+    type: http
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Direct_Domain.mrs
+    interval: 1800
+    format: mrs
+  Custom_Direct_Classical_IP:
+    type: http
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Direct_Classical_IP.yaml
+    interval: 28800
+  Custom_Proxy_Domain:
+    type: http
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Proxy_Domain.mrs
+    interval: 28800
+    format: mrs
+  Custom_Proxy_Classical_IP:
+    type: http
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Proxy_Classical_IP.yaml
+    interval: 28800
+  Steam_CDN_Domain:
+    type: http
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Steam_CDN_Domain.mrs
+    interval: 28800
+    format: mrs
+  Steam_CDN_Classical_IP:
+    type: http
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Steam_CDN_Classical_IP.yaml
+    interval: 28800
+  Custom_Port_Direct:
+    type: http
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Port_Direct.yaml
+    interval: 28800
+sub-rules: null
+proxy-groups:
+- name: 🚀 手动选择
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Rocket.png
+  type: select
+  proxies: []
+- name: ♻️ 自动选择
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies: []
+- name: 🇭🇰 香港节点
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies: []
+- name: 🇹🇼 台湾节点
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies: []
+- name: 🇺🇸 美国节点
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies: []
+- name: 🇯🇵 日本节点
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies: []
+- name: 🇸🇬 新加坡节点
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies: []
+- name: 🇪🇺 欧洲节点
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/European_Union.png
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies: []
+- name: 🌍 其他节点
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Available.png
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies: []
+- name: 🎬 流媒体
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Streaming.png
+  type: select
+  proxies:
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇪🇺 欧洲节点
+  - 🌍 其他节点
+- name: 🤖 AI服务
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
+  type: select
+  proxies:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇪🇺 欧洲节点
+  - 🌍 其他节点
+- name: 🇬 谷歌服务
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
+  type: select
+  proxies:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇪🇺 欧洲节点
+  - 🌍 其他节点
+- name: 🍎 苹果服务
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
+  type: select
+  proxies:
+  - 🎯 全球直连
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇪🇺 欧洲节点
+  - 🌍 其他节点
+- name: Ⓜ️ 微软服务
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
+  type: select
+  proxies:
+  - 🎯 全球直连
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇪🇺 欧洲节点
+  - 🌍 其他节点
+- name: 💬 社交通讯
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
+  type: select
+  proxies:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇪🇺 欧洲节点
+  - 🌍 其他节点
+  - 🎯 全球直连
+- name: 🎮 游戏平台
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
+  type: select
+  proxies:
+  - 🎯 全球直连
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇪🇺 欧洲节点
+  - 🌍 其他节点
+- name: 🧩 其他服务
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
+  type: select
+  proxies:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇪🇺 欧洲节点
+  - 🌍 其他节点
+  - 🎯 全球直连
+- name: 🐟 漏网之鱼
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png
+  type: select
+  proxies:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🎯 全球直连
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇪🇺 欧洲节点
+  - 🌍 其他节点
+- name: 🎯 全球直连
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
+  type: select
+  url: https://www.gstatic.com/generate_204
+  proxies:
+  - DIRECT
+mitm:
+  enable: false
+  skip-server-cert-verify: false
+  auto-quic-block: true
+  h2: false
+  hostname: []
+  url-rewrite: []
+  header-rewrite: []
+  body-rewrite: []
+  map-local: []
+  request-body-mock: []
+  client-source-address: []
+  skip-server-cert-verify-hostname: []
+  script: []
+  decrypt-tls: false
+  ca-fingerprint: ''
+hosts: {}
+dns:
+  enable: true
+  prefer-h3: false
+  ipv6: false
+  ipv6-timeout: 100
+  use-hosts: true
+  use-system-hosts: true
+  respect-rules: true
+  nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  - 223.5.5.5
+  fallback:
+  - https://cloudflare-dns.com/dns-query
+  - https://dns.google/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr: []
+    domain: null
+    geosite: []
+  fallback-lazy-query: false
+  listen: ''
+  listen-routing-mark: 0
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-range6: ''
+  fake-ip-filter:
+  - +.lan
+  - +.local
+  - +.localdomain
+  - +.home.arpa
+  - +.arpa
+  - localhost
+  - +.cn
+  - geosite:cn
+  - geosite:private
+  fake-ip-filter-mode: blacklist
+  fake-ip-ttl: 1
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  cache-algorithm: ''
+  cache-max-size: 0
+  nameserver-policy:
+    geosite:cn:
+    - https://doh.pub/dns-query
+    - 223.5.5.5
+  proxy-server-nameserver:
+  - https://doh.pub/dns-query
+  - 223.5.5.5
+  proxy-server-nameserver-policy: null
+  direct-nameserver: null
+  direct-nameserver-follow-policy: false
+tun:
+  enable: false
+  device: FlClash
+  dns-mode: ''
+  dns-hijack:
+  - any:53
+  auto-route: true
+  auto-detect-interface: true
+sniffer:
+  enable: false
+  override-destination: true
+  sniffing: null
+  force-domain: []
+  skip-src-address: null
+  skip-dst-address: null
+  skip-domain: []
+  port-whitelist: []
+  force-dns-mapping: true
+  parse-pure-ip: true
+  sniff: {}
+ntp:
+  enable: false
+  server: time.apple.com
+  port: 123
+  interval: 30
+  dialer-proxy: ''
+  write-to-system: false
+geox-url:
+  mmdb: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb
+  asn: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb
+  geosite: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat
+profile:
+  store-selected: true
+  store-fake-ip: true
+experimental:
+  dialer-ip4p-convert: false
+rules:
+- GEOSITE,private,🎯 全球直连
+- GEOIP,private,🎯 全球直连,no-resolve
+- RULE-SET,AWAvenue-Ads,REJECT
+- RULE-SET,Custom_Direct_Domain,🎯 全球直连
+- RULE-SET,Custom_Direct_Classical_IP,🎯 全球直连
+- RULE-SET,Custom_Proxy_Domain,🚀 手动选择
+- RULE-SET,Custom_Proxy_Classical_IP,🚀 手动选择
+- GEOSITE,category-games@cn,🎯 全球直连
+- RULE-SET,Steam_CDN_Domain,🎯 全球直连
+- RULE-SET,Steam_CDN_Classical_IP,🎯 全球直连
+- GEOSITE,category-game-platforms-download,🎯 全球直连
+- GEOSITE,category-public-tracker,🎯 全球直连
+- GEOSITE,category-communication,💬 社交通讯
+- GEOSITE,category-social-media-!cn,💬 社交通讯
+- GEOSITE,openai,🤖 AI服务
+- GEOSITE,category-ai-!cn,🤖 AI服务
+- GEOSITE,github,🧩 其他服务
+- GEOSITE,category-speedtest,🧩 其他服务
+- GEOSITE,steam,🎮 游戏平台
+- GEOSITE,youtube,🎬 流媒体
+- GEOSITE,apple-tvplus,🎬 流媒体
+- GEOSITE,apple,🍎 苹果服务
+- GEOSITE,microsoft,Ⓜ️ 微软服务
+- GEOSITE,googlefcm,🇬 谷歌服务
+- GEOSITE,google,🇬 谷歌服务
+- GEOSITE,tiktok,🎬 流媒体
+- GEOSITE,netflix,🎬 流媒体
+- GEOSITE,disney,🎬 流媒体
+- GEOSITE,hbo,🎬 流媒体
+- GEOSITE,primevideo,🎬 流媒体
+- GEOSITE,category-emby,🎬 流媒体
+- GEOSITE,spotify,🎬 流媒体
+- GEOSITE,bahamut,🎬 流媒体
+- GEOSITE,category-games,🎮 游戏平台
+- GEOSITE,category-entertainment,🎬 流媒体
+- GEOSITE,category-ecommerce,🧩 其他服务
+- GEOSITE,gfw,🚀 手动选择
+- GEOIP,telegram,💬 社交通讯,no-resolve
+- GEOIP,twitter,💬 社交通讯,no-resolve
+- GEOIP,facebook,💬 社交通讯,no-resolve
+- GEOIP,google,🇬 谷歌服务,no-resolve
+- GEOIP,netflix,🎬 流媒体,no-resolve
+- GEOSITE,cn,🎯 全球直连
+- GEOIP,cn,🎯 全球直连,no-resolve
+- RULE-SET,Custom_Port_Direct,🎯 全球直连
+- MATCH,🐟 漏网之鱼
+external-controller-unix: ''
+external-controller-pipe: ''
+external-ui: ''
+external-ui-url: ''
+mesh:
+  tailscale:
+    enable: true
+    accept-routes: false
+    ephemeral: false
+    exit-node-allow-lan-access: false
