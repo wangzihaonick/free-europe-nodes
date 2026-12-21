@@ -9,7 +9,7 @@
 - 排除中国大陆节点与中东节点（香港/台湾保留在各自分组）
 - 抓取源顺序：先走本机代理（LOCAL_PROXY，默认 127.0.0.1:7890）→ ghfast.top 加速镜像 → 直连 raw（jsDelivr 最后兜底）
 - 云端不做延迟筛选（runner 出口与本机不同，延迟不可比）：只做协议解析校验 + 剔除未知地区 + 同 server 去重，快节点去留交本机实测
-- 分组：总出口 → 欧洲 / 香港 / 台湾 / 日本 / 美国 / 其他（Master 2026-12-21 定序）
+- 分组：总出口（第一成员=♻️ 自动选择，全节点自动选延迟最低）→ 欧洲 / 香港 / 台湾 / 日本 / 美国 / 其他（Master 2026-12-21 定序）
 - 所有节点名统一为短名「国旗 + 中文地区（+ 城市）」（如 🇧🇪 比利时、🇯🇵 日本 东京），重名追加 #2/#3（云端已剔除识别不出地区的节点）；速度标签由 speedtest.py 加在名字最前面（如 【还行】🇧🇪 比利时）
 - 不内嵌任何个人 FlClash 配置或 secret
 - 任一源失败不影响其他源；节点全空时非 0 退出，避免发布空配置
@@ -37,6 +37,7 @@ SOURCES = os.path.join(ROOT, "sources.json")
 OUT = os.path.join(ROOT, "clash.yaml")
 HEALTH_URL = "http://www.gstatic.com/generate_204"
 GROUP_OUT = "🚀 总出口"
+GROUP_AUTO = "♻️ 自动选择"
 
 # 本地可选配置（Python 路径、内核路径等）放 .env.local，仅本机保留、不入库/不上传；
 # GitHub Actions 用 --clash-bin 或 PATH 里的 mihomo
@@ -933,14 +934,20 @@ def main():
             # country 仅为内部归类/命名用的辅助字段，不写入 clash 节点（非标准字段，且源里格式杂乱）
             p.pop("country", None)
 
-    chain = [REGION_GROUPS[k] for k in REGION_ORDER if buckets[k]] + ["DIRECT"]
-    # 总出口组放第一位，其后按 REGION_ORDER（欧洲 → 香港 → 台湾 → 日本 → 美国 → 其他）
+    # 总出口：♻️ 自动选择（全节点 url-test 自动选延迟最低）排第一位 → 分区组（按 REGION_ORDER 顺序，只列实际存在的组）→ DIRECT 兜底
+    chain = [GROUP_AUTO] + [REGION_GROUPS[k] for k in REGION_ORDER if buckets[k]] + ["DIRECT"]
+    # 总出口组放第一位，其后是自动选择组，再按 REGION_ORDER（欧洲 → 香港 → 台湾 → 日本 → 美国 → 其他）
     proxy_groups = [{
         "name": GROUP_OUT,
-        "type": "fallback",
+        "type": "select",
         "proxies": chain,
+    }, {
+        "name": GROUP_AUTO,
+        "type": "url-test",
+        "proxies": [p["name"] for k in REGION_ORDER for p in buckets[k]],
         "url": HEALTH_URL,
         "interval": 300,
+        "tolerance": 50,
     }]
     for k in REGION_ORDER:
         if not buckets[k]:
