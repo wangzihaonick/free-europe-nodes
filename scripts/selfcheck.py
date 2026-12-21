@@ -123,10 +123,24 @@ def main():
             if m not in set(names) | gnames | {"DIRECT", "REJECT"}:
                 errs.append(f"悬空引用: {gn} -> {m}")
 
+    providers = doc.get("rule-providers")
+    if providers is not None and not isinstance(providers, dict):
+        errs.append("rule-providers 不是映射")
+        providers = {}
+    provider_names = set((providers or {}).keys())
+
     rules = doc.get("rules")
     if not isinstance(rules, list) or not rules:
         errs.append("rules 缺失或为空")
     else:
+        # 新 FlClash 完整格式：rules 里的 RULE-SET 必须引用 rule-providers 中已定义的 provider（去广告/分流规则集）
+        for idx, rule in enumerate(rules):
+            parts = [x.strip() for x in str(rule or "").split(",")]
+            if len(parts) >= 2 and parts[0].upper() == "RULE-SET":
+                if len(parts) < 3 or not parts[1]:
+                    errs.append(f"rules[{idx}] RULE-SET 格式不完整: {rule}")
+                elif parts[1] not in provider_names:
+                    errs.append(f"rules[{idx}] RULE-SET 引用了未定义的 rule-provider: {parts[1]}")
         last = str(rules[-1])
         if not last.startswith("MATCH,"):
             errs.append("rules 末条不是 MATCH")
