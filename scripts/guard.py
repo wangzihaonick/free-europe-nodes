@@ -5,10 +5,10 @@
 检查范围：
 - 文本规则：本机用户目录路径、邮箱、手机号、GitHub/云厂商/模型 API 等 token、私钥、JWT、带凭证的 URL 参数
 - clash.yaml 结构规则（仅针对 Clash 配置）：
-  * 禁止顶层出现 secret / authentication / tls-key 等字段
-  * 禁止 proxy-providers / rule-providers（可能夹带私人订阅链接）
+  * 禁止顶层出现 secret / authentication / tls-key / proxy-providers 等字段
+  * rule-providers 仅允许公开规则集的精确 URL 前缀（拒绝私人订阅链接）；proxy-providers 一律禁止
   * 除 proxies 内必要的公开节点连接字段（password / uuid / username）外，禁止其它敏感字段
-  * URL 域名必须在白名单（DNS / 健康检查地址）内
+  * URL 域名必须在白名单（DNS / 健康检查 / 公开规则集 / 图标 / geo 数据源）内
 
 说明：clash.yaml 里 proxies 节点的 password/uuid 是公开免费源节点自身的连接凭据，
 是订阅可用所必需、本来就公开的数据，不是个人密钥；只允许出现在 proxies 内。
@@ -55,7 +55,7 @@ TEXT_RULES = [
 # ---------------- clash.yaml 结构规则 ----------------
 
 FORBIDDEN_TOP_KEYS = {
-    "secret", "authentication", "proxy-providers", "rule-providers",
+    "secret", "authentication", "proxy-providers",
     "tls-cert", "tls-key", "external-controller-tls",
 }
 SENSITIVE_OUTSIDE_PROXIES = {
@@ -73,6 +73,13 @@ ALLOWED_URL_HOSTS = {
     "doh.pub", "dns.alidns.com", "cloudflare-dns.com", "dns.google",
     "www.gstatic.com",
 }
+# 公开规则/图标/geo 数据源的精确前缀白名单（不放开同域名的任意路径）
+ALLOWED_URL_PREFIXES = (
+    "https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/",
+    "https://cdn.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/",
+    "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/",
+    "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/",
+)
 URL_RE = re.compile(r"https?://[^\s\"'<>]+")
 
 
@@ -134,11 +141,13 @@ def scan_yaml_structure(doc):
                     host = (urllib.parse.urlsplit(u).hostname or "").lower()
                 except Exception:
                     host = ""
-                if host and host not in ALLOWED_URL_HOSTS:
+                if host and host not in ALLOWED_URL_HOSTS and not any(
+                    u.startswith(pre) for pre in ALLOWED_URL_PREFIXES
+                ):
                     errors.append(("配置.未知URL域名", host))
 
     for k, v in doc.items():
-        if str(k).strip().lower() in ("proxy-providers", "rule-providers"):
+        if str(k).strip().lower() == "proxy-providers":
             continue
         walk_urls(v)
     return errors
