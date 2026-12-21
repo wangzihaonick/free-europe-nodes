@@ -6,7 +6,7 @@
 # 地区规则: 0M全删；港/台/日全部保留不设门槛；新加坡>=10M；其他亚洲国家删；欧洲>=15M按速度取前20；美国/加拿大按速度各取前10（不足10全留）；其他>=10M
 # 归属校正: 节点名国旗/地区来自源方自标；本机按真实 IP 归属（ip-api）纠正国旗/国名/城市并重新归组，已纠正 6 个
 # 去重规则: 同一 server（IP/域名）只保留综合分最高节点，避免同一出口被多源标成不同国家重复入选
-# 置顶节点为生成时间占位（不可连接）: 更新时间 2026-12-21 19:13
+# 更新时间展示组（首页最末，仅显示生成时间；成员 DIRECT，不影响选路）: 更新时间 2026-12-21 23:52
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -53,10 +53,6 @@ dns:
   - geosite:cn
   - geosite:private
 proxies:
-- name: 更新时间 2026-12-21 19:13
-  type: http
-  server: 127.0.0.1
-  port: 1
 - alterId: 0
   cipher: auto
   name: '【速度 34M】🇺🇸 美国 #1190'
@@ -464,7 +460,6 @@ proxy-groups:
 - name: 🇪🇺 欧洲组
   type: url-test
   proxies:
-  - 更新时间 2026-12-21 19:13
   - '【速度 31M】🇳🇱 荷兰 #6'
   - '【速度 34M】🇳🇱 荷兰 #5'
   - 【速度 42M】🇩🇪 德国 法兰克福
@@ -491,7 +486,6 @@ proxy-groups:
 - name: 🇭🇰 香港组
   type: url-test
   proxies:
-  - 更新时间 2026-12-21 19:13
   - '【速度 37M】🇭🇰 香港 #7'
   - '【速度 28M】🇭🇰 香港 #6'
   - '【速度 38M】🇭🇰 香港 #8'
@@ -501,7 +495,6 @@ proxy-groups:
 - name: 🇹🇼 台湾组
   type: url-test
   proxies:
-  - 更新时间 2026-12-21 19:13
   - '【速度 0.7M】🇹🇼 台湾 #9'
   - '【速度 1.9M】🇹🇼 台湾 #6'
   url: http://www.gstatic.com/generate_204
@@ -510,7 +503,6 @@ proxy-groups:
 - name: 🇯🇵 日本组
   type: url-test
   proxies:
-  - 更新时间 2026-12-21 19:13
   - '【速度 26M】🇯🇵 日本 #12'
   - '【速度 25M】🇯🇵 日本 #13'
   - '【速度 36M】🇯🇵 日本 #15'
@@ -520,7 +512,6 @@ proxy-groups:
 - name: 🇺🇸 美国组
   type: url-test
   proxies:
-  - 更新时间 2026-12-21 19:13
   - '【速度 34M】🇺🇸 美国 #1190'
   - '【速度 39M】🇺🇸 美国 #1268'
   - '【速度 39M】🇺🇸 美国 #1224'
@@ -536,7 +527,6 @@ proxy-groups:
 - name: 🌐 其他组
   type: url-test
   proxies:
-  - 更新时间 2026-12-21 19:13
   - '【速度 38M】🇸🇬 新加坡 #20'
   - '【速度 22M】🇿🇦 南非 #3'
   - '【速度 26M】🇸🇬 新加坡 #2'
@@ -544,6 +534,10 @@ proxy-groups:
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
+- name: 更新时间 2026-12-21 23:52
+  type: select
+  proxies:
+  - DIRECT
 rules:
 - DOMAIN-SUFFIX,local,DIRECT
 - DOMAIN-SUFFIX,lan,DIRECT
