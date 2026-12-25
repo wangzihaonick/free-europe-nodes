@@ -120,7 +120,7 @@ run_all() {
   echo "[STEP] speedtest rc=$rc"
   if [[ $rc -ne 0 ]]; then echo "[FAIL] speedtest rc=$rc，放弃本次发布（远端保持旧版）"; return 1; fi
 
-  # 2b) IP 欺诈分（Scamalytics 公开查询，无需 key）：打「【欺诈 XX】」标签（原始 Fraud Score，0 最干净）、按升序建纯净排行组，并列入手动选择
+  # 2b) IP 欺诈分（Scamalytics 公开查询，无需 key）：纯净排行副本命名「【欺诈分】【速度值】地区」（只留数值），按欺诈分升序建纯净排行组，并列入手动选择
   echo "[STEP] ip-purity"
   "$PY" scripts/ip_purity.py --config "$FILE"
   rc=$?
