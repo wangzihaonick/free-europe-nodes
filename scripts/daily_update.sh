@@ -1,7 +1,7 @@
 #!/bin/zsh
 # 本地测速发布流程（每天北京时间 10:05 与 17:05 由定时任务触发，--force 可手动立即跑）：
 #   1. 主动触发云端（小号 GitHub Actions workflow_dispatch，不等 cron 延迟），轮询最多 10 分钟下载当日 clash-pre.yaml
-#   2. 以 clash-pre.yaml 为输入，本机延迟预筛（≤2000ms，每组前 50）+ 对预筛存活节点查真实 IP 归属（ip-api 批量 + 阿里 DoH 解析域名，无缓存，秒级，纠正源方自标的错误国旗/国名/城市并重新归组）+ 逐节点真实下载测速（并发 2，2 轮，每轮 9MB，全部轮次无数据才剔除；429 限流自动等 2s 重试 1 次）；地区过滤：0M 全删；港/台/日全部保留不设门槛；新加坡 >=10M；其他亚洲国家删；欧洲 >=15M 按速度取前 20；美/加按速度各取前 10（不足 10 全留）；其他 >=10M
+#   2. 以 clash-pre.yaml 为输入，本机延迟预筛（≤2000ms，每组前 50）+ 对预筛存活节点查真实 IP 归属（ip-api 批量 + 阿里 DoH 解析域名，无缓存，秒级，纠正源方自标的错误国旗/国名/城市并重新归组；ip-api 判 GB 一律改判 DE/法兰克福——该免费源把 AS212238 等机房 IP 系统性错标英国）+ 逐节点真实下载测速（分两组串行：德国/美国快组 2 轮×9MB 并发 3 不压读数；其他国家 2 轮×9MB 并发 5、每批 5 节点（并行 5，全部测完为一轮，共两轮）；全部轮次无数据才剔除；429 限流自动等 2s 重试 1 次）；速度过滤（Master 2026-12-22 定）：全局统一 5M 门槛，均速 <5M 全删，取消所有分组上限与地区特例（港台日不再全留、欧洲不再限前20、美加不再限前10）
 #   3. 测 Google/GitHub/X/电报 目标延迟 + 速度，按综合分排序，节点名前缀「【速度 XM】」
 #   4. selfcheck / guard / README 最新测速 -> 上传小号（私有）与大号（公开）并校验远端
 # 所有筛选、命名、测速、上传规则都在 scripts/*.py 内，本脚本只编排步骤。
@@ -109,13 +109,23 @@ run_all() {
   echo "[STEP] speedtest"
   local bin_args=()
   [[ -n "$CLASH_BIN_ARG" ]] && bin_args=(--clash-bin "$CLASH_BIN_ARG")
-  # 并发 2 × 2 轮 × 9MB：300M 宽带下单节点峰值上限约 150Mbps，不会被并发压读数（并发 8 时快节点读数被压到 1/2~1/3）
+  # 快组(德国/美国)：2 轮 × 9MB × 并发 3，300M 宽带下实测单节点 <100M（最高约 51M），3 并发峰值约 153M 不压读数
+  # 其他国家：2 轮 × 9MB × 并发 5，每批 5 节点（并行 5）：全部节点测完为第 1 轮，再测一遍为第 2 轮
+  # 仍用 9MB（4MB 太短，慢节点未测出速度即结束）
   # 9MB 是 Cloudflare __down 的上限：bytes>=10000000 直接返回 429（Retry-After ~1300s），实测 9999999 仍 200
-  TZ=Asia/Shanghai "$PY" scripts/speedtest.py --config "$FILE" --concurrency 2 --rounds 2 \
-    --bytes 9000000 --timeout 40 --drop-timeout "${bin_args[@]}"
+  TZ=Asia/Shanghai "$PY" scripts/speedtest.py --config "$FILE" --concurrency 3 --rounds 2 \
+    --bytes 9000000 --other-concurrency 5 --other-rounds 2 --other-bytes 9000000 --other-batch-size 5 \
+    --timeout 40 --drop-timeout "${bin_args[@]}"
   rc=$?
   echo "[STEP] speedtest rc=$rc"
   if [[ $rc -ne 0 ]]; then echo "[FAIL] speedtest rc=$rc，放弃本次发布（远端保持旧版）"; return 1; fi
+
+  # 2b) IP 欺诈分（Scamalytics 公开查询，无需 key）：打「【欺诈 XX】」标签（原始 Fraud Score，0 最干净）、按升序建纯净排行组，并列入手动选择
+  echo "[STEP] ip-purity"
+  "$PY" scripts/ip_purity.py --config "$FILE"
+  rc=$?
+  echo "[STEP] ip-purity rc=$rc"
+  if [[ $rc -ne 0 ]]; then echo "[FAIL] ip-purity rc=$rc"; return 1; fi
 
   # 3) 自检 + 敏感信息闸门 + README 最新测速区块
   echo "[STEP] selfcheck"
