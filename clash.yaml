@@ -90,12 +90,12 @@ proxies:
   type: vless
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   tls: true
-  alpn: &id001
+  alpn: &id007
   - http/1.1
   servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
-  ws-opts: &id002
+  ws-opts: &id008
     path: /
     headers:
       Host: xx.jimobenpao.com
@@ -106,12 +106,12 @@ proxies:
   type: vless
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   tls: true
-  alpn: &id003
+  alpn: &id025
   - http/1.1
   servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
-  ws-opts: &id004
+  ws-opts: &id026
     path: /
     headers:
       Host: xx.jimobenpao.com
@@ -139,7 +139,7 @@ proxies:
   skip-cert-verify: true
   type: anytls
   udp: true
-- alpn: &id005
+- alpn: &id021
   - http/1.1
   client-fingerprint: chrome
   name: 【速度 17M】🇺🇸 美国 纽瓦克
@@ -151,11 +151,11 @@ proxies:
   type: vless
   udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id006
+  ws-opts: &id022
     headers:
       Host: xx.jimobenpao.com
     path: /
-- alpn: &id034
+- alpn: &id023
   - h3
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
@@ -167,7 +167,7 @@ proxies:
   skip-cert-verify: true
   type: hysteria
   up: 11
-- alpn: &id035
+- alpn: &id024
   - h3
   auth-str: github.com/Alvin9999-newpac/fanqiang
   auth_str: github.com/Alvin9999-newpac/fanqiang
@@ -188,7 +188,7 @@ proxies:
   type: vless
   udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id007
+  ws-opts: &id009
     headers:
       Host: xx.jimobenpao.com
     path: /
@@ -223,17 +223,17 @@ proxies:
   type: vless
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   tls: true
-  alpn: &id008
+  alpn: &id027
   - http/1.1
   servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
-  ws-opts: &id009
+  ws-opts: &id028
     path: /
     headers:
       Host: xx.jimobenpao.com
   udp: true
-- alpn: &id010
+- alpn: &id032
   - http/1.1
   client-fingerprint: chrome
   name: '【速度 13M】🇺🇸 美国 #1157'
@@ -245,7 +245,7 @@ proxies:
   type: vless
   udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id011
+  ws-opts: &id033
     headers:
       Host: xx.jimobenpao.com
     path: /
@@ -255,12 +255,12 @@ proxies:
   type: vless
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   tls: true
-  alpn: &id012
+  alpn: &id010
   - http/1.1
   servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
-  ws-opts: &id013
+  ws-opts: &id011
     path: /
     headers:
       Host: xx.jimobenpao.com
@@ -311,7 +311,7 @@ proxies:
   type: http
   username: 'null'
   name: '【速度 8.4M】🇺🇸 美国 #22'
-- alpn: &id014
+- alpn: &id012
   - http/1.1
   client-fingerprint: chrome
   name: 【速度 16M】🇨🇦 加拿大 多伦多
@@ -323,7 +323,7 @@ proxies:
   type: vless
   udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id015
+  ws-opts: &id013
     headers:
       Host: xx.jimobenpao.com
     path: /
@@ -333,12 +333,12 @@ proxies:
   type: vless
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   tls: true
-  alpn: &id016
+  alpn: &id029
   - http/1.1
   servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
-  ws-opts: &id017
+  ws-opts: &id030
     path: /
     headers:
       Host: xx.jimobenpao.com
@@ -388,7 +388,7 @@ proxies:
   tls: true
   type: http
   name: '【速度 6.5M】🇺🇸 美国 #19'
-- alpn: &id018
+- alpn: &id001
   - http/1.1
   client-fingerprint: chrome
   name: '【速度 12M】🇺🇸 美国 #1154'
@@ -400,7 +400,7 @@ proxies:
   type: vless
   udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id019
+  ws-opts: &id002
     headers:
       Host: xx.jimobenpao.com
     path: /
@@ -413,7 +413,7 @@ proxies:
   servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
-  ws-opts: &id020
+  ws-opts: &id014
     path: /
     headers:
       Host: xx.jimobenpao.com
@@ -424,17 +424,17 @@ proxies:
   type: vless
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   tls: true
-  alpn: &id021
+  alpn: &id003
   - http/1.1
   servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
-  ws-opts: &id022
+  ws-opts: &id004
     path: /
     headers:
       Host: xx.jimobenpao.com
   udp: true
-- alpn: &id023
+- alpn: &id005
   - http/1.1
   client-fingerprint: chrome
   name: 【速度 8.2M】🇺🇸 美国 纽瓦克
@@ -446,7 +446,7 @@ proxies:
   type: vless
   udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id024
+  ws-opts: &id006
     headers:
       Host: xx.jimobenpao.com
     path: /
@@ -456,12 +456,12 @@ proxies:
   type: vless
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   tls: true
-  alpn: &id025
+  alpn: &id015
   - http/1.1
   servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
-  ws-opts: &id026
+  ws-opts: &id016
     path: /
     headers:
       Host: xx.jimobenpao.com
@@ -475,7 +475,7 @@ proxies:
   servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
-  ws-opts: &id027
+  ws-opts: &id031
     path: /
     headers:
       Host: xx.jimobenpao.com
@@ -491,7 +491,7 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alpn: &id028
+- alpn: &id017
   - http/1.1
   client-fingerprint: chrome
   name: '【速度 8.4M】🇺🇸 美国 #1156'
@@ -503,7 +503,7 @@ proxies:
   type: vless
   udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id029
+  ws-opts: &id018
     headers:
       Host: xx.jimobenpao.com
     path: /
@@ -513,12 +513,12 @@ proxies:
   type: vless
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   tls: true
-  alpn: &id030
+  alpn: &id019
   - http/1.1
   servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
-  ws-opts: &id031
+  ws-opts: &id020
     path: /
     headers:
       Host: xx.jimobenpao.com
@@ -554,12 +554,12 @@ proxies:
   type: vless
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   tls: true
-  alpn: &id032
+  alpn: &id034
   - http/1.1
   servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
-  ws-opts: &id033
+  ws-opts: &id035
     path: /
     headers:
       Host: xx.jimobenpao.com
@@ -607,20 +607,27 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   xudp: true
-- name: '【0】【22M】🇺🇸 美国 #3'
-  server: 104.18.125.141
+- name: 【0】【17M】🇮🇪 爱尔兰 都柏林
+  server: 34.242.86.74
   port: 443
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  alpn: *id001
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts: *id002
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
   udp: true
-- name: '【0】【22M】🇺🇸 美国 #1164'
-  server: 104.17.136.107
+- alpn: *id001
+  client-fingerprint: chrome
+  name: '【0】【12M】🇺🇸 美国 #1154'
+  network: ws
+  port: 443
+  server: quasarzone.com
+  servername: xx.jimobenpao.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts: *id002
+- name: 【0】【8.0M】🇺🇸 美国
+  server: bestcf.030101.xyz
   port: 443
   type: vless
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
@@ -633,130 +640,6 @@ proxies:
   udp: true
 - alpn: *id005
   client-fingerprint: chrome
-  name: 【0】【17M】🇺🇸 美国 纽瓦克
-  network: ws
-  port: 443
-  server: 172.67.67.89
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: *id006
-- client-fingerprint: chrome
-  name: 【0】【13M】🇺🇸 美国 纽瓦克
-  network: ws
-  port: 443
-  server: 104.18.40.199
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: *id007
-- cipher: chacha20-ietf-poly1305
-  name: '【0】【18M】🇳🇱 荷兰 #78'
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  port: 443
-  server: 82.38.31.162
-  type: ss
-- name: '【0】【13M】🇺🇸 美国 #4'
-  server: 104.17.157.168
-  port: 443
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  alpn: *id008
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts: *id009
-  udp: true
-- alpn: *id010
-  client-fingerprint: chrome
-  name: '【0】【13M】🇺🇸 美国 #1157'
-  network: ws
-  port: 443
-  server: 104.17.139.125
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: *id011
-- name: 【0】【11M】🇺🇸 美国 纽瓦克
-  server: 172.64.152.138
-  port: 443
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  alpn: *id012
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts: *id013
-  udp: true
-- alpn: *id014
-  client-fingerprint: chrome
-  name: 【0】【16M】🇨🇦 加拿大 多伦多
-  network: ws
-  port: 443
-  server: 162.159.153.209
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: *id015
-- name: '【0】【11M】🇺🇸 美国 #1165'
-  server: 104.18.99.69
-  port: 443
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  alpn: *id016
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts: *id017
-  udp: true
-- alpn: *id018
-  client-fingerprint: chrome
-  name: '【0】【12M】🇺🇸 美国 #1154'
-  network: ws
-  port: 443
-  server: quasarzone.com
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: *id019
-- name: '【0】【8.4M】🇺🇸 美国 #1169'
-  server: www.fiverr.com
-  port: 443
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts: *id020
-  udp: true
-- name: 【0】【8.0M】🇺🇸 美国
-  server: bestcf.030101.xyz
-  port: 443
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  alpn: *id021
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts: *id022
-  udp: true
-- alpn: *id023
-  client-fingerprint: chrome
   name: 【0】【8.2M】🇺🇸 美国 纽瓦克
   network: ws
   port: 443
@@ -766,33 +649,80 @@ proxies:
   type: vless
   udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: *id024
-- name: '【0】【8.9M】🇺🇸 美国 #1166'
+  ws-opts: *id006
+- name: '【2】【22M】🇺🇸 美国 #3'
+  server: 104.18.125.141
+  port: 443
+  type: vless
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  tls: true
+  alpn: *id007
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts: *id008
+  udp: true
+- client-fingerprint: chrome
+  name: 【2】【13M】🇺🇸 美国 纽瓦克
+  network: ws
+  port: 443
+  server: 104.18.40.199
+  servername: xx.jimobenpao.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts: *id009
+- name: 【2】【11M】🇺🇸 美国 纽瓦克
+  server: 172.64.152.138
+  port: 443
+  type: vless
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  tls: true
+  alpn: *id010
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts: *id011
+  udp: true
+- alpn: *id012
+  client-fingerprint: chrome
+  name: 【2】【16M】🇨🇦 加拿大 多伦多
+  network: ws
+  port: 443
+  server: 162.159.153.209
+  servername: xx.jimobenpao.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts: *id013
+- name: '【2】【8.4M】🇺🇸 美国 #1169'
+  server: www.fiverr.com
+  port: 443
+  type: vless
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts: *id014
+  udp: true
+- name: '【2】【8.9M】🇺🇸 美国 #1166'
   server: 104.17.31.117
   port: 443
   type: vless
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   tls: true
-  alpn: *id025
+  alpn: *id015
   servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
-  ws-opts: *id026
+  ws-opts: *id016
   udp: true
-- name: '【0】【11M】🇺🇸 美国 #1159'
-  server: www.price.com.hk
-  port: 443
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  servername: xx.jimobenpao.com
+- alpn: *id017
   client-fingerprint: chrome
-  network: ws
-  ws-opts: *id027
-  udp: true
-- alpn: *id028
-  client-fingerprint: chrome
-  name: '【0】【8.4M】🇺🇸 美国 #1156'
+  name: '【2】【8.4M】🇺🇸 美国 #1156'
   network: ws
   port: 443
   server: cu.877774.xyz
@@ -801,41 +731,22 @@ proxies:
   type: vless
   udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: *id029
-- name: 【0】【7.4M】🇨🇦 加拿大 多伦多
+  ws-opts: *id018
+- name: '【5】【13M】🇰🇷 韩国 #30'
+  port: 1080
+  server: 183.106.215.208
+  type: socks5
+- name: 【6】【7.4M】🇨🇦 加拿大 多伦多
   server: 173.245.49.24
   port: 443
   type: vless
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   tls: true
-  alpn: *id030
+  alpn: *id019
   servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
-  ws-opts: *id031
-  udp: true
-- name: '【0】【7.6M】🇺🇸 美国 #2'
-  server: www.pcmag.com
-  port: 443
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  alpn: *id032
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts: *id033
-  udp: true
-- name: '【4】【13M】🇰🇷 韩国 #30'
-  port: 1080
-  server: 183.106.215.208
-  type: socks5
-- name: 【5】【17M】🇮🇪 爱尔兰 都柏林
-  server: 34.242.86.74
-  port: 443
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  ws-opts: *id020
   udp: true
 - alterId: 0
   cipher: auto
@@ -850,19 +761,6 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: '【19】【9.6M】🇩🇪 德国 #143'
-  network: tcp
-  port: 1270
-  server: 64.204.147.89
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-- alterId: 0
-  cipher: auto
   name: '【19】【7.3M】🇩🇪 德国 #117'
   port: 1270
   server: 64.204.147.53
@@ -872,13 +770,25 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alpn: *id021
+  client-fingerprint: chrome
+  name: 【21】【17M】🇺🇸 美国 纽瓦克
+  network: ws
+  port: 443
+  server: 172.67.67.89
+  servername: xx.jimobenpao.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts: *id022
 - name: 【21】【15M】🇩🇪 德国 纽伦堡
   server: 213.109.163.119
   port: 443
   type: http
   tls: true
   skip-cert-verify: true
-- alpn: *id034
+- alpn: *id023
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
   down: 55
@@ -889,7 +799,7 @@ proxies:
   skip-cert-verify: true
   type: hysteria
   up: 11
-- alpn: *id035
+- alpn: *id024
   auth-str: github.com/Alvin9999-newpac/fanqiang
   auth_str: github.com/Alvin9999-newpac/fanqiang
   down: 20
@@ -906,12 +816,65 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '【33】【22M】🇺🇸 美国 #1164'
+  server: 104.17.136.107
+  port: 443
+  type: vless
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  tls: true
+  alpn: *id025
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts: *id026
+  udp: true
+- name: '【33】【13M】🇺🇸 美国 #4'
+  server: 104.17.157.168
+  port: 443
+  type: vless
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  tls: true
+  alpn: *id027
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts: *id028
+  udp: true
+- name: '【36】【11M】🇺🇸 美国 #1165'
+  server: 104.18.99.69
+  port: 443
+  type: vless
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  tls: true
+  alpn: *id029
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts: *id030
+  udp: true
 - name: '【38】【11M】🇺🇸 美国 #1161'
   password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
   port: 443
   server: us010.fjolskylduoryggisverndar.com
   skip-cert-verify: true
   type: anytls
+  udp: true
+- cipher: chacha20-ietf-poly1305
+  name: '【38】【18M】🇳🇱 荷兰 #78'
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  port: 443
+  server: 82.38.31.162
+  type: ss
+- name: '【38】【11M】🇺🇸 美国 #1159'
+  server: www.price.com.hk
+  port: 443
+  type: vless
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts: *id031
   udp: true
 - name: '【40】【14M】🇭🇰 香港 #6'
   network: tcp
@@ -923,14 +886,32 @@ proxies:
   type: vless
   udp: true
   uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
-- cipher: chacha20-ietf-poly1305
-  name: '【51】【27M】🇪🇸 西班牙 #24'
-  password: qItG8SueYQcP
+- alpn: *id032
+  client-fingerprint: chrome
+  name: '【41】【13M】🇺🇸 美国 #1157'
+  network: ws
   port: 443
-  server: 108.181.121.170
-  type: ss
+  server: 104.17.139.125
+  servername: xx.jimobenpao.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts: *id033
+- name: '【41】【7.6M】🇺🇸 美国 #2'
+  server: www.pcmag.com
+  port: 443
+  type: vless
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  tls: true
+  alpn: *id034
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts: *id035
+  udp: true
 - cipher: chacha20-ietf-poly1305
-  name: '【51】【21M】🇳🇱 荷兰 #68'
+  name: '【50】【21M】🇳🇱 荷兰 #68'
   password: CJmTCCx7Ltud
   port: 443
   server: 108.181.122.170
@@ -1066,45 +1047,66 @@ proxies:
   type: http
   username: 'null'
   name: '【75】【5.7M】🇺🇸 美国 #17'
+- cipher: chacha20-ietf-poly1305
+  name: '【100】【27M】🇪🇸 西班牙 #24'
+  password: qItG8SueYQcP
+  port: 443
+  server: 108.181.121.170
+  type: ss
+- alterId: 0
+  cipher: auto
+  name: '【100】【9.6M】🇩🇪 德国 #143'
+  network: tcp
+  port: 1270
+  server: 64.204.147.89
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 proxy-groups:
 - name: 🚀 手动选择
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Rocket.png
   type: select
   proxies:
   - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇪🇺 欧洲节点
+  - 🌍 其他节点
   - 🛡️ 纯净 IP 排行
-  - '【0】【22M】🇺🇸 美国 #3'
-  - '【0】【22M】🇺🇸 美国 #1164'
-  - 【0】【17M】🇺🇸 美国 纽瓦克
-  - 【0】【13M】🇺🇸 美国 纽瓦克
-  - '【0】【18M】🇳🇱 荷兰 #78'
-  - '【0】【13M】🇺🇸 美国 #4'
-  - '【0】【13M】🇺🇸 美国 #1157'
-  - 【0】【11M】🇺🇸 美国 纽瓦克
-  - 【0】【16M】🇨🇦 加拿大 多伦多
-  - '【0】【11M】🇺🇸 美国 #1165'
+  - 【0】【17M】🇮🇪 爱尔兰 都柏林
   - '【0】【12M】🇺🇸 美国 #1154'
-  - '【0】【8.4M】🇺🇸 美国 #1169'
   - 【0】【8.0M】🇺🇸 美国
   - 【0】【8.2M】🇺🇸 美国 纽瓦克
-  - '【0】【8.9M】🇺🇸 美国 #1166'
-  - '【0】【11M】🇺🇸 美国 #1159'
-  - '【0】【8.4M】🇺🇸 美国 #1156'
-  - 【0】【7.4M】🇨🇦 加拿大 多伦多
-  - '【0】【7.6M】🇺🇸 美国 #2'
-  - '【4】【13M】🇰🇷 韩国 #30'
-  - 【5】【17M】🇮🇪 爱尔兰 都柏林
+  - '【2】【22M】🇺🇸 美国 #3'
+  - 【2】【13M】🇺🇸 美国 纽瓦克
+  - 【2】【11M】🇺🇸 美国 纽瓦克
+  - 【2】【16M】🇨🇦 加拿大 多伦多
+  - '【2】【8.4M】🇺🇸 美国 #1169'
+  - '【2】【8.9M】🇺🇸 美国 #1166'
+  - '【2】【8.4M】🇺🇸 美国 #1156'
+  - '【5】【13M】🇰🇷 韩国 #30'
+  - 【6】【7.4M】🇨🇦 加拿大 多伦多
   - '【19】【11M】🇩🇪 德国 #114'
-  - '【19】【9.6M】🇩🇪 德国 #143'
   - '【19】【7.3M】🇩🇪 德国 #117'
+  - 【21】【17M】🇺🇸 美国 纽瓦克
   - 【21】【15M】🇩🇪 德国 纽伦堡
   - '【29】【15M】🇫🇷 法国 #46'
   - '【29】【16M】🇫🇷 法国 #47'
   - '【30】【8.0M】🇳🇱 荷兰 #8'
+  - '【33】【22M】🇺🇸 美国 #1164'
+  - '【33】【13M】🇺🇸 美国 #4'
+  - '【36】【11M】🇺🇸 美国 #1165'
   - '【38】【11M】🇺🇸 美国 #1161'
+  - '【38】【18M】🇳🇱 荷兰 #78'
+  - '【38】【11M】🇺🇸 美国 #1159'
   - '【40】【14M】🇭🇰 香港 #6'
-  - '【51】【27M】🇪🇸 西班牙 #24'
-  - '【51】【21M】🇳🇱 荷兰 #68'
+  - '【41】【13M】🇺🇸 美国 #1157'
+  - '【41】【7.6M】🇺🇸 美国 #2'
+  - '【50】【21M】🇳🇱 荷兰 #68'
   - '【56】【8.4M】🇺🇸 美国 #22'
   - '【58】【7.4M】🇺🇸 美国 #20'
   - '【60】【10M】🇧🇷 巴西 #48'
@@ -1120,10 +1122,8 @@ proxy-groups:
   - '【70】【9.6M】🇵🇱 波兰 #13'
   - '【70】【6.9M】🇨🇿 捷克 #19'
   - '【75】【5.7M】🇺🇸 美国 #17'
-  - 🇭🇰 香港节点
-  - 🇺🇸 美国节点
-  - 🇪🇺 欧洲节点
-  - 🌍 其他节点
+  - '【100】【27M】🇪🇸 西班牙 #24'
+  - '【100】【9.6M】🇩🇪 德国 #143'
   - '【速度 26M】🇺🇸 美国 #18'
   - '【速度 22M】🇺🇸 美国 #3'
   - '【速度 22M】🇺🇸 美国 #1164'
@@ -1229,38 +1229,36 @@ proxy-groups:
 - name: 🛡️ 纯净 IP 排行
   type: select
   proxies:
-  - '【0】【22M】🇺🇸 美国 #3'
-  - '【0】【22M】🇺🇸 美国 #1164'
-  - 【0】【17M】🇺🇸 美国 纽瓦克
-  - 【0】【13M】🇺🇸 美国 纽瓦克
-  - '【0】【18M】🇳🇱 荷兰 #78'
-  - '【0】【13M】🇺🇸 美国 #4'
-  - '【0】【13M】🇺🇸 美国 #1157'
-  - 【0】【11M】🇺🇸 美国 纽瓦克
-  - 【0】【16M】🇨🇦 加拿大 多伦多
-  - '【0】【11M】🇺🇸 美国 #1165'
+  - 【0】【17M】🇮🇪 爱尔兰 都柏林
   - '【0】【12M】🇺🇸 美国 #1154'
-  - '【0】【8.4M】🇺🇸 美国 #1169'
   - 【0】【8.0M】🇺🇸 美国
   - 【0】【8.2M】🇺🇸 美国 纽瓦克
-  - '【0】【8.9M】🇺🇸 美国 #1166'
-  - '【0】【11M】🇺🇸 美国 #1159'
-  - '【0】【8.4M】🇺🇸 美国 #1156'
-  - 【0】【7.4M】🇨🇦 加拿大 多伦多
-  - '【0】【7.6M】🇺🇸 美国 #2'
-  - '【4】【13M】🇰🇷 韩国 #30'
-  - 【5】【17M】🇮🇪 爱尔兰 都柏林
+  - '【2】【22M】🇺🇸 美国 #3'
+  - 【2】【13M】🇺🇸 美国 纽瓦克
+  - 【2】【11M】🇺🇸 美国 纽瓦克
+  - 【2】【16M】🇨🇦 加拿大 多伦多
+  - '【2】【8.4M】🇺🇸 美国 #1169'
+  - '【2】【8.9M】🇺🇸 美国 #1166'
+  - '【2】【8.4M】🇺🇸 美国 #1156'
+  - '【5】【13M】🇰🇷 韩国 #30'
+  - 【6】【7.4M】🇨🇦 加拿大 多伦多
   - '【19】【11M】🇩🇪 德国 #114'
-  - '【19】【9.6M】🇩🇪 德国 #143'
   - '【19】【7.3M】🇩🇪 德国 #117'
+  - 【21】【17M】🇺🇸 美国 纽瓦克
   - 【21】【15M】🇩🇪 德国 纽伦堡
   - '【29】【15M】🇫🇷 法国 #46'
   - '【29】【16M】🇫🇷 法国 #47'
   - '【30】【8.0M】🇳🇱 荷兰 #8'
+  - '【33】【22M】🇺🇸 美国 #1164'
+  - '【33】【13M】🇺🇸 美国 #4'
+  - '【36】【11M】🇺🇸 美国 #1165'
   - '【38】【11M】🇺🇸 美国 #1161'
+  - '【38】【18M】🇳🇱 荷兰 #78'
+  - '【38】【11M】🇺🇸 美国 #1159'
   - '【40】【14M】🇭🇰 香港 #6'
-  - '【51】【27M】🇪🇸 西班牙 #24'
-  - '【51】【21M】🇳🇱 荷兰 #68'
+  - '【41】【13M】🇺🇸 美国 #1157'
+  - '【41】【7.6M】🇺🇸 美国 #2'
+  - '【50】【21M】🇳🇱 荷兰 #68'
   - '【56】【8.4M】🇺🇸 美国 #22'
   - '【58】【7.4M】🇺🇸 美国 #20'
   - '【60】【10M】🇧🇷 巴西 #48'
@@ -1276,6 +1274,8 @@ proxy-groups:
   - '【70】【9.6M】🇵🇱 波兰 #13'
   - '【70】【6.9M】🇨🇿 捷克 #19'
   - '【75】【5.7M】🇺🇸 美国 #17'
+  - '【100】【27M】🇪🇸 西班牙 #24'
+  - '【100】【9.6M】🇩🇪 德国 #143'
 - name: 🇭🇰 香港节点
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
   type: url-test
