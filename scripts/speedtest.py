@@ -483,13 +483,15 @@ def region_action(name, avg):
 
 
 TAG_PREFIX_RE = re.compile(
-    r"^(?:【(?:纯净|欺诈)\s*\d+】\s*)?(?:【(?:还行|一般|差|快|速度)(?:\s+\d+(?:\.\d+)?\s*[M兆])?】|速度\s+\d+(?:\.\d+)?\s*[M兆])\s*"
+    r"^(?:【(?:纯净\s*\d+|欺诈\s*\d+|\d+)】\s*)?(?:【(?:还行|一般|差|快|速度)(?:\s+\d+(?:\.\d+)?\s*[M兆])?】|【\d+(?:\.\d+)?\s*[M兆]】|速度\s+\d+(?:\.\d+)?\s*[M兆])\s*"
 )
-TAG_PREFIX_RE_PURITY_ONLY = re.compile(r"^【(?:纯净|欺诈)\s*\d+】\s*")
+TAG_PREFIX_RE_PURITY_ONLY = re.compile(
+    r"^【(?:纯净\s*\d+|欺诈\s*\d+|\d+)】\s*(?:【\d+(?:\.\d+)?\s*[M兆]】\s*)?"
+)
 
 
 def strip_tag(name):
-    """去掉名字上的欺诈/速度标签：兼容新格式（【欺诈 0】【速度 19M】🇳🇱 荷兰 阿姆斯特丹 #4）、
+    """去掉名字上的欺诈/速度标签：兼容纯净排行副本（【0】【22M】🇳🇱 荷兰 阿姆斯特丹 #4）、
     旧前缀（【还行】🇯🇵 日本）与旧标签/旧后缀（【快】、🇯🇵 日本 | JPN 【快】）。"""
     name = str(name or "").strip()
     m = TAG_PREFIX_RE_PURITY_ONLY.match(name)
