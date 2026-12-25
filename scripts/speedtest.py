@@ -5,8 +5,9 @@
 流程：
 1. 读取 clash.yaml 的 proxies，起一个临时 mihomo（每个节点绑一个本地 socks listener）。
 2. 先用 Clash API 测一次 generate_204 延迟（毫秒）。
-3. 每个节点经自己的 socks listener 真实下载固定字节（Cloudflare __down；日常由 daily_update.sh 传 9MB × 2 轮 × 并发 2），
-   共跑 --rounds 轮，按 (总耗时 - 首字节时间) 算 Mbps；429 限流自动等 2s 重试 1 次。
+3. 每个节点经自己的 socks listener 真实下载固定字节（Cloudflare __down；日常由 daily_update.sh 传 9MB × 2 轮 × 并发 3
+   用于德国/美国快组，其他国家节点传 9MB × 2 轮 × 并发 5（每批 5 节点）），
+   共跑各自轮数，按 (总耗时 - 首字节时间) 算 Mbps；429 限流自动等 2s 重试 1 次。
 4. 打分（综合分 = 速度分 x 60% + 延迟分 x 40%）：
    - 速度分 = min(100, 均速 Mbps / 20 * 100)   （20Mbps 及以上满分）
    - 延迟分 = 4 个目标（Google / GitHub / X / 电报网页）TTFB 均值线性映射：
@@ -308,10 +309,12 @@ _EU_CODES = {
     "GB", "UK", "CH", "NO", "IS", "LI", "AD", "MC", "SM", "VA",
     "AL", "BA", "ME", "MK", "RS", "MD", "UA", "BY", "RU",
 }
-# 港台日：全部保留，不设速度门槛（只剔 0M/无数据）；新加坡 >=10M 才留；其他亚洲国家直接删
-_KEEP_SLOW_ASIA = {"HK", "TW", "JP"}
-# 0M/无速度判定阈值（显示会四舍五入成 0.0M 的视为 0M）
-ZERO_MBPS = 0.05
+# 全局速度门槛（Master 2026-12-22 定）：均速 <MIN_SPEED_MBPS 一律删除；
+# 港台日/其他地区同标准，取消所有分组上限（欧洲前20、美加前10 等不再生效）。
+MIN_SPEED_MBPS = 5.0
+# 快组国家（Master 2026-12-22 定）：欧洲德国 + 美国（含加拿大，与现有美国节点组同口径）保持低并发高精度测速；
+# 其他国家走高并发多轮，避免 300M 宽带竞争压低快节点读数。
+FAST_COUNTRIES = {"DE", "US", "CA"}
 
 # ===== 真实 IP 归属校正（Master 2026-12-21 定） =====
 # 节点名里的国旗/地区是源方自标，经常把德国机房标成丹麦；本机解析 IP 真实归属后纠正命名与分组。
@@ -325,6 +328,7 @@ ZERO_MBPS = 0.05
 FLCLASH_TEMPLATE = os.path.join(ROOT, "scripts", "flclash_template.yaml")
 MAIN_GROUP_NAME = "🚀 手动选择"
 AUTO_GROUP_NAME = "♻️ 自动选择"
+PURITY_GROUP_NAME = "🛡️ 纯净 IP 排行"
 DIRECT_GROUP_NAME = "🎯 全球直连"
 OTHER_GROUP_NAME = "🌍 其他节点"
 # 模板中地区 url-test 组的顺序（与参考文件一致：香港→台湾→美国→日本→新加坡→欧洲→其他）
@@ -461,36 +465,36 @@ def region_code(name):
     return ""
 
 
+def is_fast_node(name, geo=None):
+    """是否走快组测速（低并发/大字节）：优先真实归属 cc，域名型或归属缺失回退节点名。"""
+    cc = str((geo or {}).get("cc") or "").upper()
+    if not cc:
+        cc = region_code(strip_tag(name))
+    return cc in FAST_COUNTRIES
+
+
 def region_action(name, avg):
-    """返回 (action, reason)：drop=删除 / keep=保留 / cap=参与地区数量上限（按速度排序选取）。
-    0M/无速度一律删除；港台日全部保留不设门槛；SG >=10M；其他亚洲国家删；
-    欧洲 >=15M 且按速度取前 20；美加不设速度兜底、按速度取前 10（不足 10 全留）；其他 >=10M。"""
-    code = region_code(name)
-    # 0M / 无速度：一律删除，东亚核心区也不留（小水管是低速，不是 0M）
-    if avg is None or float(avg) < ZERO_MBPS:
-        return "drop", "0M/无速度"
-    if code in _KEEP_SLOW_ASIA:
-        return "keep", "港台日全部保留"
-    if code == "SG":
-        return ("keep", "新加坡 >=10M") if avg >= 10 else ("drop", "新加坡 <10M")
-    if code in _ASIA_CODES:
-        return "drop", "其他亚洲国家"
-    if code in _EU_CODES:
-        return ("cap", "欧洲 >=15M 前20") if avg >= 15 else ("drop", "欧洲 <15M")
-    if code in {"US", "CA"}:
-        return "cap", "美加按速度前10"
-    return ("keep", "其他 >=10M") if avg >= 10 else ("drop", "其他 <10M")
+    """返回 (action, reason)：drop=删除 / keep=保留。
+    Master 2026-12-22 定：全局统一 5M 门槛，<5M 全删；港台日/其他地区同标准，
+    取消一切分组数量上限与地区特例（欧洲前20、美加前10、新加坡>=10M、其他亚洲全删等一律废除）。"""
+    if avg is None or float(avg) < MIN_SPEED_MBPS:
+        return "drop", "速度<5M"
+    return "keep", "速度>=5M"
 
 
 TAG_PREFIX_RE = re.compile(
-    r"^(?:【(?:还行|一般|差|快|速度)(?:\s+\d+(?:\.\d+)?\s*[M兆])?】|速度\s+\d+(?:\.\d+)?\s*[M兆])\s*"
+    r"^(?:【(?:纯净|欺诈)\s*\d+】\s*)?(?:【(?:还行|一般|差|快|速度)(?:\s+\d+(?:\.\d+)?\s*[M兆])?】|速度\s+\d+(?:\.\d+)?\s*[M兆])\s*"
 )
+TAG_PREFIX_RE_PURITY_ONLY = re.compile(r"^【(?:纯净|欺诈)\s*\d+】\s*")
 
 
 def strip_tag(name):
-    """去掉名字上的速度标签：兼容新格式（【还行 16.9M】🇳🇱 荷兰 阿姆斯特丹 #4）、
+    """去掉名字上的欺诈/速度标签：兼容新格式（【欺诈 0】【速度 19M】🇳🇱 荷兰 阿姆斯特丹 #4）、
     旧前缀（【还行】🇯🇵 日本）与旧标签/旧后缀（【快】、🇯🇵 日本 | JPN 【快】）。"""
     name = str(name or "").strip()
+    m = TAG_PREFIX_RE_PURITY_ONLY.match(name)
+    if m:
+        name = name[m.end():]
     m = TAG_PREFIX_RE.match(name)
     if m:
         return name[m.end():]
@@ -673,7 +677,7 @@ def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None, geo_b
             region_drop_names.add(it[1])
     region_drop = len(region_drop_names)
     if region_drop:
-        print(f"[INFO] 地区规则剔除 {region_drop} 个（港台日全留 / 新加坡>=10M / 其他亚洲删 / 欧洲>=15M按速度前20 / 美加按速度前10 / 其他>=10M）", flush=True)
+        print(f"[INFO] 速度门槛剔除 {region_drop} 个（全局统一 5M：<5M 全删，无分组上限/地区特例）", flush=True)
     items = [it for it in items if it[1] not in region_drop_names]
     region_rule_n = len(region_drop_names)
 
@@ -739,8 +743,11 @@ def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None, geo_b
     for rn in REGION_GROUPS_NEW:
         tpl_by_name[rn]["proxies"] = list(region_members.get(rn) or [])
 
-    # 2) 🚀 手动选择：自动选择 → 存在的地区组 → 全部保留节点（综合分序）→ 更新时间展示组
-    tpl_by_name[MAIN_GROUP_NAME]["proxies"] = [AUTO_GROUP_NAME] + available_regions + node_names_sorted + [adv]
+    # 2) 🚀 手动选择：自动选择 → 纯净排行 → 存在的地区组 → 全部保留节点（综合分序）→ 更新时间展示组
+    main_members = [AUTO_GROUP_NAME]
+    if PURITY_GROUP_NAME in tpl_by_name:
+        main_members.append(PURITY_GROUP_NAME)
+    tpl_by_name[MAIN_GROUP_NAME]["proxies"] = main_members + available_regions + node_names_sorted + [adv]
 
     # 3) 服务选择组：保留模板原有的「组引用」选项顺序并过滤掉不存在的地区组/旧时间组；旧节点名一律丢弃后填入本轮节点
     reference_ok = kept_groups | {"DIRECT", "REJECT"}
@@ -782,20 +789,10 @@ def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None, geo_b
     if not inserted:
         raise RuntimeError("flclash_template.yaml 缺少 proxy-groups")
 
-    # header：每次生成重写（动态更新时间在组名里；这里也记录本次生成时间，便于核对版本）
+    # header：每次生成重写，仅保留更新时间（Master 2026-12-22 定）
     now_bj = datetime.now(timezone(timedelta(hours=8)))
-    region_summary = " / ".join(f"{rn}:{len(region_members[rn])}" for rn in available_regions)
     header = [
-        f"# free-europe-nodes | 自动生成 {now_bj.strftime('%Y-%m-%d %H:%M')}（北京时间）",
-        "# 配置链接固定不变",
-        "# 格式: FlClash 完整配置（按参考模板 scripts/flclash_template.yaml 生成：端口/DNS/TUN/MITM / 带图标策略组 / rule-providers / 分流与去广告 rules）",
-        f"# 节点数: {len(items)} | 排除 openvpn / reality / 中国大陆 / 中东 | 本机 mihomo 下载测速（前缀「【速度 XM】」=均速 Mbps），超时/无响应节点已剔除（剔除 {dropped_present} 个） | 分组: {region_summary}",
-        "# 测速备注(多轮下载测速 + Google/GitHub/X/电报 4 目标 TTFB): 节点名前缀「【速度 XM】」=均速 Mbps；proxies 与各地区组内按综合分降序（速度分60% + 延迟分40%，延迟分按4目标TTFB均值，500ms满分/2500ms零分）；♻️ 自动选择 为 url-test（全部保留节点按均速降序展示）；🚀 手动选择 为 select 手动组：♻️ 自动选择 → 各地区组 → 全部保留节点 → 更新时间展示组；各服务选择组（流媒体/AI服务/谷歌/苹果/微软/社交通讯/游戏平台/其他服务/漏网之鱼）按模板 rules 分流；profile.store-selected=true 记住上次选择；全部轮次无数据节点已剔除",
-        "# 去广告: 模板内置 rule-providers.AWAvenue-Ads 与规则 RULE-SET,AWAvenue-Ads,REJECT（AWAvenue 去广告规则）",
-        "# 地区规则: 0M全删；港/台/日全部保留不设门槛；新加坡>=10M；其他亚洲国家删；欧洲>=15M按速度取前20；美国/加拿大按速度各取前10（不足10全留）；其他>=10M",
-        "# 归属校正: 节点名国旗/地区来自源方自标；本机按真实 IP 归属（ip-api）纠正国旗/国名/城市并重新归组，已纠正 %d 个" % len(geo_fixed),
-        "# 去重规则: 同一 server（IP/域名）只保留综合分最高节点，避免同一出口被多源标成不同国家重复入选",
-        "# 更新时间展示组（proxy-groups 最末，组名=生成时间；同时列在 🚀 手动选择 与各服务选择组末尾；成员 DIRECT，选它=DIRECT 仅展示勿选）: " + adv,
+        f"# 更新时间: {now_bj.strftime('%Y-%m-%d %H:%M')}（北京时间）",
     ]
 
     body = yaml.safe_dump(out_doc, allow_unicode=True, sort_keys=False, width=4096)
@@ -823,12 +820,16 @@ def annotate_clash(path, avg_by_name, drop_names=None, score_by_name=None, geo_b
 def main():
     ap = argparse.ArgumentParser(description="mihomo 节点下载速度实测 + 备注标注")
     ap.add_argument("--config", default=CONFIG, help="clash.yaml 路径")
-    ap.add_argument("--bytes", type=int, default=9_000_000, help="单节点单轮下载字节数（默认 9MB；Cloudflare __down 上限 <10MB，>=10000000 会 429）")
+    ap.add_argument("--bytes", type=int, default=9_000_000, help="快组单节点单轮下载字节数（默认 9MB；Cloudflare __down 上限 <10MB，>=10000000 会 429）")
     ap.add_argument("--timeout", type=int, default=40, help="单节点单轮下载超时（秒）")
-    ap.add_argument("--concurrency", type=int, default=2, help="并发节点数（默认 2：300M 宽带下不压读数）")
+    ap.add_argument("--concurrency", type=int, default=3, help="快组(德国/美国)并发节点数（默认 3：实测单节点 <100M，300M 宽带下不压读数）")
+    ap.add_argument("--other-concurrency", type=int, default=5, help="其他国家节点并发数（默认 5）")
+    ap.add_argument("--other-rounds", type=int, default=2, help="其他国家节点测速轮数（默认 2）")
+    ap.add_argument("--other-bytes", type=int, default=9_000_000, help="其他国家节点单轮下载字节数（默认 9MB，与快组同量，避免 4MB 未测出速度即结束）")
+    ap.add_argument("--other-batch-size", type=int, default=5, help="其他国家节点每批节点数（默认 5，与并发 5 一致，实际并行 5）")
     ap.add_argument("--batch-size", type=int, default=120,
                     help="每批节点数（每批单独起一个 mihomo，控制同时打开的 listener/文件句柄数，默认 120）")
-    ap.add_argument("--rounds", type=int, default=2, help="测速轮数（默认 2；全部轮次无数据才剔除）")
+    ap.add_argument("--rounds", type=int, default=2, help="快组测速轮数（默认 2；全部轮次无数据才剔除）")
     ap.add_argument("--delay-workers", type=int, default=32, help="延迟测试并发")
     ap.add_argument("--no-prefilter", action="store_true", help="关闭本机延迟预筛（全部节点都做完整测速）")
     ap.add_argument("--prefilter-workers", type=int, default=64, help="本机延迟预筛并发（默认 64）")
@@ -863,8 +864,10 @@ def main():
 
     t_start = time.time()
     rounds = max(1, args.rounds)
-    print(f"[INFO] 节点 {len(names)} | 轮数 {rounds} | 每节点每轮 {args.bytes/1e6:.1f}MB | "
-          f"超时 {args.timeout}s | 并发 {args.concurrency}")
+    other_rounds = max(1, args.other_rounds)
+    print(f"[INFO] 节点 {len(names)} | 超时 {args.timeout}s | "
+          f"快组(德国/美国) {rounds}轮×{args.bytes/1e6:.1f}MB 并发{args.concurrency} | "
+          f"其他组 {other_rounds}轮×{args.other_bytes/1e6:.1f}MB 并发{args.other_concurrency}", flush=True)
 
     results = {n: [] for n in names}
     proxy_by_name = {str(p["name"]): p for p in proxies}
@@ -959,48 +962,64 @@ def main():
             flush=True,
         )
 
+    # 测速分两条路径（Master 2026-12-22 定）：快组=欧洲德国+美国（含加拿大），并发3、2轮×9MB，实测单节点 <100M，300M 宽带下不压读数；
+    # 其他国家=并发 5、每批 5 节点（并行 5）、2 轮×9MB：全部节点测完为第 1 轮，再从头测一遍为第 2 轮。两组串行，避免互相抢 300M 宽带。
+    fast_names = [n for n in kept_names if is_fast_node(n, geo_by_name.get(n))]
+    fast_set = set(fast_names)
+    other_names = [n for n in kept_names if n not in fast_set]
+    speed_groups = [
+        ("快组", fast_names, args.concurrency, rounds, args.bytes, args.batch_size),
+        ("其他组", other_names, args.other_concurrency, other_rounds, args.other_bytes, args.other_batch_size),
+    ]
+    print(f"[INFO] 测速分组: 快组(德国/美国) {len(fast_names)} 个 | {rounds}轮×{args.bytes/1e6:.1f}MB 并发{args.concurrency} 每批{args.batch_size} ; "
+          f"其他组 {len(other_names)} 个 | {other_rounds}轮×{args.other_bytes/1e6:.1f}MB 并发{args.other_concurrency} 每批{args.other_batch_size}", flush=True)
+
     tgt = {n: {} for n in kept_names}
-    kept_batches = list(chunks(kept_names, args.batch_size))
-    print(f"[INFO] 目标延迟+测速分 {len(kept_batches)} 批（{len(kept_names)} 节点）：{len(TARGETS)} 目标 × {args.target_repeats} 次，"
-          f"下载 {rounds} 轮 × {args.bytes/1e6:.1f}MB", flush=True)
     done_t = 0
-    done_round = {r: 0 for r in range(1, rounds + 1)}
-    for bi, batch_names in enumerate(kept_batches, 1):
-        batch_proxies = [proxy_by_name[n] for n in batch_names]
+    for label, gnames, conc, rnds, nbytes, batch_size in speed_groups:
+        if not gnames:
+            continue
+        group_batches = list(chunks(gnames, batch_size))
+        done_round = {r: 0 for r in range(1, rnds + 1)}
+        # 全局轮次：先把本组所有节点测完第 1 轮，再从第 1 个节点开始测第 2 轮
+        for rnd in range(1, rnds + 1):
+            for bi, batch_names in enumerate(group_batches, 1):
+                batch_proxies = [proxy_by_name[n] for n in batch_names]
 
-        def full_test(api, ports, batch_names=batch_names):
-            nonlocal done_t
-            with ThreadPoolExecutor(max_workers=max(1, args.target_concurrency)) as ex:
-                futs = {ex.submit(measure_targets, ports[n], args.target_repeats, args.target_timeout): n for n in batch_names}
-                for fut in as_completed(futs):
-                    n = futs[fut]
-                    tgt[n] = fut.result()
-                    done_t += 1
-                    if done_t % 20 == 0 or done_t == len(kept_names):
-                        print(f"[INFO] 目标延迟进度 {done_t}/{len(kept_names)} ({time.time()-t_start:.0f}s)", flush=True)
-            for rnd in range(1, rounds + 1):
-                with ThreadPoolExecutor(max_workers=max(1, args.concurrency)) as ex:
-                    futs = {ex.submit(measure_speed, ports[n], n, args.bytes, args.timeout): n for n in batch_names}
-                    for fut in as_completed(futs):
-                        n, res = fut.result()
-                        res["round"] = rnd
-                        results[n].append(res)
-                        done_round[rnd] += 1
-                        if done_round[rnd] % 20 == 0 or done_round[rnd] == len(kept_names):
-                            print(f"[INFO] 第 {rnd}/{rounds} 轮进度 {done_round[rnd]}/{len(kept_names)} ({time.time()-t_start:.0f}s)", flush=True)
+                def batch_test(api, ports, batch_names=batch_names, rnd=rnd):
+                    nonlocal done_t
+                    # 目标延迟只测一次（第 1 轮），后续轮次只做下载测速
+                    if rnd == 1:
+                        with ThreadPoolExecutor(max_workers=max(1, args.target_concurrency)) as ex:
+                            futs = {ex.submit(measure_targets, ports[n], args.target_repeats, args.target_timeout): n for n in batch_names}
+                            for fut in as_completed(futs):
+                                n = futs[fut]
+                                tgt[n] = fut.result()
+                                done_t += 1
+                                if done_t % 20 == 0 or done_t == len(kept_names):
+                                    print(f"[INFO] 目标延迟进度 {done_t}/{len(kept_names)} ({time.time()-t_start:.0f}s)", flush=True)
+                    with ThreadPoolExecutor(max_workers=max(1, conc)) as ex:
+                        futs = {ex.submit(measure_speed, ports[n], n, nbytes, args.timeout): n for n in batch_names}
+                        for fut in as_completed(futs):
+                            n, res = fut.result()
+                            res["round"] = rnd
+                            results[n].append(res)
+                            done_round[rnd] += 1
+                            if done_round[rnd] % 20 == 0 or done_round[rnd] == len(gnames):
+                                print(f"[INFO] {label} 第 {rnd}/{rnds} 轮进度 {done_round[rnd]}/{len(gnames)} ({time.time()-t_start:.0f}s)", flush=True)
 
-        run_with_batch_mihomo(batch_proxies, full_test)
-        print(f"[INFO] 测速批次 {bi}/{len(kept_batches)} 完成（{len(batch_names)} 节点，累计 {time.time()-t_start:.0f}s）", flush=True)
+                run_with_batch_mihomo(batch_proxies, batch_test)
+                print(f"[INFO] {label} 第{rnd}轮 批次 {bi}/{len(group_batches)} 完成（{len(batch_names)} 节点，累计 {time.time()-t_start:.0f}s）", flush=True)
 
     drop = set()
     if args.drop_timeout:
         # 本机延迟预筛剔除（不可达 / 超过阈值 / 组内裁剪）+ 完整测速全部轮次均无数据的节点
         drop = set(pre_dropped) | {n for n in kept_names if not any(s.get("ok") for s in results[n])}
-        # 0 兆剔除：全部轮次均速 <ZERO_MBPS（四舍五入显示 0.0M）视为 0M 不可用；港台日也不留 0M
-        zero = {n for n in kept_names if sum(float(s.get("mbps") or 0) for s in results[n]) / max(1, len(results[n])) < ZERO_MBPS}
+        # 0 兆剔除（Master 2026-12-22 定）：全部轮次均速 <MIN_SPEED_MBPS 视为低速不可用；港台日同标准
+        zero = {n for n in kept_names if sum(float(s.get("mbps") or 0) for s in results[n]) / max(1, len(results[n])) < MIN_SPEED_MBPS}
         drop |= zero
         if zero:
-            print(f"[INFO] 0 兆/极低速剔除 {len(zero)} 个: {list(zero)[:5]}", flush=True)
+            print(f"[INFO] <5M 低速剔除 {len(zero)} 个: {list(zero)[:5]}", flush=True)
 
     def final_group_label(n):
         """测速明细/README 用的最终分组名（新模板口径）：优先真实归属，其次纠正后的节点名，最后退回输入分组。"""
@@ -1085,7 +1104,7 @@ def main():
                 if r["name"] in region_drop_old:
                     r["dropped"] = True
             drop = dropped_set
-        print(f"\n[ANNOTATE] clash.yaml 已更新: 改名 {changed} / 正式版总节点 {total}（FlClash 完整格式，另含1个更新时间展示组）/ 剔除超时 {dropped_n} / 地区规则剔除 {region_rule_n} / 按IP去重 {dedup_n} / 归属纠正 {len(geo_fixed)}，已按综合分排序")
+        print(f"\n[ANNOTATE] clash.yaml 已更新: 改名 {changed} / 正式版总节点 {total}（FlClash 完整格式，另含1个更新时间展示组）/ 剔除超时 {dropped_n} / 速度门槛剔除 {region_rule_n} / 按IP去重 {dedup_n} / 归属纠正 {len(geo_fixed)}，已按综合分排序")
 
     json_path = args.json or os.path.join(ROOT, "logs", f"speedtest-{datetime.now().strftime('%Y-%m-%d')}.json")
     try:
@@ -1097,7 +1116,16 @@ def main():
                        "prefilter": {"enabled": not args.no_prefilter, "delay_ms": args.prefilter_delay,
                                      "per_group": args.prefilter_per_group, "dropped": len(pre_dropped)},
                        "geoip": {"enabled": not args.no_geoip, **geo_stat},
-                       "rounds": rounds, "dropped": len(drop), "nodes": rows}, f, ensure_ascii=False, indent=2)
+                       "rounds": rounds,
+                       "speed_profile": {
+                           "fast": {"countries": sorted(FAST_COUNTRIES), "nodes": len(fast_names),
+                                    "rounds": rounds, "bytes": args.bytes, "concurrency": args.concurrency,
+                                    "batch_size": args.batch_size},
+                           "other": {"nodes": len(other_names), "rounds": other_rounds,
+                                     "bytes": args.other_bytes, "concurrency": args.other_concurrency,
+                                     "batch_size": args.other_batch_size},
+                       },
+                       "dropped": len(drop), "nodes": rows}, f, ensure_ascii=False, indent=2)
         print(f"[INFO] 明细已写入 {os.path.relpath(json_path, ROOT)}")
     except Exception as exc:
         print(f"[WARN] 写 JSON 失败: {exc}")
