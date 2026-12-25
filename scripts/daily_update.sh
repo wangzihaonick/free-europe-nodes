@@ -120,8 +120,9 @@ run_all() {
   echo "[STEP] speedtest rc=$rc"
   if [[ $rc -ne 0 ]]; then echo "[FAIL] speedtest rc=$rc，放弃本次发布（远端保持旧版）"; return 1; fi
 
-  # 2b) IP 欺诈分（Scamalytics 公开查询，无需 key）：逐节点实测出口 IP 后按出口分打「【分】【速度值】」标签
-  #     （拿不到出口的回退入口分并在明细标 src=entry）；按欺诈分升序建纯净排行组；
+  # 2b) IP 欺诈分（Scamalytics + proxycheck 双源取较高分，免 key 100/天超额回退单源）：
+  #     逐节点实测出口 IP 后按出口分打「【分】【速度值】」标签（拿不到出口的回退入口分并在明细标 src=entry）；
+  #     出口国家与名字标称不一致时按出口重标改名并重建地区分组（空组移除）；按欺诈分升序建纯净排行组；
   #     手动选择定序：自动选择 → 地区组（在前）→ 纯净排行组入口 → 原节点；
   #     欺诈分标签只出现在纯净排行组内的副本上，其余组只有速度标签
   echo "[STEP] ip-purity"
