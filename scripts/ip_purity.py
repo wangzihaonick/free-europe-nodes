@@ -10,11 +10,13 @@
   来源 iplocate.io·ipquery.io·proxycheck.io）：Scamalytics + proxycheck.io（免 key 100/天，
   超额自动回退 Scamalytics 单源）；明细 JSON 记录 fraud_scam / fraud_pc / pc_proxy / pc_type。
   单源 Scamalytics 漏检实测严重：0 分出口 IP 在 proxycheck 为 risk 98-100（SOCKS4 代理）。
-- 出口归属重标（Master 2026-12-26 定）：出口国家与名字标称不一致时，节点名 geo 段整体替换为
-  出口国家（城市优先出口城市映射），全组引用同步改名；地区组成员按出口国家重新归类，空组移除；
+- 出口归属重标（Master 2026-12-26 定；同日加 3 次采样）：每节点出口采样 3 次（间隔 1s），
+  3 次出口国家一致才按出口国家重标 geo 段（全组引用同步改名）并归入对应地区组；
+  出口轮换（3 次出口国家不全一致）的节点保留原标称、名尾加「 🔀」标记并归入「🌍 其他节点」；
+  地区组成员按最终归属重新归类，空组移除；缺失的地区组按 scripts/flclash_template.yaml 补建；
   手动选择重建为：自动选择 → 存活地区组 → 原节点 → 更新时间。
 - 拿不到出口 IP 的节点（连接失败/查询超时）回退入口 IP（server 域名阿里 DoH 解析）评分；
-  明细 JSON 用 src 区分：exit=出口实测 / entry=入口回退。
+  明细 JSON 用 src 区分：exit=出口实测 / entry=入口回退；exit_samples 记 3 次采样、rotating 标轮换。
 - 明细 JSON 同时保留 fraud（原始欺诈分）与 purity（100 - fraud，仅供换算参考）。
 - 仅作公开情报参考：免费节点均为公共代理/机房 IP，机房类型在任何风控库都会扣分（Master 的
   VPN 客户端机房 -25），低分只代表无代理/滥用记录；出口 IP 会轮换，标签代表测速时刻落地。
@@ -33,6 +35,7 @@
 用法: python3 scripts/ip_purity.py [--config clash.yaml] [--workers 6]
 """
 import argparse
+import copy
 import json
 import os
 import re
@@ -68,6 +71,10 @@ PROXY_URL = "http://127.0.0.1:7890"
 # 出口 IP 实测：经节点 socks listener 查询（ip-api 免费无 key，按出口 IP 限频，互不冲突）
 EXIT_IP_URL = "http://ip-api.com/json/?fields=status,message,query,country,countryCode,city"
 EXIT_IP_FALLBACK_URL = "https://api.ipify.org?format=text"
+EXIT_SAMPLES = 3          # 每节点出口采样次数（多次一致才认稳定出口）
+EXIT_SAMPLE_GAP = 1.0     # 采样间隔（秒）
+ROTATE_MARK = "🔀"        # 出口轮换标记（名尾空格分隔）
+TEMPLATE_PATH = os.path.join(HERE, "flclash_template.yaml")
 # 双源欺诈分（Master 2026-12-26 定：学习 Master VPN 客户端的多源扣分口径）：
 # Scamalytics 单源漏检实测严重（0 分 IP 在 proxycheck 为 risk 98-100 / proxy=yes），
 # proxycheck.io 是 Master VPN 客户端的判定来源之一（其面板标注来源 iplocate.io·ipquery.io·proxycheck.io），
@@ -194,8 +201,43 @@ def _exit_via_curl(port, timeout_s=15):
     return None
 
 
+def _probe_exit(port, timeout_s=15):
+    """同一节点连续采样 EXIT_SAMPLES 次出口 IP，判断出口是否轮换。
+
+    返回 {ip, country, country_code, city, exit_codes, rotating, samples} 或 None。
+    - exit_codes：有效出口国家码去重排序集合；
+    - rotating：出口国家码多于 1 个即为轮换；
+    - 代表出口 ip/country/city：多数票（并列取最后一次采样）对应的那次结果。
+    """
+    got = []
+    for i in range(max(1, EXIT_SAMPLES)):
+        r = _exit_via_curl(port, timeout_s)
+        if r:
+            got.append(r)
+        if i < EXIT_SAMPLES - 1:
+            time.sleep(EXIT_SAMPLE_GAP)
+    if not got:
+        return None
+    codes = [str(r.get("country_code") or "").upper() for r in got]
+    valid = [c for c in codes if c]
+    if valid:
+        uniq = sorted(set(valid))
+        rotating = len(uniq) > 1
+        top_cc = max(uniq, key=lambda c: (valid.count(c), codes.index(c)))
+        rep = next(r for r in reversed(got)
+                   if str(r.get("country_code") or "").upper() == top_cc)
+    else:
+        uniq, rotating, rep = [], False, got[-1]
+    out = dict(rep)
+    out["exit_codes"] = uniq
+    out["rotating"] = rotating
+    out["samples"] = [{"ip": r.get("ip", ""),
+                       "cc": str(r.get("country_code") or "").upper()} for r in got]
+    return out
+
+
 def collect_exit_ips(proxies, workers=8, timeout_s=15, log=print):
-    """逐节点经临时 mihomo socks listener 真实连接查出口 IP；失败节点不在结果里。
+    """逐节点经临时 mihomo socks listener 真实连接查出口 IP（每节点采样 EXIT_SAMPLES 次）。
 
     复用 speedtest 的 mihomo 机制（每节点绑独立 socks listener），测完即关。
     """
@@ -204,14 +246,15 @@ def collect_exit_ips(proxies, workers=8, timeout_s=15, log=print):
     items = [p for p in proxies if not st.is_advisory(p.get("name"))]
     st.load_local_env()
     clash_bin = st.find_clash_bin("")
-    log(f"[PURITY] 出口 IP 实测：临时 mihomo 绑 {len(items)} 个节点（并发 {workers}），经节点查 {EXIT_IP_URL}")
+    log(f"[PURITY] 出口 IP 实测：临时 mihomo 绑 {len(items)} 个节点（并发 {workers}），"
+        f"每节点采样 {EXIT_SAMPLES} 次，经节点查 {EXIT_IP_URL}")
     out = {}
     with tempfile.TemporaryDirectory(prefix="mihomo-purity-") as tmpdir:
         proc, api, ports = st.start_mihomo(clash_bin, items, tmpdir)
         try:
             def work(pair):
                 name, port = pair
-                return name, _exit_via_curl(port, timeout_s)
+                return name, _probe_exit(port, timeout_s)
 
             pairs = [(str(p["name"]), ports[str(p["name"])])
                      for p in items if str(p["name"]) in ports]
@@ -225,7 +268,9 @@ def collect_exit_ips(proxies, workers=8, timeout_s=15, log=print):
                 proc.wait(timeout=5)
             except Exception:
                 proc.kill()
-    log(f"[PURITY] 出口 IP 拿到 {len(out)}/{len(items)} 个；拿不到的节点回退入口 IP 评分")
+    rot = sum(1 for v in out.values() if v.get("rotating"))
+    log(f"[PURITY] 出口 IP 拿到 {len(out)}/{len(items)} 个（出口轮换 {rot} 个）；"
+        f"拿不到的节点回退入口 IP 评分")
     return out
 
 
@@ -251,13 +296,22 @@ def _exit_geo_name(orig_name, cc, city_cn, st):
     return out.strip()
 
 
-def rename_and_regroup(path, exit_by_name, log=print):
-    """按实际出口国家重标节点名 + 重建地区分组（Master 2026-12-26 定）。
+def _strip_rotate_mark(name):
+    n = str(name or "").strip()
+    sfx = " " + ROTATE_MARK
+    if n.endswith(sfx):
+        n = n[:-len(sfx)].rstrip()
+    return n
 
-    - 出口国家 != 名字标称地区：geo 段整体替换为出口国家（城市优先出口城市映射），全组引用同步改名；
-    - 地区组成员按出口国家重新归类（geo_group_of 口径），空地区组整组移除；
+
+def rename_and_regroup(path, exit_by_name, log=print):
+    """按实际出口国家重标节点名 + 重建地区分组（Master 2026-12-26 定，含多次采样口径）。
+
+    - 出口 3 次采样国家一致且 != 名字标称：geo 段整体替换为出口国家，全组引用同步改名；
+    - 出口轮换（3 次采样国家不全一致）：保留原标称，名尾加「 🔀」，归入「🌍 其他节点」；
+    - 地区组成员按最终归属重新归类，空地区组整组移除；缺失的地区组按模板补建；
     - 手动选择重建：自动选择 → 存活地区组 → 原节点 → 更新时间；
-    - 返回改名映射 {旧名: 新名}。
+    - 返回改名映射 {旧名: 新名}（含加/去 🔀 标记）。
     """
     import speedtest as st
 
@@ -273,44 +327,66 @@ def rename_and_regroup(path, exit_by_name, log=print):
     used = {str(p.get("name")).strip() for p in proxies}
     rename_map = {}
     name_cc = {}
-    renamed = 0
+    rotating_names = set()
+    renamed = marked = cleared = 0
     for p in originals:
         old = str(p.get("name") or "").strip()
+        base = _strip_rotate_mark(old)
         ex = exit_by_name.get(old) or {}
         cc = str(ex.get("country_code") or "").upper()
+        revolving = bool(ex.get("rotating"))
+        claimed = st.region_code(base)
         if not cc:
-            cc = st.region_code(old)
-        claimed = st.region_code(old)
-        name_cc[old] = cc
-        if not cc or claimed == cc:
-            continue
-        city_cn = st.GEO_CITY_CN.get(str(ex.get("city") or "").strip().lower(), "")
-        new = _exit_geo_name(old, cc, city_cn, st)
-        if new in used and new != old:
-            tm = GEO_TAIL_RE.search(new)
-            base = (new[:tm.start()].rstrip() if tm else new).rstrip()
+            cc = claimed
+        if revolving:
+            new = base + " " + ROTATE_MARK
+        elif not cc or claimed == cc:
+            new = base
+        else:
+            city_cn = st.GEO_CITY_CN.get(str(ex.get("city") or "").strip().lower(), "")
+            new = _exit_geo_name(base, cc, city_cn, st)
+        if new != old and new in used:
+            head = base if revolving else new
+            tm = GEO_TAIL_RE.search(head)
             k = 2
-            while f"{base} #{k}" in used:
+            while True:
+                cand = (head[:tm.start()].rstrip() if tm else head) + f" #{k}"
+                if revolving:
+                    cand += " " + ROTATE_MARK
+                if cand not in used:
+                    break
                 k += 1
-            new = f"{base} #{k}"
-        p["name"] = new
-        used.add(new)
-        rename_map[old] = new
-        del name_cc[old]
+            new = cand
+        if revolving:
+            rotating_names.add(new)
+            cc = ""
+        elif new != old:
+            rotating_names.discard(old)
         name_cc[new] = cc
-        renamed += 1
+        if new != old:
+            p["name"] = new
+            used.add(new)
+            rename_map[old] = new
+            if revolving:
+                marked += 1
+            elif old.endswith(" " + ROTATE_MARK):
+                cleared += 1
+            else:
+                renamed += 1
 
     # 全组引用同步改名（自动选择/服务组/手动选择成员）
     for g in groups:
         if isinstance(g, dict):
             g["proxies"] = [rename_map.get(str(m), str(m)) for m in (g.get("proxies") or [])]
 
-    # 地区组按出口国家重新归类；空组整组移除（组与所有引用）
+    # 地区组按最终归属重新归类（轮换节点统一归「🌍 其他节点」）；空组整组移除（组与所有引用）
+    other_group = getattr(st, "OTHER_GROUP_NAME", "🌍 其他节点")
     order_index = {str(p.get("name")): i for i, p in enumerate(originals)}
     buckets = {}
     for p in originals:
         nm = str(p.get("name"))
-        buckets.setdefault(st.geo_group_of(name_cc.get(nm, "")), []).append(nm)
+        tg = other_group if nm in rotating_names else st.geo_group_of(name_cc.get(nm, ""))
+        buckets.setdefault(tg, []).append(nm)
     region_removed = []
     for g in groups:
         nm = str(g.get("name"))
@@ -325,6 +401,39 @@ def rename_and_regroup(path, exit_by_name, log=print):
         for g in groups:
             if isinstance(g, dict):
                 g["proxies"] = [str(m) for m in (g.get("proxies") or []) if str(m) not in region_removed]
+
+    # 缺失地区组按模板补建（空组被移除后节点回流时不再丢失）
+    created_regions = []
+    tpl_groups = []
+    try:
+        with open(TEMPLATE_PATH, encoding="utf8") as f:
+            tpl_groups = (yaml.safe_load(f) or {}).get("proxy-groups") or []
+    except OSError:
+        tpl_groups = []
+    tpl_by_name = {str(g.get("name")): g for g in tpl_groups if isinstance(g, dict)}
+    tpl_order = [str(g.get("name")) for g in tpl_groups if isinstance(g, dict)]
+    for rn in st.REGION_GROUPS_NEW:
+        cur = {str(g.get("name")) for g in groups if isinstance(g, dict)}
+        if rn in cur or rn not in tpl_by_name:
+            continue
+        members = sorted(buckets.get(rn, []), key=lambda x: order_index.get(x, 1 << 30))
+        if not members:
+            continue
+        newg = copy.deepcopy(tpl_by_name[rn])
+        newg["proxies"] = members
+        pos = None
+        for prev in reversed(tpl_order[:tpl_order.index(rn)]):
+            i_prev = next((i for i, g in enumerate(groups)
+                           if isinstance(g, dict) and str(g.get("name")) == prev), None)
+            if i_prev is not None:
+                pos = i_prev + 1
+                break
+        if pos is None:
+            last_region = max((i for i, g in enumerate(groups) if isinstance(g, dict)
+                               and str(g.get("name")) in st.REGION_GROUPS_NEW), default=-1)
+            pos = last_region + 1 if last_region >= 0 else len(groups)
+        groups.insert(pos, newg)
+        created_regions.append(rn)
 
     # 手动选择重建：自动选择 → 存活地区组（模板顺序）→ 原节点 → 更新时间
     for g in groups:
@@ -357,9 +466,11 @@ def rename_and_regroup(path, exit_by_name, log=print):
     os.replace(tmp, path)
 
     moved = [(o, rename_map[o]) for o in rename_map]
-    log(f"[PURITY][OK] 出口归属重标：改名 {renamed} 个" +
-        (f"（如 {moved[0][0]} -> {moved[0][1]}）" if moved else "") +
-        f"；地区组重建（空组移除 {len(region_removed)} 个：{region_removed or '无'}）")
+    log(f"[PURITY][OK] 出口归属重标：按出口改名 {renamed} 个、轮换加{ROTATE_MARK} {marked} 个、"
+        f"恢复稳定去{ROTATE_MARK} {cleared} 个"
+        + (f"（如 {moved[0][0]} -> {moved[0][1]}）" if moved else "")
+        + f"；地区组重建（空组移除 {len(region_removed)} 个：{region_removed or '无'}；"
+        f"按模板补建 {len(created_regions)} 个：{created_regions or '无'}）")
     return rename_map
 
 
@@ -537,13 +648,18 @@ def main():
         if ex.get("country") or ex.get("country_code"):
             d["exit_country"] = ex.get("country", "")
             d["exit_country_code"] = ex.get("country_code", "")
+        if ex:
+            d["rotating"] = bool(ex.get("rotating"))
+            d["exit_codes"] = ex.get("exit_codes", [])
+            d["exit_samples"] = ex.get("samples", [])
         scored[name] = d
     stat = apply_purity(args.config, scored)
 
     detail = {
         "time": datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S"),
         "source": ("https://scamalytics.com/ip/<ip> (Fraud Score 0-100, 越低越干净; purity=100-fraud 仅供换算参考); "
-                   "标签写出口 IP 分数（src=exit），拿不到出口的回退入口 IP（src=entry）"),
+                   "标签写出口 IP 分数（src=exit），拿不到出口的回退入口 IP（src=entry）；"
+                   f"每节点出口采样 {EXIT_SAMPLES} 次，exit_codes 为采样到的出口国家码，rotating=出口轮换"),
         "nodes": [
             {
                 "name": clone_name(str(p.get("name")), scored[str(p.get("name") or "").strip()]["fraud"]),
@@ -558,6 +674,9 @@ def main():
                 "fraud_pc": scored[str(p.get("name") or "").strip()].get("fraud_pc"),
                 "pc_proxy": scored[str(p.get("name") or "").strip()].get("pc_proxy", ""),
                 "pc_type": scored[str(p.get("name") or "").strip()].get("pc_type", ""),
+                "rotating": scored[str(p.get("name") or "").strip()].get("rotating", False),
+                "exit_codes": scored[str(p.get("name") or "").strip()].get("exit_codes", []),
+                "exit_samples": scored[str(p.get("name") or "").strip()].get("exit_samples", []),
                 **({"exit_country": scored[str(p.get("name") or "").strip()]["exit_country"],
                     "exit_country_code": scored[str(p.get("name") or "").strip()]["exit_country_code"]}
                    if scored[str(p.get("name") or "").strip()].get("exit_country_code") else {}),
@@ -574,7 +693,9 @@ def main():
     print(f"[PURITY][OK] 明细写入 {os.path.relpath(out_json, ROOT)}；原 {stat['original']} / 副本 {stat['clones']}")
     if scored:
         vals = sorted(v["fraud"] for v in scored.values())
-        print(f"[PURITY][OK] 欺诈分 最低 {vals[0]} / 中位 {vals[len(vals)//2]} / 最高 {vals[-1]}")
+        nrot = sum(1 for v in scored.values() if v.get("rotating"))
+        print(f"[PURITY][OK] 欺诈分 最低 {vals[0]} / 中位 {vals[len(vals)//2]} / 最高 {vals[-1]}；"
+              f"出口轮换 {nrot} 个（名尾 {ROTATE_MARK}）")
     return 0
 
 
