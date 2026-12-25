@@ -2,20 +2,24 @@
 # -*- coding: utf-8 -*-
 """IP 欺诈分评分 + 独立纯净排行组（Scamalytics 公开查询，无需 key）。
 
-口径（实测 2026-12-24 / 2026-12-26 Master 定）：
+口径（2026-12-26 Master 定：改标出口分）：
 - https://scamalytics.com/ip/<ip> 页面给出 "Fraud Score: N"（0-100，越低越干净）与风险等级。
-- 标签直接写原始欺诈分「【欺诈 XX】」，按欺诈分升序排列，0 分最干净排第一。
+- 标签写「出口 IP」的原始欺诈分：逐节点经临时 mihomo socks listener 真实连接，
+  查出口 IP（ip-api.com JSON，备用 api.ipify.org，同时记录出口国家），再对出口 IP 查 Scamalytics。
+- 拿不到出口 IP 的节点（连接失败/查询超时）回退入口 IP（server 域名阿里 DoH 解析）评分；
+  明细 JSON 用 src 区分：exit=出口实测 / entry=入口回退。
+- 名字里的地区是供应商标的，出口实测的 exit_country 可与名字核对但一律不改名。
 - 明细 JSON 同时保留 fraud（原始欺诈分）与 purity（100 - fraud，仅供换算参考）。
-- 域名型 server 用 geoip.resolve_domains（阿里 DoH）解析 A 记录，绕开本机 fake-ip。
 - 仅作公开情报参考：Scamalytics 基于其可见 Web 流量评估，且本批节点均为公共代理/机房 IP，
-  低分不代表目标站注册必然通过。
+  低分不代表目标站注册必然通过；不同风控库（VPN 客户端自带的）口径不同，可能仍标风险。
 
 行为（Master 2026-12-24 定，2026-12-26 标签口径更新）：
 - 原节点名与原策略组成员一律保持原样（仍为「【速度 XM】地区」）。
 - 仅新增同名配置的「纯净排行副本」，命名「【欺诈分】【速度值】地区」（如「【0】【22M】🇺🇸 美国 #3」，
   只保留分数与速度数值，省去文字，保证地区名完整可见），
-  全部放进独立策略组「🛡️ 纯净 IP 排行」（select，按欺诈分升序，首位最干净），
-  并把该组与全部纯净副本一起挂到「🚀 手动选择」中「♻️ 自动选择」之后。
+  全部放进独立策略组「🛡️ 纯净 IP 排行」（select，按欺诈分升序，首位最干净）。
+- 「🚀 手动选择」定序（Master 2026-12-26 定）：♻️ 自动选择 → 全部地区组（在前）
+  → 🛡️ 纯净 IP 排行 → 全部纯净副本 → 原节点 → 更新时间。
 - 幂等：重复运行先清除旧的纯净副本及其在「🚀 手动选择」中的引用，再按最新分数重建。
 - 明细写 logs/ip-purity-<date>.json；写盘前过 guard。
 
@@ -25,7 +29,9 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -52,6 +58,9 @@ RISK_LEVEL_RE = re.compile(r'panel_title[^>]*>\s*([^<]+?)\s*</div>')
 IPV4_RE = re.compile(r"^(?:\d{1,3}\.){3}\d{1,3}$")
 SCAMALYTICS_URL = "https://scamalytics.com/ip/{ip}"
 PROXY_URL = "http://127.0.0.1:7890"
+# 出口 IP 实测：经节点 socks listener 查询（ip-api 免费无 key，按出口 IP 限频，互不冲突）
+EXIT_IP_URL = "http://ip-api.com/json/?fields=status,message,query,country,countryCode"
+EXIT_IP_FALLBACK_URL = "https://api.ipify.org?format=text"
 
 
 def _opener(use_proxy=False):
@@ -110,6 +119,70 @@ def score_servers(servers, workers=6, log=print):
     return out
 
 
+def _exit_via_curl(port, timeout_s=15):
+    """经节点 socks listener 查出口 IP；返回 {ip, country, country_code} 或 None。"""
+    for url in (EXIT_IP_URL, EXIT_IP_FALLBACK_URL):
+        for attempt in range(2):
+            try:
+                out = subprocess.run(
+                    ["curl", "-s", "--socks5-hostname", f"127.0.0.1:{port}",
+                     "--max-time", str(timeout_s), url],
+                    capture_output=True, text=True, timeout=timeout_s + 5,
+                )
+                txt = (out.stdout or "").strip()
+                if not txt:
+                    continue
+                if txt.startswith("{"):
+                    j = json.loads(txt)
+                    if j.get("status") == "success" and j.get("query"):
+                        return {
+                            "ip": str(j["query"]),
+                            "country": str(j.get("country") or ""),
+                            "country_code": str(j.get("countryCode") or ""),
+                        }
+                elif IPV4_RE.match(txt):
+                    return {"ip": txt, "country": "", "country_code": ""}
+            except Exception:
+                if attempt == 0:
+                    time.sleep(0.5)
+    return None
+
+
+def collect_exit_ips(proxies, workers=8, timeout_s=15, log=print):
+    """逐节点经临时 mihomo socks listener 真实连接查出口 IP；失败节点不在结果里。
+
+    复用 speedtest 的 mihomo 机制（每节点绑独立 socks listener），测完即关。
+    """
+    import speedtest as st
+
+    items = [p for p in proxies if not st.is_advisory(p.get("name"))]
+    st.load_local_env()
+    clash_bin = st.find_clash_bin("")
+    log(f"[PURITY] 出口 IP 实测：临时 mihomo 绑 {len(items)} 个节点（并发 {workers}），经节点查 {EXIT_IP_URL}")
+    out = {}
+    with tempfile.TemporaryDirectory(prefix="mihomo-purity-") as tmpdir:
+        proc, api, ports = st.start_mihomo(clash_bin, items, tmpdir)
+        try:
+            def work(pair):
+                name, port = pair
+                return name, _exit_via_curl(port, timeout_s)
+
+            pairs = [(str(p["name"]), ports[str(p["name"])])
+                     for p in items if str(p["name"]) in ports]
+            with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+                for name, info in ex.map(work, pairs):
+                    if info:
+                        out[name] = info
+        finally:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except Exception:
+                proc.kill()
+    log(f"[PURITY] 出口 IP 拿到 {len(out)}/{len(items)} 个；拿不到的节点回退入口 IP 评分")
+    return out
+
+
 def clone_name(orig_name, fraud):
     """【速度 XM】地区 -> 【欺诈分】【速度值】地区（如「【0】【22M】🇺🇸 美国 #3」），
     只保留分数与速度数值、省去文字；无速度标签时只加欺诈分前缀。"""
@@ -140,10 +213,10 @@ def apply_purity(path, scored, log=print):
     if not proxies:
         raise RuntimeError("清除旧纯净副本后没有原节点")
 
-    # 原节点按原始欺诈分升序建副本（0 分最干净排首位，未知分排末尾）
+    # 原节点按原始欺诈分升序建副本（0 分最干净排首位，未知分排末尾）；scored 按节点名索引
     ranked = []
     for p in proxies:
-        info = scored.get(str(p.get("server") or "").strip())
+        info = scored.get(str(p.get("name") or "").strip())
         if not info:
             continue
         clone = dict(p)
@@ -174,14 +247,18 @@ def apply_purity(path, scored, log=print):
     pgroup["type"] = "select"
     pgroup["proxies"] = list(clone_names)
 
-    # 挂到 🚀 手动选择：♻️ 自动选择 → 🛡️ 纯净 IP 排行 → 全部纯净副本 → 其余成员
-    # 纯净副本列入手动选择，便于客户端下拉直接手动选到；其他组引用一律不动
+    # 挂到 🚀 手动选择（Master 2026-12-26 定序）：
+    # ♻️ 自动选择 → 全部地区组（在前）→ 🛡️ 纯净 IP 排行 → 全部纯净副本 → 原节点 → 更新时间
     for g in groups:
         if isinstance(g, dict) and str(g.get("name")) == MAIN_GROUP_NAME:
             members = [str(m) for m in (g.get("proxies") or [])
                        if str(m) != PURITY_GROUP_NAME
                        and not CLONE_TAG_RE.match(str(m).strip())]
-            idx = members.index(AUTO_GROUP_NAME) + 1 if AUTO_GROUP_NAME in members else 0
+            gset = {str(x.get("name")) for x in groups if isinstance(x, dict)}
+            idx = next((i for i, m in enumerate(members) if m not in gset), None)
+            if idx is None:
+                idx = (members.index(AUTO_GROUP_NAME) + 1
+                       if AUTO_GROUP_NAME in members else len(members))
             members[idx:idx] = [PURITY_GROUP_NAME] + clone_names
             g["proxies"] = members
             break
@@ -213,32 +290,86 @@ def apply_purity(path, scored, log=print):
 def main():
     ap = argparse.ArgumentParser(description="IP 纯净度评分与纯净优先分组")
     ap.add_argument("--config", default=os.path.join(ROOT, "clash.yaml"))
-    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--workers", type=int, default=6, help="Scamalytics 查询并发")
+    ap.add_argument("--exit-workers", type=int, default=8, help="出口 IP 实测并发")
+    ap.add_argument("--skip-exit", action="store_true", help="跳过出口 IP 实测，直接用入口 IP 评分")
     args = ap.parse_args()
 
     with open(args.config, encoding="utf8") as f:
         doc = yaml.safe_load(f) or {}
     original = [p for p in (doc.get("proxies") or [])
                 if not CLONE_TAG_RE.match(str(p.get("name") or "").strip())]
+
+    # 1) 出口 IP 实测（Master 2026-12-26 定：标签写出口分）；失败回退入口 IP
+    exit_by_name = {}
+    if not args.skip_exit:
+        try:
+            exit_by_name = collect_exit_ips(original, workers=args.exit_workers)
+        except Exception as e:
+            print(f"[PURITY][WARN] 出口 IP 实测失败，全部回退入口 IP: {e}")
+
     servers = [str(p.get("server") or "").strip() for p in original]
-    scored = score_servers(servers, workers=args.workers)
+    domains = [s for s in dict.fromkeys(servers) if s and not IPV4_RE.match(s)]
+    dom_ips = geoip.resolve_domains(domains, workers=16) if domains else {}
+
+    target = {}  # name -> (ip, src)
+    for p in original:
+        name = str(p.get("name") or "").strip()
+        ex = exit_by_name.get(name)
+        if ex and ex.get("ip"):
+            target[name] = (ex["ip"], "exit")
+        else:
+            s = str(p.get("server") or "").strip()
+            ip = s if IPV4_RE.match(s) else dom_ips.get(s.lower(), "")
+            if ip:
+                target[name] = (ip, "entry")
+
+    unique_ips = sorted({ip for ip, _ in target.values()})
+    n_exit = sum(1 for _, src in target.values() if src == "exit")
+    print(f"[PURITY] 评分目标 IP：出口实测 {n_exit} / 入口回退 {len(target) - n_exit}，唯一 IP {len(unique_ips)} 个")
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
+        raw = dict(zip(unique_ips, ex.map(_fetch_one, unique_ips)))
+    failed = sum(1 for v in raw.values() if v is None)
+    if failed:
+        print(f"[PURITY][WARN] {failed} 个 IP 查询失败，按未知处理并排在末尾")
+
+    scored = {}
+    for p in original:
+        name = str(p.get("name") or "").strip()
+        if name not in target:
+            continue
+        ip, src = target[name]
+        info = raw.get(ip)
+        if not info:
+            continue
+        d = dict(info, ip=ip, src=src)
+        ex = exit_by_name.get(name) or {}
+        if ex.get("country") or ex.get("country_code"):
+            d["exit_country"] = ex.get("country", "")
+            d["exit_country_code"] = ex.get("country_code", "")
+        scored[name] = d
     stat = apply_purity(args.config, scored)
 
     detail = {
         "time": datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S"),
-        "source": "https://scamalytics.com/ip/<ip> (Fraud Score 0-100, 越低越干净; purity=100-fraud 仅供换算参考)",
+        "source": ("https://scamalytics.com/ip/<ip> (Fraud Score 0-100, 越低越干净; purity=100-fraud 仅供换算参考); "
+                   "标签写出口 IP 分数（src=exit），拿不到出口的回退入口 IP（src=entry）"),
         "nodes": [
             {
-                "name": clone_name(str(p.get("name")), scored[str(p.get("server") or "").strip()]["fraud"]),
+                "name": clone_name(str(p.get("name")), scored[str(p.get("name") or "").strip()]["fraud"]),
                 "original_name": str(p.get("name")),
                 "server": str(p.get("server")),
-                "ip": scored[str(p.get("server") or "").strip()]["ip"],
-                "fraud": scored[str(p.get("server") or "").strip()]["fraud"],
-                "purity": scored[str(p.get("server") or "").strip()]["purity"],
-                "level": scored[str(p.get("server") or "").strip()]["level"],
+                "ip": scored[str(p.get("name") or "").strip()]["ip"],
+                "fraud": scored[str(p.get("name") or "").strip()]["fraud"],
+                "purity": scored[str(p.get("name") or "").strip()]["purity"],
+                "level": scored[str(p.get("name") or "").strip()]["level"],
+                "src": scored[str(p.get("name") or "").strip()]["src"],
+                **({"exit_country": scored[str(p.get("name") or "").strip()]["exit_country"],
+                    "exit_country_code": scored[str(p.get("name") or "").strip()]["exit_country_code"]}
+                   if scored[str(p.get("name") or "").strip()].get("exit_country_code") else {}),
             }
             for p in original
-            if str(p.get("server") or "").strip() in scored
+            if str(p.get("name") or "").strip() in scored
         ],
     }
     detail["nodes"].sort(key=lambda x: x["fraud"])
