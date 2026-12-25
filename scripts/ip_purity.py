@@ -12,7 +12,8 @@
 
 行为（Master 2026-12-24 定，2026-12-26 标签口径更新）：
 - 原节点名与原策略组成员一律保持原样（仍为「【速度 XM】地区」）。
-- 仅新增同名配置的「纯净排行副本」，命名「【欺诈 XX】【速度 XM】地区」，
+- 仅新增同名配置的「纯净排行副本」，命名「【欺诈分】【速度值】地区」（如「【0】【22M】🇺🇸 美国 #3」，
+  只保留分数与速度数值，省去文字，保证地区名完整可见），
   全部放进独立策略组「🛡️ 纯净 IP 排行」（select，按欺诈分升序，首位最干净），
   并把该组与全部纯净副本一起挂到「🚀 手动选择」中「♻️ 自动选择」之后。
 - 幂等：重复运行先清除旧的纯净副本及其在「🚀 手动选择」中的引用，再按最新分数重建。
@@ -42,7 +43,9 @@ import guard  # noqa: E402
 PURITY_GROUP_NAME = "🛡️ 纯净 IP 排行"
 MAIN_GROUP_NAME = "🚀 手动选择"
 AUTO_GROUP_NAME = "♻️ 自动选择"
-CLONE_TAG_RE = re.compile(r"^【(?:纯净|欺诈)\s*\d+】\s*")
+CLONE_TAG_RE = re.compile(
+    r"^【(?:纯净\s*\d+|欺诈\s*\d+|\d+)】\s*(?:【\d+(?:\.\d+)?\s*[M兆]】\s*)?"
+)
 SPEED_TAG_RE = re.compile(r"^(【速度\s*\d+(?:\.\d+)?\s*[M兆]】)\s*")
 FRAUD_SCORE_RE = re.compile(r"Fraud Score:\s*(\d+)")
 RISK_LEVEL_RE = re.compile(r'panel_title[^>]*>\s*([^<]+?)\s*</div>')
@@ -108,11 +111,18 @@ def score_servers(servers, workers=6, log=print):
 
 
 def clone_name(orig_name, fraud):
-    """【速度 XM】地区 -> 【欺诈 XX】【速度 XM】地区；XX 为 Scamalytics 原始欺诈分，越低越干净。"""
+    """【速度 XM】地区 -> 【欺诈分】【速度值】地区（如「【0】【22M】🇺🇸 美国 #3」），
+    只保留分数与速度数值、省去文字；无速度标签时只加欺诈分前缀。"""
     n = str(orig_name or "").strip()
+    speed_tag = ""
+    rest = n
     m = SPEED_TAG_RE.match(n)
-    tag = f"【欺诈 {fraud}】"
-    return f"{tag}{m.group(1)}{n[m.end():]}" if m else f"{tag}{n}"
+    if m:
+        sm = re.match(r"【速度\s*(\d+(?:\.\d+)?\s*[M兆])】", m.group(1))
+        if sm:
+            speed_tag = f"【{sm.group(1).replace(' ', '')}】"
+        rest = n[m.end():]
+    return f"【{fraud}】{speed_tag}{rest}"
 
 
 def apply_purity(path, scored, log=print):
