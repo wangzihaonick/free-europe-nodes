@@ -19,7 +19,8 @@
   只保留分数与速度数值，省去文字，保证地区名完整可见），
   全部放进独立策略组「🛡️ 纯净 IP 排行」（select，按欺诈分升序，首位最干净）。
 - 「🚀 手动选择」定序（Master 2026-12-26 定）：♻️ 自动选择 → 全部地区组（在前）
-  → 🛡️ 纯净 IP 排行 → 全部纯净副本 → 原节点 → 更新时间。
+  → 🛡️ 纯净 IP 排行（只挂组入口，纯净副本全部只在该组内）→ 原节点 → 更新时间；
+  欺诈分标签只出现在纯净排行组内的副本上，其余组一律只有速度标签。
 - 幂等：重复运行先清除旧的纯净副本及其在「🚀 手动选择」中的引用，再按最新分数重建。
 - 明细写 logs/ip-purity-<date>.json；写盘前过 guard。
 
@@ -248,7 +249,8 @@ def apply_purity(path, scored, log=print):
     pgroup["proxies"] = list(clone_names)
 
     # 挂到 🚀 手动选择（Master 2026-12-26 定序）：
-    # ♻️ 自动选择 → 全部地区组（在前）→ 🛡️ 纯净 IP 排行 → 全部纯净副本 → 原节点 → 更新时间
+    # ♻️ 自动选择 → 全部地区组（在前）→ 🛡️ 纯净 IP 排行（只挂组入口）→ 原节点 → 更新时间
+    # 纯净副本只存在于「🛡️ 纯净 IP 排行」组内；手动选择/自动选择/地区组不带欺诈分标签
     for g in groups:
         if isinstance(g, dict) and str(g.get("name")) == MAIN_GROUP_NAME:
             members = [str(m) for m in (g.get("proxies") or [])
@@ -259,7 +261,7 @@ def apply_purity(path, scored, log=print):
             if idx is None:
                 idx = (members.index(AUTO_GROUP_NAME) + 1
                        if AUTO_GROUP_NAME in members else len(members))
-            members[idx:idx] = [PURITY_GROUP_NAME] + clone_names
+            members[idx:idx] = [PURITY_GROUP_NAME]
             g["proxies"] = members
             break
 
