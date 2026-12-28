@@ -1,4 +1,4 @@
-# 更新时间: 2026-12-27 17:33（北京时间）
+# 更新时间: 2026-12-28 10:23（北京时间）
 port: 0
 socks-port: 0
 redir-port: 0
@@ -77,81 +77,153 @@ rule-providers:
     interval: 28800
 sub-rules: null
 proxies:
-- cipher: aes-256-gcm
-  name: '【速度 36M】🇩🇪 德国 #132'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 82.153.62.145
-  type: ss
+- name: '【速度 97M】🇯🇵 日本 #98'
+  server: 177.0.139.170
+  port: 56777
+  type: anytls
+  password: 7435d9dc-af4e-4e81-a3d8-97750a428fa7
   udp: true
-- name: '【速度 71M】🇸🇬 新加坡 #121'
-  server: 213.35.126.38
-  port: 443
-  type: vless
-  uuid: 9744a73b-359d-4524-818d-0935f015692c
-  tls: false
-  network: ws
-  ws-opts: &id005
-    path: /
-    headers:
-      Host: 213.35.126.38
-  udp: true
-- name: '【速度 327M】🇭🇰 香港 香港 #11'
-  port: 443
-  server: 172.64.69.89
+  sni: www.lamer.com.jp
   skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: '【速度 105M】🇭🇰 香港 香港 #12'
-  port: 443
-  server: 172.64.68.89
+- name: '【速度 41M】🇳🇱 荷兰 #65'
+  server: 172.235.164.147
+  port: 47751
+  type: hysteria2
+  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
+  auth: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
+  sni: api.push.apple.com
   skip-cert-verify: true
-  tls: true
-  type: http
+  obfs: salamander
+  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
   udp: true
 - alterId: 0
   cipher: auto
-  name: 【速度 42M】🇬🇧 英国 伦敦
-  port: 11371
-  server: 176.126.192.15
+  name: '【速度 45M】🇩🇪 德国 #122'
+  port: 1270
+  server: 82.153.62.171
   servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- encryption: none
-  name: '【速度 26M】🇩🇪 德国 #135'
-  network: ws
-  port: 443
-  server: 37.120.188.7
+- name: 【速度 68M】🇸🇬 新加坡 新加坡
   type: vless
-  udp: true
-  uuid: 64e6830d-b8f2-47bf-9cf2-3145daa7d4ff
-  ws-opts: &id006
-    early-data-header-name: Sec-WebSocket-Protocol
+  network: ws
+  server: 213.35.126.38
+  port: 443
+  uuid: 9744a73b-359d-4524-818d-0935f015692c
+  tls: false
+  ws-opts: &id003
     headers:
-      Host: 37.120.188.7
-      User-Agent: Mozilla/5.0 (Linux; Android 7.0; SM-J710F Build/NRD90M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/62.0.3202.84 Mobile Safari/537.36
-    max-early-data: 2560
+      Host: 213.35.126.38
     path: /
-  xudp: true
-- cipher: chacha20-ietf-poly1305
-  name: '【速度 38M】🇳🇱 荷兰 #77'
-  password: oZIoA69Q8yhcQV8ka3Pa3A
+- name: '【速度 82M】🇭🇰 香港 香港 #18'
   port: 443
-  server: 82.38.31.162
-  type: ss
-- password: exaxgqkKkd0TAMrCxeonWg==
-  port: 443
-  server: jpgmo102-cdn-route.couldflare-cdn.com
-  sni: jpgmo102-cdn-route.couldflare-cdn.com
+  server: 172.64.68.89
+  skip-cert-verify: true
   tls: true
   type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  name: '【速度 88M】🇯🇵 日本 #2'
-- name: '【速度 85M】🇯🇵 日本 #16'
+  udp: true
+- name: '【速度 309M】🇭🇰 香港 香港 #17'
+  port: 443
+  server: 172.64.69.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 104.25.140.242
+  servername: micro-svc-d2e6ee-gw.nova-a6e6d4.workers.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: ccf77c73-e06f-4bca-8fa7-08806ada8360
+  ws-opts: &id004
+    headers:
+      Host: micro-svc-d2e6ee-gw.nova-a6e6d4.workers.dev
+    path: /ef76a487a3a6a1fb?ed=2560
+  name: '【速度 37M】🇭🇰 香港 香港 #404'
+- flow: xtls-rprx-vision
+  network: tcp
+  port: 8443
+  server: 31.76.81.157
+  servername: sw3.abyssguard.online
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: f4826dca-0f6a-4441-9a04-ec25b016eab5
+  name: 【速度 41M】🇸🇪 瑞典 斯德哥尔摩
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 162.159.135.42
+  servername: god.god-3490e3.workers.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 507753ba-d5f4-4f42-94f1-050b3400410f
+  ws-opts: &id005
+    headers:
+      Host: god.god-3490e3.workers.dev
+    path: /?ed=2048
+  name: 【速度 71M】🇭🇰 香港 香港
+- network: ws
+  port: 443
+  server: 172.67.161.104
+  servername: c7dabe95.proxy-978.pages.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 767b6340-96dc-4aa0-8013-a8af7513d920
+  ws-opts: &id006
+    headers:
+      Host: c7dabe95.proxy-978.pages.dev
+    path: /
+  name: '【速度 34M】🇭🇰 香港 香港 #278'
+- alpn: &id001
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  network: xhttp
+  port: 8443
+  server: 132.243.65.220
+  servername: ee3.relayhub.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts: &id002
+    mode: packet-up
+    path: /connect
+  name: '【速度 38M】🇪🇪 爱沙尼亚 #3'
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 104.21.209.174
+  servername: auth-api-fbb93f-gw.dev-team-63276e.workers.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 92720ee3-27b3-4204-ad2f-d5c8570a4404
+  ws-opts: &id007
+    headers:
+      Host: auth-api-fbb93f-gw.dev-team-63276e.workers.dev
+    path: /0df6c30383d404f8
+  name: '【速度 42M】🇭🇰 香港 香港 #326'
+- name: '【速度 66M】🇯🇵 日本 #17'
   network: tcp
   port: 443
   server: 85.234.83.253
@@ -161,9 +233,32 @@ proxies:
   type: vless
   udp: true
   uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+- network: ws
+  port: 443
+  server: 192.9.150.46
+  tls: false
+  type: vless
+  udp: true
+  uuid: ac1b5675-ee9a-4501-82e9-49f1944d7aa0
+  ws-opts: &id008
+    headers:
+      Host: 192.9.150.46
+    path: /
+  name: '【速度 30M】🇺🇸 美国 #1202'
+- name: '【速度 49M】🇺🇸 美国 #67'
+  type: vless
+  network: ws
+  server: 152.67.255.223
+  port: 443
+  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
+  tls: false
+  ws-opts: &id009
+    headers:
+      Host: 152.67.255.223
+    path: /
 - alterId: 0
   cipher: auto
-  name: '【速度 29M】🇲🇽 墨西哥 #5'
+  name: 【速度 34M】🇲🇽 墨西哥
   port: 1270
   server: 151.242.20.26
   servername: xmfhlpy.com
@@ -172,176 +267,7 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '【速度 50M】🇺🇸 美国 #1180'
-  network: ws
-  port: 443
-  server: 152.67.255.223
-  tls: false
-  type: vless
-  udp: true
-  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
-  ws-opts: &id007
-    headers:
-      Host: 152.67.255.223
-    path: /
-- cipher: chacha20-ietf-poly1305
-  name: '【速度 38M】🇪🇸 西班牙 #21'
-  password: qItG8SueYQcP
-  port: 443
-  server: 108.181.121.170
-  type: ss
-- cipher: aes-256-gcm
-  name: 【速度 25M】🇳🇬 尼日利亚
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 31.57.98.9
-  type: ss
-  udp: true
-- alpn: &id008
-  - http/1.1
-  client-fingerprint: chrome
-  name: 【速度 62M】🇨🇦 加拿大 多伦多 🔀
-  network: ws
-  port: 443
-  server: 162.159.153.209
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id009
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-- network: ws
-  port: 443
-  server: 152.53.33.156
-  tls: false
-  type: vless
-  udp: true
-  uuid: 9056b54b-fee1-4c05-a7a2-bacfb296eb7a
-  ws-opts: &id010
-    headers:
-      Host: 152.53.33.156
-    path: /
-  name: '【速度 44M】🇩🇪 德国 #107'
-- name: '【速度 22M】🇧🇷 巴西 #2'
-  server: 151.244.213.9
-  port: 19999
-  type: ss
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  delay: 2129
-- name: '【速度 21M】🇹🇭 泰国 #5'
-  network: ws
-  port: 80
-  server: aisplay.ais.co.th
-  servername: aisplay.ais.co.th
-  tls: false
-  type: vless
-  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
-  ws-opts: &id011
-    headers:
-      Host: ds6fb3q8fg3nh.cloudfront.net
-    path: /put
-- alpn: &id012
-  - http/1.1
-  client-fingerprint: chrome
-  name: 【速度 68M】🇺🇸 美国 纽瓦克 🔀
-  network: ws
-  port: 443
-  server: 172.64.150.17
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id013
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-- alterId: '0'
-  cipher: auto
-  name: '【速度 24M】🇧🇷 巴西 #51'
-  network: tcp
-  port: 11371
-  server: 151.244.213.60
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-- alpn: &id014
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: 172.67.67.89
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id015
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  name: '【速度 154M】🇺🇸 美国 #1185 🔀'
-- alterId: 0
-  cipher: auto
-  name: '【速度 21M】🇧🇷 巴西 #46'
-  port: 11371
-  server: 151.244.213.51
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- client-fingerprint: chrome
-  flow: ''
-  network: ws
-  port: 443
-  server: aws16-beee.ir-learn.com
-  servername: aws16-beee.ir-learn.com
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: fd609c20-40c8-4ac8-a294-28f8a40bc6ad
-  ws-opts: &id016
-    headers:
-      Host: aws16-beee.ir-learn.com
-    path: /Cpanel/Api/Logs/key=j5y3isv065cz6h8lyfhtqk5dsfianl9dilnlatetn8bx1mre0tahl7gc6z3zszve
-  name: '【速度 39M】🇺🇸 美国 #462'
-- alpn: &id017
-  - http/1.1
-  client-fingerprint: chrome
-  name: '【速度 28M】🇸🇬 新加坡 #135 🔀'
-  network: ws
-  port: 443
-  server: icook.hk
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id018
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-- alterId: 0
-  cipher: auto
-  name: '【速度 20M】🇧🇷 巴西 #44'
-  port: 11371
-  server: 151.244.213.42
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alpn: &id019
+- alpn: &id018
   - http/1.1
   client-fingerprint: chrome
   network: ws
@@ -352,17 +278,221 @@ proxies:
   type: vless
   udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id020
+  ws-opts: &id019
     headers:
       Host: xx.jimobenpao.com
     path: /
-  name: '【速度 26M】🇺🇸 美国 #1179 🔀'
+  name: '【速度 49M】🇺🇸 美国 #1200 🔀'
+- name: '【速度 21M】🇧🇷 巴西 #2'
+  server: 151.244.213.9
+  port: 19999
+  type: ss
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  delay: 2129
+- cipher: aes-256-gcm
+  name: '【速度 20M】🇧🇷 巴西 #42'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.244.213.63
+  type: ss
+  udp: true
+- name: '【速度 66M】🇯🇵 日本 #31'
+  network: ws
+  port: 443
+  server: x.jimobenpao.com
+  servername: x.jimobenpao.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+- cipher: aes-256-gcm
+  name: '【速度 20M】🇧🇷 巴西 #53'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.244.213.18
+  type: ss
+  udp: true
 - alterId: 0
   cipher: auto
-  name: '【速度 19M】🇧🇷 巴西 #50'
-  network: tcp
+  name: '【速度 20M】🇩🇪 德国 #120'
+  port: 1270
+  server: 64.204.147.134
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 172.67.247.113
+  servername: cdn-edge-334a28-gw.build-svc-987d46.workers.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 9921b176-e013-4b66-adc3-a6bc33c3ab7d
+  ws-opts: &id010
+    headers:
+      Host: cdn-edge-334a28-gw.build-svc-987d46.workers.dev
+    path: /8a3c663fe6311479
+  name: '【速度 36M】🇭🇰 香港 香港 #332'
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 172.66.47.45
+  servername: ezaccess-project-f62c30.pages.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: e56059f1-5a1a-4d0a-a2d0-58ecb4eb2f3f
+  ws-opts: &id011
+    headers:
+      Host: ezaccess-project-f62c30.pages.dev
+    path: /eyJqdW5rIjoiZWlPODVjTnhnaSIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
+  name: '【速度 31M】🇭🇰 香港 香港 #463'
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 104.17.3.81
+  servername: nautica-cff.kloningstrife002.workers.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: fc60147e-76b8-4bc5-b691-90b2da79e3d2
+  ws-opts: &id012
+    headers:
+      Host: nautica-cff.kloningstrife002.workers.dev
+    path: /138.2.74.219-28616
+  name: '【速度 39M】🇭🇰 香港 香港 #491'
+- alterId: 0
+  cipher: auto
+  name: 【速度 24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  port: 1270
+  server: 136.176.125.8
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 188.114.96.9
+  servername: idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 2e305ebe-f6e6-4689-b32f-cd04ab5ff541
+  ws-opts: &id013
+    headers:
+      Host: idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev
+    path: /vl/9yvcoLdzdOXLUYfH7r5gwJhu1CHrj
+  name: 【速度 33M】🇭🇰 香港 香港
+- alterId: 0
+  cipher: auto
+  name: '【速度 25M】🇩🇪 德国 #118'
+  port: 1270
+  server: 151.242.31.8
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: 【速度 18M】🇧🇷 巴西
+  server: 151.244.213.45
+  type: ss
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  delay: 2128
+- alterId: 0
+  cipher: auto
+  name: '【速度 20M】🇩🇪 德国 #147'
+  port: 1270
+  server: 64.204.147.251
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '【速度 17M】🇹🇭 泰国 #66'
+  type: vless
+  network: ws
+  server: aisplay.ais.co.th
+  port: 80
+  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
+  servername: aisplay.ais.co.th
+  tls: false
+  ws-opts: &id014
+    headers:
+      Host: ds6fb3q8fg3nh.cloudfront.net
+    path: /put
+- name: '【速度 42M】🇩🇪 德国 #146'
+  password: None
+  port: 443
+  server: 149.36.50.1
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+- name: '【速度 64M】🇯🇵 日本 #18 🔀'
+  network: ws
+  port: 443
+  server: xx.jimobenpao.com
+  servername: xx.jimobenpao.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+- alpn: &id015
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 172.67.67.89
+  servername: xx.jimobenpao.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts: &id016
+    headers:
+      Host: xx.jimobenpao.com
+    path: /
+  name: '【速度 120M】🇺🇸 美国 #1205 🔀'
+- alterId: 0
+  cipher: auto
+  name: '【速度 23M】🇧🇷 巴西 #48'
   port: 11371
   server: 151.244.213.6
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: '0'
+  cipher: auto
+  name: '【速度 24M】🇧🇷 巴西 #52'
+  network: tcp
+  port: 11371
+  server: 151.244.213.60
   servername: xmfhlpy.com
   skip-cert-verify: false
   tls: true
@@ -370,212 +500,132 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   xudp: true
-- alpn: &id021
+- cipher: aes-128-gcm
+  name: 【速度 22M】🇬🇧 英国
+  password: shadowsocks
+  port: 443
+  server: 141.98.101.182
+  type: ss
+- alterId: 0
+  cipher: auto
+  name: '【速度 22M】🇧🇷 巴西 #51'
+  port: 1270
+  server: 151.244.213.17
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: '0'
+  cipher: auto
+  name: '【速度 21M】🇧🇷 巴西 #50'
+  network: tcp
+  port: 1270
+  server: 151.244.213.62
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+- alpn: &id017
   - h3
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
   down: 55
-  name: '【速度 19M】🇫🇷 法国 #53'
-  port: 36699
+  name: '【速度 12M】🇺🇸 美国 #1210'
+  port: 25673
   protocol: udp
-  server: 163.172.117.163
+  server: 137.175.82.44
   skip-cert-verify: true
-  sni: bing.com
   type: hysteria
-  up: 11
-  x-toolall-mihomo: true
-- name: 【速度 16M】🇧🇷 巴西
-  server: 151.244.213.45
-  type: ss
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  delay: 2128
-- cipher: aes-256-gcm
-  name: '【速度 16M】🇧🇷 巴西 #53'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.244.213.27
-  type: ss
-- client-fingerprint: firefox
-  name: '【速度 16M】🇪🇪 爱沙尼亚 #4'
-  network: xhttp
-  port: 8443
-  server: 132.243.65.76
-  servername: ee2.relaysurf.icu
-  tls: true
-  type: vless
   udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts: &id001
-    mode: packet-up
-    path: /connect
+  up: 11
+- alterId: 0
+  cipher: auto
+  name: '【速度 16M】🇧🇷 巴西 #49'
+  port: 1270
+  server: 151.244.213.53
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- cipher: chacha20-ietf-poly1305
+  name: 【速度 28M】🇬🇧 英国 伦敦
+  password: n87cM0Lv7Y3T
+  port: 443
+  server: 66.163.117.245
+  type: ss
 - cipher: aes-256-gcm
-  name: '【速度 15M】🇧🇷 巴西 #45'
+  name: '【速度 13M】🇧🇷 巴西 #56'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.244.213.54
   type: ss
-  udp: true
-- alpn: &id022
-  - http/1.1
-  client-fingerprint: chrome
-  name: '【速度 59M】🇸🇬 新加坡 #132 🔀'
-  network: ws
-  port: 443
-  server: cu.877774.xyz
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id023
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
 - cipher: aes-256-gcm
-  name: '【速度 13M】🇩🇪 德国 #131'
+  name: '【速度 12M】🇧🇷 巴西 #54'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 64.204.147.90
+  server: 151.244.213.27
   type: ss
-  udp: true
 - port: 443
   server: 18.182.134.122
   skip-cert-verify: true
   tls: true
   type: http
-  name: '【速度 116M】🇯🇵 日本 #92'
-- client-fingerprint: chrome
-  network: ws
+  name: '【速度 130M】🇯🇵 日本 #101'
+- name: '【速度 11M】🇺🇸 美国 #1219'
+  server: 198.98.53.130
   port: 443
-  server: lay-prairie-corporation-lines.trycloudflare.com
-  servername: lay-prairie-corporation-lines.trycloudflare.com
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 73cb2e66-0fe3-463d-96b5-ddc2ffbb7050
-  ws-opts: &id002
-    headers:
-      Host: lay-prairie-corporation-lines.trycloudflare.com
-    path: /AXiiovrXQp
-  name: '【速度 53M】🇩🇪 德国 法兰克福 #234'
-- alpn: &id024
-  - http/1.1
-  client-fingerprint: chrome
-  name: 【速度 39M】🇺🇸 美国 纽瓦克 🔀
-  network: ws
-  port: 443
-  server: 172.66.0.172
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: &id025
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-- alpn: &id003
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: '【速度 12M】🇪🇪 爱沙尼亚 #2'
-  network: xhttp
-  port: 8443
-  server: 132.243.65.220
-  servername: ee3.relayhub.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts: &id004
-    mode: packet-up
-    path: /connect
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: eDfN7SODQceIOmIAbtJJtK
 - alterId: 0
   cipher: auto
-  name: '【速度 13M】🇧🇷 巴西 #49'
-  port: 1270
-  server: 151.244.213.44
+  name: '【速度 8.8M】🇧🇷 巴西 #46'
+  port: 11371
+  server: 151.244.213.42
   servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: '【速度 15M】🇩🇪 德国 #109'
-  port: 1270
-  server: 64.204.147.251
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: '0'
-  cipher: auto
-  name: '【速度 9.4M】🇩🇪 德国 #130'
-  network: tcp
-  port: 1270
-  server: 64.204.147.89
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-- name: '【0】【327M】🇭🇰 香港 香港 #11'
+- cipher: chacha20-ietf-poly1305
+  name: '【速度 7.1M】🇺🇸 美国 #1198'
+  password: LCvps-199-168-136-193-bak8443
   port: 443
-  server: 172.64.69.89
-  skip-cert-verify: true
-  tls: true
-  type: http
+  server: 49.51.39.148
+  type: ss
   udp: true
-- name: '【0】【105M】🇭🇰 香港 香港 #12'
+- name: '【0】【97M】🇯🇵 日本 #98'
+  server: 177.0.139.170
+  port: 56777
+  type: anytls
+  password: 7435d9dc-af4e-4e81-a3d8-97750a428fa7
+  udp: true
+  sni: www.lamer.com.jp
+  skip-cert-verify: true
+- name: '【0】【82M】🇭🇰 香港 香港 #18'
   port: 443
   server: 172.64.68.89
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-- password: exaxgqkKkd0TAMrCxeonWg==
+- name: '【0】【309M】🇭🇰 香港 香港 #17'
   port: 443
-  server: jpgmo102-cdn-route.couldflare-cdn.com
-  sni: jpgmo102-cdn-route.couldflare-cdn.com
+  server: 172.64.69.89
+  skip-cert-verify: true
   tls: true
   type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  name: '【0】【88M】🇯🇵 日本 #2'
-- client-fingerprint: firefox
-  name: '【0】【16M】🇪🇪 爱沙尼亚 #4'
-  network: xhttp
-  port: 8443
-  server: 132.243.65.76
-  servername: ee2.relaysurf.icu
-  tls: true
-  type: vless
   udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts: *id001
-- client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: lay-prairie-corporation-lines.trycloudflare.com
-  servername: lay-prairie-corporation-lines.trycloudflare.com
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 73cb2e66-0fe3-463d-96b5-ddc2ffbb7050
-  ws-opts: *id002
-  name: '【0】【53M】🇩🇪 德国 法兰克福 #234'
-- alpn: *id003
+- alpn: *id001
   client-fingerprint: chrome
-  name: '【0】【12M】🇪🇪 爱沙尼亚 #2'
   network: xhttp
   port: 8443
   server: 132.243.65.220
@@ -584,10 +634,11 @@ proxies:
   type: vless
   udp: true
   uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts: *id004
+  xhttp-opts: *id002
+  name: '【0】【38M】🇪🇪 爱沙尼亚 #3'
 - alterId: 0
   cipher: auto
-  name: '【0】【15M】🇩🇪 德国 #109'
+  name: '【0】【20M】🇩🇪 德国 #147'
   port: 1270
   server: 64.204.147.251
   servername: xmfhlpy.com
@@ -596,82 +647,198 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- cipher: aes-256-gcm
-  name: '【33】【36M】🇩🇪 德国 #132'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 82.153.62.145
-  type: ss
+- alterId: 0
+  cipher: auto
+  name: '【19】【20M】🇩🇪 德国 #120'
+  port: 1270
+  server: 64.204.147.134
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
   udp: true
-- name: '【33】【71M】🇸🇬 新加坡 #121'
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '【33】【41M】🇳🇱 荷兰 #65'
+  server: 172.235.164.147
+  port: 47751
+  type: hysteria2
+  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
+  auth: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
+  sni: api.push.apple.com
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
+  udp: true
+- name: 【33】【68M】🇸🇬 新加坡 新加坡
+  type: vless
+  network: ws
   server: 213.35.126.38
   port: 443
-  type: vless
   uuid: 9744a73b-359d-4524-818d-0935f015692c
   tls: false
-  network: ws
-  ws-opts: *id005
-  udp: true
-- encryption: none
-  name: '【33】【26M】🇩🇪 德国 #135'
+  ws-opts: *id003
+- client-fingerprint: chrome
   network: ws
   port: 443
-  server: 37.120.188.7
-  type: vless
-  udp: true
-  uuid: 64e6830d-b8f2-47bf-9cf2-3145daa7d4ff
-  ws-opts: *id006
-  xudp: true
-- name: '【33】【50M】🇺🇸 美国 #1180'
-  network: ws
-  port: 443
-  server: 152.67.255.223
-  tls: false
-  type: vless
-  udp: true
-  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
-  ws-opts: *id007
-- alpn: *id008
-  client-fingerprint: chrome
-  name: 【33】【62M】🇨🇦 加拿大 多伦多 🔀
-  network: ws
-  port: 443
-  server: 162.159.153.209
-  servername: xx.jimobenpao.com
+  server: 104.25.140.242
+  servername: micro-svc-d2e6ee-gw.nova-a6e6d4.workers.dev
+  skip-cert-verify: false
+  tfo: false
   tls: true
   type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: *id009
+  udp: true
+  uuid: ccf77c73-e06f-4bca-8fa7-08806ada8360
+  ws-opts: *id004
+  name: '【33】【37M】🇭🇰 香港 香港 #404'
+- flow: xtls-rprx-vision
+  network: tcp
+  port: 8443
+  server: 31.76.81.157
+  servername: sw3.abyssguard.online
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: f4826dca-0f6a-4441-9a04-ec25b016eab5
+  name: 【33】【41M】🇸🇪 瑞典 斯德哥尔摩
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 162.159.135.42
+  servername: god.god-3490e3.workers.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 507753ba-d5f4-4f42-94f1-050b3400410f
+  ws-opts: *id005
+  name: 【33】【71M】🇭🇰 香港 香港
 - network: ws
   port: 443
-  server: 152.53.33.156
+  server: 172.67.161.104
+  servername: c7dabe95.proxy-978.pages.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 767b6340-96dc-4aa0-8013-a8af7513d920
+  ws-opts: *id006
+  name: '【33】【34M】🇭🇰 香港 香港 #278'
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 104.21.209.174
+  servername: auth-api-fbb93f-gw.dev-team-63276e.workers.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 92720ee3-27b3-4204-ad2f-d5c8570a4404
+  ws-opts: *id007
+  name: '【33】【42M】🇭🇰 香港 香港 #326'
+- network: ws
+  port: 443
+  server: 192.9.150.46
   tls: false
   type: vless
   udp: true
-  uuid: 9056b54b-fee1-4c05-a7a2-bacfb296eb7a
-  ws-opts: *id010
-  name: '【33】【44M】🇩🇪 德国 #107'
-- name: '【33】【21M】🇹🇭 泰国 #5'
-  network: ws
-  port: 80
-  server: aisplay.ais.co.th
-  servername: aisplay.ais.co.th
-  tls: false
+  uuid: ac1b5675-ee9a-4501-82e9-49f1944d7aa0
+  ws-opts: *id008
+  name: '【33】【30M】🇺🇸 美国 #1202'
+- name: '【33】【49M】🇺🇸 美国 #67'
   type: vless
-  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
-  ws-opts: *id011
-- alpn: *id012
-  client-fingerprint: chrome
-  name: 【33】【68M】🇺🇸 美国 纽瓦克 🔀
+  network: ws
+  server: 152.67.255.223
+  port: 443
+  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
+  tls: false
+  ws-opts: *id009
+- name: '【33】【66M】🇯🇵 日本 #31'
   network: ws
   port: 443
-  server: 172.64.150.17
-  servername: xx.jimobenpao.com
+  server: x.jimobenpao.com
+  servername: x.jimobenpao.com
+  skip-cert-verify: false
   tls: true
   type: vless
+  udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 172.67.247.113
+  servername: cdn-edge-334a28-gw.build-svc-987d46.workers.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 9921b176-e013-4b66-adc3-a6bc33c3ab7d
+  ws-opts: *id010
+  name: '【33】【36M】🇭🇰 香港 香港 #332'
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 172.66.47.45
+  servername: ezaccess-project-f62c30.pages.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: e56059f1-5a1a-4d0a-a2d0-58ecb4eb2f3f
+  ws-opts: *id011
+  name: '【33】【31M】🇭🇰 香港 香港 #463'
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 104.17.3.81
+  servername: nautica-cff.kloningstrife002.workers.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: fc60147e-76b8-4bc5-b691-90b2da79e3d2
+  ws-opts: *id012
+  name: '【33】【39M】🇭🇰 香港 香港 #491'
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 188.114.96.9
+  servername: idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 2e305ebe-f6e6-4689-b32f-cd04ab5ff541
   ws-opts: *id013
-- alpn: *id014
+  name: 【33】【33M】🇭🇰 香港 香港
+- name: '【33】【17M】🇹🇭 泰国 #66'
+  type: vless
+  network: ws
+  server: aisplay.ais.co.th
+  port: 80
+  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
+  servername: aisplay.ais.co.th
+  tls: false
+  ws-opts: *id014
+- name: '【33】【64M】🇯🇵 日本 #18 🔀'
+  network: ws
+  port: 443
+  server: xx.jimobenpao.com
+  servername: xx.jimobenpao.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+- alpn: *id015
   client-fingerprint: chrome
   network: ws
   port: 443
@@ -681,34 +848,40 @@ proxies:
   type: vless
   udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: *id015
-  name: '【33】【154M】🇺🇸 美国 #1185 🔀'
-- client-fingerprint: chrome
-  flow: ''
-  network: ws
-  port: 443
-  server: aws16-beee.ir-learn.com
-  servername: aws16-beee.ir-learn.com
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: fd609c20-40c8-4ac8-a294-28f8a40bc6ad
   ws-opts: *id016
-  name: '【33】【39M】🇺🇸 美国 #462'
+  name: '【33】【120M】🇺🇸 美国 #1205 🔀'
 - alpn: *id017
-  client-fingerprint: chrome
-  name: '【33】【28M】🇸🇬 新加坡 #135 🔀'
-  network: ws
-  port: 443
-  server: icook.hk
-  servername: xx.jimobenpao.com
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 55
+  name: '【33】【12M】🇺🇸 美国 #1210'
+  port: 25673
+  protocol: udp
+  server: 137.175.82.44
+  skip-cert-verify: true
+  type: hysteria
+  udp: true
+  up: 11
+- port: 443
+  server: 18.182.134.122
+  skip-cert-verify: true
   tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: *id018
-- alpn: *id019
+  type: http
+  name: '【33】【130M】🇯🇵 日本 #101'
+- name: '【33】【11M】🇺🇸 美国 #1219'
+  server: 198.98.53.130
+  port: 443
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: eDfN7SODQceIOmIAbtJJtK
+- cipher: chacha20-ietf-poly1305
+  name: '【33】【7.1M】🇺🇸 美国 #1198'
+  password: LCvps-199-168-136-193-bak8443
+  port: 443
+  server: 49.51.39.148
+  type: ss
+  udp: true
+- alpn: *id018
   client-fingerprint: chrome
   network: ws
   port: 443
@@ -718,56 +891,46 @@ proxies:
   type: vless
   udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: *id020
-  name: '【33】【26M】🇺🇸 美国 #1179 🔀'
-- alpn: *id021
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  name: '【33】【19M】🇫🇷 法国 #53'
-  port: 36699
-  protocol: udp
-  server: 163.172.117.163
+  ws-opts: *id019
+  name: '【36】【49M】🇺🇸 美国 #1200 🔀'
+- alterId: 0
+  cipher: auto
+  name: 【48】【24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  port: 1270
+  server: 136.176.125.8
+  servername: xmfhlpy.com
   skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11
-  x-toolall-mihomo: true
-- alpn: *id022
-  client-fingerprint: chrome
-  name: '【33】【59M】🇸🇬 新加坡 #132 🔀'
-  network: ws
-  port: 443
-  server: cu.877774.xyz
-  servername: xx.jimobenpao.com
   tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: *id023
-- port: 443
-  server: 18.182.134.122
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: '【48】【25M】🇩🇪 德国 #118'
+  port: 1270
+  server: 151.242.31.8
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- cipher: chacha20-ietf-poly1305
+  name: 【50】【28M】🇬🇧 英国 伦敦
+  password: n87cM0Lv7Y3T
+  port: 443
+  server: 66.163.117.245
+  type: ss
+- name: '【52】【42M】🇩🇪 德国 #146'
+  password: None
+  port: 443
+  server: 149.36.50.1
   skip-cert-verify: true
   tls: true
   type: http
-  name: '【33】【116M】🇯🇵 日本 #92'
-- alpn: *id024
-  client-fingerprint: chrome
-  name: 【33】【39M】🇺🇸 美国 纽瓦克 🔀
-  network: ws
-  port: 443
-  server: 172.66.0.172
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts: *id025
-- cipher: chacha20-ietf-poly1305
-  name: '【38】【38M】🇳🇱 荷兰 #77'
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  port: 443
-  server: 82.38.31.162
-  type: ss
-- name: '【53】【85M】🇯🇵 日本 #16'
+  udp: true
+  x-toolall-mihomo: true
+- name: '【53】【66M】🇯🇵 日本 #17'
   network: tcp
   port: 443
   server: 85.234.83.253
@@ -779,7 +942,18 @@ proxies:
   uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
 - alterId: 0
   cipher: auto
-  name: '【60】【29M】🇲🇽 墨西哥 #5'
+  name: '【60】【45M】🇩🇪 德国 #122'
+  port: 1270
+  server: 82.153.62.171
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 【60】【34M】🇲🇽 墨西哥
   port: 1270
   server: 151.242.20.26
   servername: xmfhlpy.com
@@ -788,23 +962,48 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- cipher: aes-256-gcm
-  name: 【60】【25M】🇳🇬 尼日利亚
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 31.57.98.9
-  type: ss
-  udp: true
-- name: '【60】【22M】🇧🇷 巴西 #2'
+- name: '【60】【21M】🇧🇷 巴西 #2'
   server: 151.244.213.9
   port: 19999
   type: ss
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
   delay: 2129
+- cipher: aes-256-gcm
+  name: '【60】【20M】🇧🇷 巴西 #42'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.244.213.63
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: '【60】【20M】🇧🇷 巴西 #53'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.244.213.18
+  type: ss
+  udp: true
+- name: 【60】【18M】🇧🇷 巴西
+  server: 151.244.213.45
+  type: ss
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  delay: 2128
+- alterId: 0
+  cipher: auto
+  name: '【60】【23M】🇧🇷 巴西 #48'
+  port: 11371
+  server: 151.244.213.6
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: '0'
   cipher: auto
-  name: '【60】【24M】🇧🇷 巴西 #51'
+  name: '【60】【24M】🇧🇷 巴西 #52'
   network: tcp
   port: 11371
   server: 151.244.213.60
@@ -817,18 +1016,54 @@ proxies:
   xudp: true
 - alterId: 0
   cipher: auto
-  name: '【60】【21M】🇧🇷 巴西 #46'
-  port: 11371
-  server: 151.244.213.51
+  name: '【60】【22M】🇧🇷 巴西 #51'
+  port: 1270
+  server: 151.244.213.17
   servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: '0'
+  cipher: auto
+  name: '【60】【21M】🇧🇷 巴西 #50'
+  network: tcp
+  port: 1270
+  server: 151.244.213.62
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - alterId: 0
   cipher: auto
-  name: '【60】【20M】🇧🇷 巴西 #44'
+  name: '【60】【16M】🇧🇷 巴西 #49'
+  port: 1270
+  server: 151.244.213.53
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- cipher: aes-256-gcm
+  name: '【60】【13M】🇧🇷 巴西 #56'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.244.213.54
+  type: ss
+- cipher: aes-256-gcm
+  name: '【60】【12M】🇧🇷 巴西 #54'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.244.213.27
+  type: ss
+- alterId: 0
+  cipher: auto
+  name: '【60】【8.8M】🇧🇷 巴西 #46'
   port: 11371
   server: 151.244.213.42
   servername: xmfhlpy.com
@@ -837,87 +1072,12 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: '【60】【19M】🇧🇷 巴西 #50'
-  network: tcp
-  port: 11371
-  server: 151.244.213.6
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-- name: 【60】【16M】🇧🇷 巴西
-  server: 151.244.213.45
-  type: ss
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  delay: 2128
-- cipher: aes-256-gcm
-  name: '【60】【16M】🇧🇷 巴西 #53'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.244.213.27
-  type: ss
-- cipher: aes-256-gcm
-  name: '【60】【15M】🇧🇷 巴西 #45'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.244.213.54
-  type: ss
-  udp: true
-- alterId: 0
-  cipher: auto
-  name: '【60】【13M】🇧🇷 巴西 #49'
-  port: 1270
-  server: 151.244.213.44
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: 【100】【42M】🇬🇧 英国 伦敦
-  port: 11371
-  server: 176.126.192.15
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- cipher: chacha20-ietf-poly1305
-  name: '【100】【38M】🇪🇸 西班牙 #21'
-  password: qItG8SueYQcP
+- cipher: aes-128-gcm
+  name: 【70】【22M】🇬🇧 英国
+  password: shadowsocks
   port: 443
-  server: 108.181.121.170
+  server: 141.98.101.182
   type: ss
-- cipher: aes-256-gcm
-  name: '【100】【13M】🇩🇪 德国 #131'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 64.204.147.90
-  type: ss
-  udp: true
-- alterId: '0'
-  cipher: auto
-  name: '【100】【9.4M】🇩🇪 德国 #130'
-  network: tcp
-  port: 1270
-  server: 64.204.147.89
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
 proxy-groups:
 - name: 🚀 手动选择
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Rocket.png
@@ -931,47 +1091,55 @@ proxy-groups:
   - 🇪🇺 欧洲节点
   - 🌍 其他节点
   - 🛡️ 纯净 IP 排行
-  - '【速度 36M】🇩🇪 德国 #132'
-  - '【速度 71M】🇸🇬 新加坡 #121'
-  - '【速度 327M】🇭🇰 香港 香港 #11'
-  - '【速度 105M】🇭🇰 香港 香港 #12'
-  - 【速度 42M】🇬🇧 英国 伦敦
-  - '【速度 26M】🇩🇪 德国 #135'
-  - '【速度 38M】🇳🇱 荷兰 #77'
-  - '【速度 88M】🇯🇵 日本 #2'
-  - '【速度 85M】🇯🇵 日本 #16'
-  - '【速度 29M】🇲🇽 墨西哥 #5'
-  - '【速度 50M】🇺🇸 美国 #1180'
-  - '【速度 38M】🇪🇸 西班牙 #21'
-  - 【速度 25M】🇳🇬 尼日利亚
-  - 【速度 62M】🇨🇦 加拿大 多伦多 🔀
-  - '【速度 44M】🇩🇪 德国 #107'
-  - '【速度 22M】🇧🇷 巴西 #2'
-  - '【速度 21M】🇹🇭 泰国 #5'
-  - 【速度 68M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 24M】🇧🇷 巴西 #51'
-  - '【速度 154M】🇺🇸 美国 #1185 🔀'
-  - '【速度 21M】🇧🇷 巴西 #46'
-  - '【速度 39M】🇺🇸 美国 #462'
-  - '【速度 28M】🇸🇬 新加坡 #135 🔀'
-  - '【速度 20M】🇧🇷 巴西 #44'
-  - '【速度 26M】🇺🇸 美国 #1179 🔀'
-  - '【速度 19M】🇧🇷 巴西 #50'
-  - '【速度 19M】🇫🇷 法国 #53'
-  - 【速度 16M】🇧🇷 巴西
-  - '【速度 16M】🇧🇷 巴西 #53'
-  - '【速度 16M】🇪🇪 爱沙尼亚 #4'
-  - '【速度 15M】🇧🇷 巴西 #45'
-  - '【速度 59M】🇸🇬 新加坡 #132 🔀'
-  - '【速度 13M】🇩🇪 德国 #131'
-  - '【速度 116M】🇯🇵 日本 #92'
-  - '【速度 53M】🇩🇪 德国 法兰克福 #234'
-  - 【速度 39M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 12M】🇪🇪 爱沙尼亚 #2'
-  - '【速度 13M】🇧🇷 巴西 #49'
-  - '【速度 15M】🇩🇪 德国 #109'
-  - '【速度 9.4M】🇩🇪 德国 #130'
-  - 更新时间 2026-12-27 17:33
+  - '【速度 97M】🇯🇵 日本 #98'
+  - '【速度 41M】🇳🇱 荷兰 #65'
+  - '【速度 45M】🇩🇪 德国 #122'
+  - 【速度 68M】🇸🇬 新加坡 新加坡
+  - '【速度 82M】🇭🇰 香港 香港 #18'
+  - '【速度 309M】🇭🇰 香港 香港 #17'
+  - '【速度 37M】🇭🇰 香港 香港 #404'
+  - 【速度 41M】🇸🇪 瑞典 斯德哥尔摩
+  - 【速度 71M】🇭🇰 香港 香港
+  - '【速度 34M】🇭🇰 香港 香港 #278'
+  - '【速度 38M】🇪🇪 爱沙尼亚 #3'
+  - '【速度 42M】🇭🇰 香港 香港 #326'
+  - '【速度 66M】🇯🇵 日本 #17'
+  - '【速度 30M】🇺🇸 美国 #1202'
+  - '【速度 49M】🇺🇸 美国 #67'
+  - 【速度 34M】🇲🇽 墨西哥
+  - '【速度 49M】🇺🇸 美国 #1200 🔀'
+  - '【速度 21M】🇧🇷 巴西 #2'
+  - '【速度 20M】🇧🇷 巴西 #42'
+  - '【速度 66M】🇯🇵 日本 #31'
+  - '【速度 20M】🇧🇷 巴西 #53'
+  - '【速度 20M】🇩🇪 德国 #120'
+  - '【速度 36M】🇭🇰 香港 香港 #332'
+  - '【速度 31M】🇭🇰 香港 香港 #463'
+  - '【速度 39M】🇭🇰 香港 香港 #491'
+  - 【速度 24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  - 【速度 33M】🇭🇰 香港 香港
+  - '【速度 25M】🇩🇪 德国 #118'
+  - 【速度 18M】🇧🇷 巴西
+  - '【速度 20M】🇩🇪 德国 #147'
+  - '【速度 17M】🇹🇭 泰国 #66'
+  - '【速度 42M】🇩🇪 德国 #146'
+  - '【速度 64M】🇯🇵 日本 #18 🔀'
+  - '【速度 120M】🇺🇸 美国 #1205 🔀'
+  - '【速度 23M】🇧🇷 巴西 #48'
+  - '【速度 24M】🇧🇷 巴西 #52'
+  - 【速度 22M】🇬🇧 英国
+  - '【速度 22M】🇧🇷 巴西 #51'
+  - '【速度 21M】🇧🇷 巴西 #50'
+  - '【速度 12M】🇺🇸 美国 #1210'
+  - '【速度 16M】🇧🇷 巴西 #49'
+  - 【速度 28M】🇬🇧 英国 伦敦
+  - '【速度 13M】🇧🇷 巴西 #56'
+  - '【速度 12M】🇧🇷 巴西 #54'
+  - '【速度 130M】🇯🇵 日本 #101'
+  - '【速度 11M】🇺🇸 美国 #1219'
+  - '【速度 8.8M】🇧🇷 巴西 #46'
+  - '【速度 7.1M】🇺🇸 美国 #1198'
+  - 更新时间 2026-12-28 10:23
 - name: ♻️ 自动选择
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
   type: url-test
@@ -979,89 +1147,105 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - '【速度 327M】🇭🇰 香港 香港 #11'
-  - '【速度 154M】🇺🇸 美国 #1185 🔀'
-  - '【速度 116M】🇯🇵 日本 #92'
-  - '【速度 105M】🇭🇰 香港 香港 #12'
-  - '【速度 88M】🇯🇵 日本 #2'
-  - '【速度 85M】🇯🇵 日本 #16'
-  - '【速度 71M】🇸🇬 新加坡 #121'
-  - 【速度 68M】🇺🇸 美国 纽瓦克 🔀
-  - 【速度 62M】🇨🇦 加拿大 多伦多 🔀
-  - '【速度 59M】🇸🇬 新加坡 #132 🔀'
-  - '【速度 53M】🇩🇪 德国 法兰克福 #234'
-  - '【速度 50M】🇺🇸 美国 #1180'
-  - '【速度 44M】🇩🇪 德国 #107'
-  - 【速度 42M】🇬🇧 英国 伦敦
-  - 【速度 39M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 39M】🇺🇸 美国 #462'
-  - '【速度 38M】🇪🇸 西班牙 #21'
-  - '【速度 38M】🇳🇱 荷兰 #77'
-  - '【速度 36M】🇩🇪 德国 #132'
-  - '【速度 29M】🇲🇽 墨西哥 #5'
-  - '【速度 28M】🇸🇬 新加坡 #135 🔀'
-  - '【速度 26M】🇩🇪 德国 #135'
-  - '【速度 26M】🇺🇸 美国 #1179 🔀'
-  - 【速度 25M】🇳🇬 尼日利亚
-  - '【速度 24M】🇧🇷 巴西 #51'
-  - '【速度 22M】🇧🇷 巴西 #2'
-  - '【速度 21M】🇹🇭 泰国 #5'
-  - '【速度 21M】🇧🇷 巴西 #46'
-  - '【速度 20M】🇧🇷 巴西 #44'
-  - '【速度 19M】🇫🇷 法国 #53'
-  - '【速度 19M】🇧🇷 巴西 #50'
-  - 【速度 16M】🇧🇷 巴西
-  - '【速度 16M】🇧🇷 巴西 #53'
-  - '【速度 16M】🇪🇪 爱沙尼亚 #4'
-  - '【速度 15M】🇩🇪 德国 #109'
-  - '【速度 15M】🇧🇷 巴西 #45'
-  - '【速度 13M】🇩🇪 德国 #131'
-  - '【速度 13M】🇧🇷 巴西 #49'
-  - '【速度 12M】🇪🇪 爱沙尼亚 #2'
-  - '【速度 9.4M】🇩🇪 德国 #130'
+  - '【速度 309M】🇭🇰 香港 香港 #17'
+  - '【速度 130M】🇯🇵 日本 #101'
+  - '【速度 120M】🇺🇸 美国 #1205 🔀'
+  - '【速度 97M】🇯🇵 日本 #98'
+  - '【速度 82M】🇭🇰 香港 香港 #18'
+  - 【速度 71M】🇭🇰 香港 香港
+  - 【速度 68M】🇸🇬 新加坡 新加坡
+  - '【速度 66M】🇯🇵 日本 #31'
+  - '【速度 66M】🇯🇵 日本 #17'
+  - '【速度 64M】🇯🇵 日本 #18 🔀'
+  - '【速度 49M】🇺🇸 美国 #1200 🔀'
+  - '【速度 49M】🇺🇸 美国 #67'
+  - '【速度 45M】🇩🇪 德国 #122'
+  - '【速度 42M】🇩🇪 德国 #146'
+  - '【速度 42M】🇭🇰 香港 香港 #326'
+  - '【速度 41M】🇳🇱 荷兰 #65'
+  - 【速度 41M】🇸🇪 瑞典 斯德哥尔摩
+  - '【速度 39M】🇭🇰 香港 香港 #491'
+  - '【速度 38M】🇪🇪 爱沙尼亚 #3'
+  - '【速度 37M】🇭🇰 香港 香港 #404'
+  - '【速度 36M】🇭🇰 香港 香港 #332'
+  - 【速度 34M】🇲🇽 墨西哥
+  - '【速度 34M】🇭🇰 香港 香港 #278'
+  - 【速度 33M】🇭🇰 香港 香港
+  - '【速度 31M】🇭🇰 香港 香港 #463'
+  - '【速度 30M】🇺🇸 美国 #1202'
+  - 【速度 28M】🇬🇧 英国 伦敦
+  - '【速度 25M】🇩🇪 德国 #118'
+  - '【速度 24M】🇧🇷 巴西 #52'
+  - 【速度 24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  - '【速度 23M】🇧🇷 巴西 #48'
+  - 【速度 22M】🇬🇧 英国
+  - '【速度 22M】🇧🇷 巴西 #51'
+  - '【速度 21M】🇧🇷 巴西 #50'
+  - '【速度 21M】🇧🇷 巴西 #2'
+  - '【速度 20M】🇩🇪 德国 #120'
+  - '【速度 20M】🇩🇪 德国 #147'
+  - '【速度 20M】🇧🇷 巴西 #42'
+  - '【速度 20M】🇧🇷 巴西 #53'
+  - 【速度 18M】🇧🇷 巴西
+  - '【速度 17M】🇹🇭 泰国 #66'
+  - '【速度 16M】🇧🇷 巴西 #49'
+  - '【速度 13M】🇧🇷 巴西 #56'
+  - '【速度 12M】🇺🇸 美国 #1210'
+  - '【速度 12M】🇧🇷 巴西 #54'
+  - '【速度 11M】🇺🇸 美国 #1219'
+  - '【速度 8.8M】🇧🇷 巴西 #46'
+  - '【速度 7.1M】🇺🇸 美国 #1198'
 - name: 🛡️ 纯净 IP 排行
   type: select
   proxies:
-  - '【0】【327M】🇭🇰 香港 香港 #11'
-  - '【0】【105M】🇭🇰 香港 香港 #12'
-  - '【0】【88M】🇯🇵 日本 #2'
-  - '【0】【16M】🇪🇪 爱沙尼亚 #4'
-  - '【0】【53M】🇩🇪 德国 法兰克福 #234'
-  - '【0】【12M】🇪🇪 爱沙尼亚 #2'
-  - '【0】【15M】🇩🇪 德国 #109'
-  - '【33】【36M】🇩🇪 德国 #132'
-  - '【33】【71M】🇸🇬 新加坡 #121'
-  - '【33】【26M】🇩🇪 德国 #135'
-  - '【33】【50M】🇺🇸 美国 #1180'
-  - 【33】【62M】🇨🇦 加拿大 多伦多 🔀
-  - '【33】【44M】🇩🇪 德国 #107'
-  - '【33】【21M】🇹🇭 泰国 #5'
-  - 【33】【68M】🇺🇸 美国 纽瓦克 🔀
-  - '【33】【154M】🇺🇸 美国 #1185 🔀'
-  - '【33】【39M】🇺🇸 美国 #462'
-  - '【33】【28M】🇸🇬 新加坡 #135 🔀'
-  - '【33】【26M】🇺🇸 美国 #1179 🔀'
-  - '【33】【19M】🇫🇷 法国 #53'
-  - '【33】【59M】🇸🇬 新加坡 #132 🔀'
-  - '【33】【116M】🇯🇵 日本 #92'
-  - 【33】【39M】🇺🇸 美国 纽瓦克 🔀
-  - '【38】【38M】🇳🇱 荷兰 #77'
-  - '【53】【85M】🇯🇵 日本 #16'
-  - '【60】【29M】🇲🇽 墨西哥 #5'
-  - 【60】【25M】🇳🇬 尼日利亚
-  - '【60】【22M】🇧🇷 巴西 #2'
-  - '【60】【24M】🇧🇷 巴西 #51'
-  - '【60】【21M】🇧🇷 巴西 #46'
-  - '【60】【20M】🇧🇷 巴西 #44'
-  - '【60】【19M】🇧🇷 巴西 #50'
-  - 【60】【16M】🇧🇷 巴西
-  - '【60】【16M】🇧🇷 巴西 #53'
-  - '【60】【15M】🇧🇷 巴西 #45'
-  - '【60】【13M】🇧🇷 巴西 #49'
-  - 【100】【42M】🇬🇧 英国 伦敦
-  - '【100】【38M】🇪🇸 西班牙 #21'
-  - '【100】【13M】🇩🇪 德国 #131'
-  - '【100】【9.4M】🇩🇪 德国 #130'
+  - '【0】【97M】🇯🇵 日本 #98'
+  - '【0】【82M】🇭🇰 香港 香港 #18'
+  - '【0】【309M】🇭🇰 香港 香港 #17'
+  - '【0】【38M】🇪🇪 爱沙尼亚 #3'
+  - '【0】【20M】🇩🇪 德国 #147'
+  - '【19】【20M】🇩🇪 德国 #120'
+  - '【33】【41M】🇳🇱 荷兰 #65'
+  - 【33】【68M】🇸🇬 新加坡 新加坡
+  - '【33】【37M】🇭🇰 香港 香港 #404'
+  - 【33】【41M】🇸🇪 瑞典 斯德哥尔摩
+  - 【33】【71M】🇭🇰 香港 香港
+  - '【33】【34M】🇭🇰 香港 香港 #278'
+  - '【33】【42M】🇭🇰 香港 香港 #326'
+  - '【33】【30M】🇺🇸 美国 #1202'
+  - '【33】【49M】🇺🇸 美国 #67'
+  - '【33】【66M】🇯🇵 日本 #31'
+  - '【33】【36M】🇭🇰 香港 香港 #332'
+  - '【33】【31M】🇭🇰 香港 香港 #463'
+  - '【33】【39M】🇭🇰 香港 香港 #491'
+  - 【33】【33M】🇭🇰 香港 香港
+  - '【33】【17M】🇹🇭 泰国 #66'
+  - '【33】【64M】🇯🇵 日本 #18 🔀'
+  - '【33】【120M】🇺🇸 美国 #1205 🔀'
+  - '【33】【12M】🇺🇸 美国 #1210'
+  - '【33】【130M】🇯🇵 日本 #101'
+  - '【33】【11M】🇺🇸 美国 #1219'
+  - '【33】【7.1M】🇺🇸 美国 #1198'
+  - '【36】【49M】🇺🇸 美国 #1200 🔀'
+  - 【48】【24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  - '【48】【25M】🇩🇪 德国 #118'
+  - 【50】【28M】🇬🇧 英国 伦敦
+  - '【52】【42M】🇩🇪 德国 #146'
+  - '【53】【66M】🇯🇵 日本 #17'
+  - '【60】【45M】🇩🇪 德国 #122'
+  - 【60】【34M】🇲🇽 墨西哥
+  - '【60】【21M】🇧🇷 巴西 #2'
+  - '【60】【20M】🇧🇷 巴西 #42'
+  - '【60】【20M】🇧🇷 巴西 #53'
+  - 【60】【18M】🇧🇷 巴西
+  - '【60】【23M】🇧🇷 巴西 #48'
+  - '【60】【24M】🇧🇷 巴西 #52'
+  - '【60】【22M】🇧🇷 巴西 #51'
+  - '【60】【21M】🇧🇷 巴西 #50'
+  - '【60】【16M】🇧🇷 巴西 #49'
+  - '【60】【13M】🇧🇷 巴西 #56'
+  - '【60】【12M】🇧🇷 巴西 #54'
+  - '【60】【8.8M】🇧🇷 巴西 #46'
+  - 【70】【22M】🇬🇧 英国
 - name: 🇭🇰 香港节点
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
   type: url-test
@@ -1069,8 +1253,16 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - '【速度 327M】🇭🇰 香港 香港 #11'
-  - '【速度 105M】🇭🇰 香港 香港 #12'
+  - '【速度 82M】🇭🇰 香港 香港 #18'
+  - '【速度 309M】🇭🇰 香港 香港 #17'
+  - '【速度 37M】🇭🇰 香港 香港 #404'
+  - 【速度 71M】🇭🇰 香港 香港
+  - '【速度 34M】🇭🇰 香港 香港 #278'
+  - '【速度 42M】🇭🇰 香港 香港 #326'
+  - '【速度 36M】🇭🇰 香港 香港 #332'
+  - '【速度 31M】🇭🇰 香港 香港 #463'
+  - '【速度 39M】🇭🇰 香港 香港 #491'
+  - 【速度 33M】🇭🇰 香港 香港
 - name: 🇺🇸 美国节点
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
   type: url-test
@@ -1078,8 +1270,11 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - '【速度 50M】🇺🇸 美国 #1180'
-  - '【速度 39M】🇺🇸 美国 #462'
+  - '【速度 30M】🇺🇸 美国 #1202'
+  - '【速度 49M】🇺🇸 美国 #67'
+  - '【速度 12M】🇺🇸 美国 #1210'
+  - '【速度 11M】🇺🇸 美国 #1219'
+  - '【速度 7.1M】🇺🇸 美国 #1198'
 - name: 🇯🇵 日本节点
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
   type: url-test
@@ -1087,9 +1282,10 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - '【速度 88M】🇯🇵 日本 #2'
-  - '【速度 85M】🇯🇵 日本 #16'
-  - '【速度 116M】🇯🇵 日本 #92'
+  - '【速度 97M】🇯🇵 日本 #98'
+  - '【速度 66M】🇯🇵 日本 #17'
+  - '【速度 66M】🇯🇵 日本 #31'
+  - '【速度 130M】🇯🇵 日本 #101'
 - name: 🇸🇬 新加坡节点
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
   type: url-test
@@ -1097,7 +1293,7 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - '【速度 71M】🇸🇬 新加坡 #121'
+  - 【速度 68M】🇸🇬 新加坡 新加坡
 - name: 🇪🇺 欧洲节点
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/European_Union.png
   type: url-test
@@ -1105,19 +1301,16 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - '【速度 36M】🇩🇪 德国 #132'
-  - 【速度 42M】🇬🇧 英国 伦敦
-  - '【速度 26M】🇩🇪 德国 #135'
-  - '【速度 38M】🇳🇱 荷兰 #77'
-  - '【速度 38M】🇪🇸 西班牙 #21'
-  - '【速度 44M】🇩🇪 德国 #107'
-  - '【速度 19M】🇫🇷 法国 #53'
-  - '【速度 16M】🇪🇪 爱沙尼亚 #4'
-  - '【速度 13M】🇩🇪 德国 #131'
-  - '【速度 53M】🇩🇪 德国 法兰克福 #234'
-  - '【速度 12M】🇪🇪 爱沙尼亚 #2'
-  - '【速度 15M】🇩🇪 德国 #109'
-  - '【速度 9.4M】🇩🇪 德国 #130'
+  - '【速度 41M】🇳🇱 荷兰 #65'
+  - '【速度 45M】🇩🇪 德国 #122'
+  - 【速度 41M】🇸🇪 瑞典 斯德哥尔摩
+  - '【速度 38M】🇪🇪 爱沙尼亚 #3'
+  - '【速度 20M】🇩🇪 德国 #120'
+  - '【速度 25M】🇩🇪 德国 #118'
+  - '【速度 20M】🇩🇪 德国 #147'
+  - '【速度 42M】🇩🇪 德国 #146'
+  - 【速度 22M】🇬🇧 英国
+  - 【速度 28M】🇬🇧 英国 伦敦
 - name: 🌍 其他节点
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Available.png
   type: url-test
@@ -1125,25 +1318,24 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - '【速度 29M】🇲🇽 墨西哥 #5'
-  - 【速度 25M】🇳🇬 尼日利亚
-  - 【速度 62M】🇨🇦 加拿大 多伦多 🔀
-  - '【速度 22M】🇧🇷 巴西 #2'
-  - '【速度 21M】🇹🇭 泰国 #5'
-  - 【速度 68M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 24M】🇧🇷 巴西 #51'
-  - '【速度 154M】🇺🇸 美国 #1185 🔀'
-  - '【速度 21M】🇧🇷 巴西 #46'
-  - '【速度 28M】🇸🇬 新加坡 #135 🔀'
-  - '【速度 20M】🇧🇷 巴西 #44'
-  - '【速度 26M】🇺🇸 美国 #1179 🔀'
-  - '【速度 19M】🇧🇷 巴西 #50'
-  - 【速度 16M】🇧🇷 巴西
-  - '【速度 16M】🇧🇷 巴西 #53'
-  - '【速度 15M】🇧🇷 巴西 #45'
-  - '【速度 59M】🇸🇬 新加坡 #132 🔀'
-  - 【速度 39M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 13M】🇧🇷 巴西 #49'
+  - 【速度 34M】🇲🇽 墨西哥
+  - '【速度 49M】🇺🇸 美国 #1200 🔀'
+  - '【速度 21M】🇧🇷 巴西 #2'
+  - '【速度 20M】🇧🇷 巴西 #42'
+  - '【速度 20M】🇧🇷 巴西 #53'
+  - 【速度 24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  - 【速度 18M】🇧🇷 巴西
+  - '【速度 17M】🇹🇭 泰国 #66'
+  - '【速度 64M】🇯🇵 日本 #18 🔀'
+  - '【速度 120M】🇺🇸 美国 #1205 🔀'
+  - '【速度 23M】🇧🇷 巴西 #48'
+  - '【速度 24M】🇧🇷 巴西 #52'
+  - '【速度 22M】🇧🇷 巴西 #51'
+  - '【速度 21M】🇧🇷 巴西 #50'
+  - '【速度 16M】🇧🇷 巴西 #49'
+  - '【速度 13M】🇧🇷 巴西 #56'
+  - '【速度 12M】🇧🇷 巴西 #54'
+  - '【速度 8.8M】🇧🇷 巴西 #46'
 - name: 🎬 流媒体
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Streaming.png
   type: select
@@ -1154,47 +1346,55 @@ proxy-groups:
   - 🇸🇬 新加坡节点
   - 🇪🇺 欧洲节点
   - 🌍 其他节点
-  - '【速度 36M】🇩🇪 德国 #132'
-  - '【速度 71M】🇸🇬 新加坡 #121'
-  - '【速度 327M】🇭🇰 香港 香港 #11'
-  - '【速度 105M】🇭🇰 香港 香港 #12'
-  - 【速度 42M】🇬🇧 英国 伦敦
-  - '【速度 26M】🇩🇪 德国 #135'
-  - '【速度 38M】🇳🇱 荷兰 #77'
-  - '【速度 88M】🇯🇵 日本 #2'
-  - '【速度 85M】🇯🇵 日本 #16'
-  - '【速度 29M】🇲🇽 墨西哥 #5'
-  - '【速度 50M】🇺🇸 美国 #1180'
-  - '【速度 38M】🇪🇸 西班牙 #21'
-  - 【速度 25M】🇳🇬 尼日利亚
-  - 【速度 62M】🇨🇦 加拿大 多伦多 🔀
-  - '【速度 44M】🇩🇪 德国 #107'
-  - '【速度 22M】🇧🇷 巴西 #2'
-  - '【速度 21M】🇹🇭 泰国 #5'
-  - 【速度 68M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 24M】🇧🇷 巴西 #51'
-  - '【速度 154M】🇺🇸 美国 #1185 🔀'
-  - '【速度 21M】🇧🇷 巴西 #46'
-  - '【速度 39M】🇺🇸 美国 #462'
-  - '【速度 28M】🇸🇬 新加坡 #135 🔀'
-  - '【速度 20M】🇧🇷 巴西 #44'
-  - '【速度 26M】🇺🇸 美国 #1179 🔀'
-  - '【速度 19M】🇧🇷 巴西 #50'
-  - '【速度 19M】🇫🇷 法国 #53'
-  - 【速度 16M】🇧🇷 巴西
-  - '【速度 16M】🇧🇷 巴西 #53'
-  - '【速度 16M】🇪🇪 爱沙尼亚 #4'
-  - '【速度 15M】🇧🇷 巴西 #45'
-  - '【速度 59M】🇸🇬 新加坡 #132 🔀'
-  - '【速度 13M】🇩🇪 德国 #131'
-  - '【速度 116M】🇯🇵 日本 #92'
-  - '【速度 53M】🇩🇪 德国 法兰克福 #234'
-  - 【速度 39M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 12M】🇪🇪 爱沙尼亚 #2'
-  - '【速度 13M】🇧🇷 巴西 #49'
-  - '【速度 15M】🇩🇪 德国 #109'
-  - '【速度 9.4M】🇩🇪 德国 #130'
-  - 更新时间 2026-12-27 17:33
+  - '【速度 97M】🇯🇵 日本 #98'
+  - '【速度 41M】🇳🇱 荷兰 #65'
+  - '【速度 45M】🇩🇪 德国 #122'
+  - 【速度 68M】🇸🇬 新加坡 新加坡
+  - '【速度 82M】🇭🇰 香港 香港 #18'
+  - '【速度 309M】🇭🇰 香港 香港 #17'
+  - '【速度 37M】🇭🇰 香港 香港 #404'
+  - 【速度 41M】🇸🇪 瑞典 斯德哥尔摩
+  - 【速度 71M】🇭🇰 香港 香港
+  - '【速度 34M】🇭🇰 香港 香港 #278'
+  - '【速度 38M】🇪🇪 爱沙尼亚 #3'
+  - '【速度 42M】🇭🇰 香港 香港 #326'
+  - '【速度 66M】🇯🇵 日本 #17'
+  - '【速度 30M】🇺🇸 美国 #1202'
+  - '【速度 49M】🇺🇸 美国 #67'
+  - 【速度 34M】🇲🇽 墨西哥
+  - '【速度 49M】🇺🇸 美国 #1200 🔀'
+  - '【速度 21M】🇧🇷 巴西 #2'
+  - '【速度 20M】🇧🇷 巴西 #42'
+  - '【速度 66M】🇯🇵 日本 #31'
+  - '【速度 20M】🇧🇷 巴西 #53'
+  - '【速度 20M】🇩🇪 德国 #120'
+  - '【速度 36M】🇭🇰 香港 香港 #332'
+  - '【速度 31M】🇭🇰 香港 香港 #463'
+  - '【速度 39M】🇭🇰 香港 香港 #491'
+  - 【速度 24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  - 【速度 33M】🇭🇰 香港 香港
+  - '【速度 25M】🇩🇪 德国 #118'
+  - 【速度 18M】🇧🇷 巴西
+  - '【速度 20M】🇩🇪 德国 #147'
+  - '【速度 17M】🇹🇭 泰国 #66'
+  - '【速度 42M】🇩🇪 德国 #146'
+  - '【速度 64M】🇯🇵 日本 #18 🔀'
+  - '【速度 120M】🇺🇸 美国 #1205 🔀'
+  - '【速度 23M】🇧🇷 巴西 #48'
+  - '【速度 24M】🇧🇷 巴西 #52'
+  - 【速度 22M】🇬🇧 英国
+  - '【速度 22M】🇧🇷 巴西 #51'
+  - '【速度 21M】🇧🇷 巴西 #50'
+  - '【速度 12M】🇺🇸 美国 #1210'
+  - '【速度 16M】🇧🇷 巴西 #49'
+  - 【速度 28M】🇬🇧 英国 伦敦
+  - '【速度 13M】🇧🇷 巴西 #56'
+  - '【速度 12M】🇧🇷 巴西 #54'
+  - '【速度 130M】🇯🇵 日本 #101'
+  - '【速度 11M】🇺🇸 美国 #1219'
+  - '【速度 8.8M】🇧🇷 巴西 #46'
+  - '【速度 7.1M】🇺🇸 美国 #1198'
+  - 更新时间 2026-12-28 10:23
 - name: 🤖 AI服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
   type: select
@@ -1206,47 +1406,55 @@ proxy-groups:
   - 🇸🇬 新加坡节点
   - 🇪🇺 欧洲节点
   - 🌍 其他节点
-  - '【速度 36M】🇩🇪 德国 #132'
-  - '【速度 71M】🇸🇬 新加坡 #121'
-  - '【速度 327M】🇭🇰 香港 香港 #11'
-  - '【速度 105M】🇭🇰 香港 香港 #12'
-  - 【速度 42M】🇬🇧 英国 伦敦
-  - '【速度 26M】🇩🇪 德国 #135'
-  - '【速度 38M】🇳🇱 荷兰 #77'
-  - '【速度 88M】🇯🇵 日本 #2'
-  - '【速度 85M】🇯🇵 日本 #16'
-  - '【速度 29M】🇲🇽 墨西哥 #5'
-  - '【速度 50M】🇺🇸 美国 #1180'
-  - '【速度 38M】🇪🇸 西班牙 #21'
-  - 【速度 25M】🇳🇬 尼日利亚
-  - 【速度 62M】🇨🇦 加拿大 多伦多 🔀
-  - '【速度 44M】🇩🇪 德国 #107'
-  - '【速度 22M】🇧🇷 巴西 #2'
-  - '【速度 21M】🇹🇭 泰国 #5'
-  - 【速度 68M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 24M】🇧🇷 巴西 #51'
-  - '【速度 154M】🇺🇸 美国 #1185 🔀'
-  - '【速度 21M】🇧🇷 巴西 #46'
-  - '【速度 39M】🇺🇸 美国 #462'
-  - '【速度 28M】🇸🇬 新加坡 #135 🔀'
-  - '【速度 20M】🇧🇷 巴西 #44'
-  - '【速度 26M】🇺🇸 美国 #1179 🔀'
-  - '【速度 19M】🇧🇷 巴西 #50'
-  - '【速度 19M】🇫🇷 法国 #53'
-  - 【速度 16M】🇧🇷 巴西
-  - '【速度 16M】🇧🇷 巴西 #53'
-  - '【速度 16M】🇪🇪 爱沙尼亚 #4'
-  - '【速度 15M】🇧🇷 巴西 #45'
-  - '【速度 59M】🇸🇬 新加坡 #132 🔀'
-  - '【速度 13M】🇩🇪 德国 #131'
-  - '【速度 116M】🇯🇵 日本 #92'
-  - '【速度 53M】🇩🇪 德国 法兰克福 #234'
-  - 【速度 39M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 12M】🇪🇪 爱沙尼亚 #2'
-  - '【速度 13M】🇧🇷 巴西 #49'
-  - '【速度 15M】🇩🇪 德国 #109'
-  - '【速度 9.4M】🇩🇪 德国 #130'
-  - 更新时间 2026-12-27 17:33
+  - '【速度 97M】🇯🇵 日本 #98'
+  - '【速度 41M】🇳🇱 荷兰 #65'
+  - '【速度 45M】🇩🇪 德国 #122'
+  - 【速度 68M】🇸🇬 新加坡 新加坡
+  - '【速度 82M】🇭🇰 香港 香港 #18'
+  - '【速度 309M】🇭🇰 香港 香港 #17'
+  - '【速度 37M】🇭🇰 香港 香港 #404'
+  - 【速度 41M】🇸🇪 瑞典 斯德哥尔摩
+  - 【速度 71M】🇭🇰 香港 香港
+  - '【速度 34M】🇭🇰 香港 香港 #278'
+  - '【速度 38M】🇪🇪 爱沙尼亚 #3'
+  - '【速度 42M】🇭🇰 香港 香港 #326'
+  - '【速度 66M】🇯🇵 日本 #17'
+  - '【速度 30M】🇺🇸 美国 #1202'
+  - '【速度 49M】🇺🇸 美国 #67'
+  - 【速度 34M】🇲🇽 墨西哥
+  - '【速度 49M】🇺🇸 美国 #1200 🔀'
+  - '【速度 21M】🇧🇷 巴西 #2'
+  - '【速度 20M】🇧🇷 巴西 #42'
+  - '【速度 66M】🇯🇵 日本 #31'
+  - '【速度 20M】🇧🇷 巴西 #53'
+  - '【速度 20M】🇩🇪 德国 #120'
+  - '【速度 36M】🇭🇰 香港 香港 #332'
+  - '【速度 31M】🇭🇰 香港 香港 #463'
+  - '【速度 39M】🇭🇰 香港 香港 #491'
+  - 【速度 24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  - 【速度 33M】🇭🇰 香港 香港
+  - '【速度 25M】🇩🇪 德国 #118'
+  - 【速度 18M】🇧🇷 巴西
+  - '【速度 20M】🇩🇪 德国 #147'
+  - '【速度 17M】🇹🇭 泰国 #66'
+  - '【速度 42M】🇩🇪 德国 #146'
+  - '【速度 64M】🇯🇵 日本 #18 🔀'
+  - '【速度 120M】🇺🇸 美国 #1205 🔀'
+  - '【速度 23M】🇧🇷 巴西 #48'
+  - '【速度 24M】🇧🇷 巴西 #52'
+  - 【速度 22M】🇬🇧 英国
+  - '【速度 22M】🇧🇷 巴西 #51'
+  - '【速度 21M】🇧🇷 巴西 #50'
+  - '【速度 12M】🇺🇸 美国 #1210'
+  - '【速度 16M】🇧🇷 巴西 #49'
+  - 【速度 28M】🇬🇧 英国 伦敦
+  - '【速度 13M】🇧🇷 巴西 #56'
+  - '【速度 12M】🇧🇷 巴西 #54'
+  - '【速度 130M】🇯🇵 日本 #101'
+  - '【速度 11M】🇺🇸 美国 #1219'
+  - '【速度 8.8M】🇧🇷 巴西 #46'
+  - '【速度 7.1M】🇺🇸 美国 #1198'
+  - 更新时间 2026-12-28 10:23
 - name: 🇬 谷歌服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
   type: select
@@ -1258,47 +1466,55 @@ proxy-groups:
   - 🇸🇬 新加坡节点
   - 🇪🇺 欧洲节点
   - 🌍 其他节点
-  - '【速度 36M】🇩🇪 德国 #132'
-  - '【速度 71M】🇸🇬 新加坡 #121'
-  - '【速度 327M】🇭🇰 香港 香港 #11'
-  - '【速度 105M】🇭🇰 香港 香港 #12'
-  - 【速度 42M】🇬🇧 英国 伦敦
-  - '【速度 26M】🇩🇪 德国 #135'
-  - '【速度 38M】🇳🇱 荷兰 #77'
-  - '【速度 88M】🇯🇵 日本 #2'
-  - '【速度 85M】🇯🇵 日本 #16'
-  - '【速度 29M】🇲🇽 墨西哥 #5'
-  - '【速度 50M】🇺🇸 美国 #1180'
-  - '【速度 38M】🇪🇸 西班牙 #21'
-  - 【速度 25M】🇳🇬 尼日利亚
-  - 【速度 62M】🇨🇦 加拿大 多伦多 🔀
-  - '【速度 44M】🇩🇪 德国 #107'
-  - '【速度 22M】🇧🇷 巴西 #2'
-  - '【速度 21M】🇹🇭 泰国 #5'
-  - 【速度 68M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 24M】🇧🇷 巴西 #51'
-  - '【速度 154M】🇺🇸 美国 #1185 🔀'
-  - '【速度 21M】🇧🇷 巴西 #46'
-  - '【速度 39M】🇺🇸 美国 #462'
-  - '【速度 28M】🇸🇬 新加坡 #135 🔀'
-  - '【速度 20M】🇧🇷 巴西 #44'
-  - '【速度 26M】🇺🇸 美国 #1179 🔀'
-  - '【速度 19M】🇧🇷 巴西 #50'
-  - '【速度 19M】🇫🇷 法国 #53'
-  - 【速度 16M】🇧🇷 巴西
-  - '【速度 16M】🇧🇷 巴西 #53'
-  - '【速度 16M】🇪🇪 爱沙尼亚 #4'
-  - '【速度 15M】🇧🇷 巴西 #45'
-  - '【速度 59M】🇸🇬 新加坡 #132 🔀'
-  - '【速度 13M】🇩🇪 德国 #131'
-  - '【速度 116M】🇯🇵 日本 #92'
-  - '【速度 53M】🇩🇪 德国 法兰克福 #234'
-  - 【速度 39M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 12M】🇪🇪 爱沙尼亚 #2'
-  - '【速度 13M】🇧🇷 巴西 #49'
-  - '【速度 15M】🇩🇪 德国 #109'
-  - '【速度 9.4M】🇩🇪 德国 #130'
-  - 更新时间 2026-12-27 17:33
+  - '【速度 97M】🇯🇵 日本 #98'
+  - '【速度 41M】🇳🇱 荷兰 #65'
+  - '【速度 45M】🇩🇪 德国 #122'
+  - 【速度 68M】🇸🇬 新加坡 新加坡
+  - '【速度 82M】🇭🇰 香港 香港 #18'
+  - '【速度 309M】🇭🇰 香港 香港 #17'
+  - '【速度 37M】🇭🇰 香港 香港 #404'
+  - 【速度 41M】🇸🇪 瑞典 斯德哥尔摩
+  - 【速度 71M】🇭🇰 香港 香港
+  - '【速度 34M】🇭🇰 香港 香港 #278'
+  - '【速度 38M】🇪🇪 爱沙尼亚 #3'
+  - '【速度 42M】🇭🇰 香港 香港 #326'
+  - '【速度 66M】🇯🇵 日本 #17'
+  - '【速度 30M】🇺🇸 美国 #1202'
+  - '【速度 49M】🇺🇸 美国 #67'
+  - 【速度 34M】🇲🇽 墨西哥
+  - '【速度 49M】🇺🇸 美国 #1200 🔀'
+  - '【速度 21M】🇧🇷 巴西 #2'
+  - '【速度 20M】🇧🇷 巴西 #42'
+  - '【速度 66M】🇯🇵 日本 #31'
+  - '【速度 20M】🇧🇷 巴西 #53'
+  - '【速度 20M】🇩🇪 德国 #120'
+  - '【速度 36M】🇭🇰 香港 香港 #332'
+  - '【速度 31M】🇭🇰 香港 香港 #463'
+  - '【速度 39M】🇭🇰 香港 香港 #491'
+  - 【速度 24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  - 【速度 33M】🇭🇰 香港 香港
+  - '【速度 25M】🇩🇪 德国 #118'
+  - 【速度 18M】🇧🇷 巴西
+  - '【速度 20M】🇩🇪 德国 #147'
+  - '【速度 17M】🇹🇭 泰国 #66'
+  - '【速度 42M】🇩🇪 德国 #146'
+  - '【速度 64M】🇯🇵 日本 #18 🔀'
+  - '【速度 120M】🇺🇸 美国 #1205 🔀'
+  - '【速度 23M】🇧🇷 巴西 #48'
+  - '【速度 24M】🇧🇷 巴西 #52'
+  - 【速度 22M】🇬🇧 英国
+  - '【速度 22M】🇧🇷 巴西 #51'
+  - '【速度 21M】🇧🇷 巴西 #50'
+  - '【速度 12M】🇺🇸 美国 #1210'
+  - '【速度 16M】🇧🇷 巴西 #49'
+  - 【速度 28M】🇬🇧 英国 伦敦
+  - '【速度 13M】🇧🇷 巴西 #56'
+  - '【速度 12M】🇧🇷 巴西 #54'
+  - '【速度 130M】🇯🇵 日本 #101'
+  - '【速度 11M】🇺🇸 美国 #1219'
+  - '【速度 8.8M】🇧🇷 巴西 #46'
+  - '【速度 7.1M】🇺🇸 美国 #1198'
+  - 更新时间 2026-12-28 10:23
 - name: 🍎 苹果服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
   type: select
@@ -1311,47 +1527,55 @@ proxy-groups:
   - 🇸🇬 新加坡节点
   - 🇪🇺 欧洲节点
   - 🌍 其他节点
-  - '【速度 36M】🇩🇪 德国 #132'
-  - '【速度 71M】🇸🇬 新加坡 #121'
-  - '【速度 327M】🇭🇰 香港 香港 #11'
-  - '【速度 105M】🇭🇰 香港 香港 #12'
-  - 【速度 42M】🇬🇧 英国 伦敦
-  - '【速度 26M】🇩🇪 德国 #135'
-  - '【速度 38M】🇳🇱 荷兰 #77'
-  - '【速度 88M】🇯🇵 日本 #2'
-  - '【速度 85M】🇯🇵 日本 #16'
-  - '【速度 29M】🇲🇽 墨西哥 #5'
-  - '【速度 50M】🇺🇸 美国 #1180'
-  - '【速度 38M】🇪🇸 西班牙 #21'
-  - 【速度 25M】🇳🇬 尼日利亚
-  - 【速度 62M】🇨🇦 加拿大 多伦多 🔀
-  - '【速度 44M】🇩🇪 德国 #107'
-  - '【速度 22M】🇧🇷 巴西 #2'
-  - '【速度 21M】🇹🇭 泰国 #5'
-  - 【速度 68M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 24M】🇧🇷 巴西 #51'
-  - '【速度 154M】🇺🇸 美国 #1185 🔀'
-  - '【速度 21M】🇧🇷 巴西 #46'
-  - '【速度 39M】🇺🇸 美国 #462'
-  - '【速度 28M】🇸🇬 新加坡 #135 🔀'
-  - '【速度 20M】🇧🇷 巴西 #44'
-  - '【速度 26M】🇺🇸 美国 #1179 🔀'
-  - '【速度 19M】🇧🇷 巴西 #50'
-  - '【速度 19M】🇫🇷 法国 #53'
-  - 【速度 16M】🇧🇷 巴西
-  - '【速度 16M】🇧🇷 巴西 #53'
-  - '【速度 16M】🇪🇪 爱沙尼亚 #4'
-  - '【速度 15M】🇧🇷 巴西 #45'
-  - '【速度 59M】🇸🇬 新加坡 #132 🔀'
-  - '【速度 13M】🇩🇪 德国 #131'
-  - '【速度 116M】🇯🇵 日本 #92'
-  - '【速度 53M】🇩🇪 德国 法兰克福 #234'
-  - 【速度 39M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 12M】🇪🇪 爱沙尼亚 #2'
-  - '【速度 13M】🇧🇷 巴西 #49'
-  - '【速度 15M】🇩🇪 德国 #109'
-  - '【速度 9.4M】🇩🇪 德国 #130'
-  - 更新时间 2026-12-27 17:33
+  - '【速度 97M】🇯🇵 日本 #98'
+  - '【速度 41M】🇳🇱 荷兰 #65'
+  - '【速度 45M】🇩🇪 德国 #122'
+  - 【速度 68M】🇸🇬 新加坡 新加坡
+  - '【速度 82M】🇭🇰 香港 香港 #18'
+  - '【速度 309M】🇭🇰 香港 香港 #17'
+  - '【速度 37M】🇭🇰 香港 香港 #404'
+  - 【速度 41M】🇸🇪 瑞典 斯德哥尔摩
+  - 【速度 71M】🇭🇰 香港 香港
+  - '【速度 34M】🇭🇰 香港 香港 #278'
+  - '【速度 38M】🇪🇪 爱沙尼亚 #3'
+  - '【速度 42M】🇭🇰 香港 香港 #326'
+  - '【速度 66M】🇯🇵 日本 #17'
+  - '【速度 30M】🇺🇸 美国 #1202'
+  - '【速度 49M】🇺🇸 美国 #67'
+  - 【速度 34M】🇲🇽 墨西哥
+  - '【速度 49M】🇺🇸 美国 #1200 🔀'
+  - '【速度 21M】🇧🇷 巴西 #2'
+  - '【速度 20M】🇧🇷 巴西 #42'
+  - '【速度 66M】🇯🇵 日本 #31'
+  - '【速度 20M】🇧🇷 巴西 #53'
+  - '【速度 20M】🇩🇪 德国 #120'
+  - '【速度 36M】🇭🇰 香港 香港 #332'
+  - '【速度 31M】🇭🇰 香港 香港 #463'
+  - '【速度 39M】🇭🇰 香港 香港 #491'
+  - 【速度 24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  - 【速度 33M】🇭🇰 香港 香港
+  - '【速度 25M】🇩🇪 德国 #118'
+  - 【速度 18M】🇧🇷 巴西
+  - '【速度 20M】🇩🇪 德国 #147'
+  - '【速度 17M】🇹🇭 泰国 #66'
+  - '【速度 42M】🇩🇪 德国 #146'
+  - '【速度 64M】🇯🇵 日本 #18 🔀'
+  - '【速度 120M】🇺🇸 美国 #1205 🔀'
+  - '【速度 23M】🇧🇷 巴西 #48'
+  - '【速度 24M】🇧🇷 巴西 #52'
+  - 【速度 22M】🇬🇧 英国
+  - '【速度 22M】🇧🇷 巴西 #51'
+  - '【速度 21M】🇧🇷 巴西 #50'
+  - '【速度 12M】🇺🇸 美国 #1210'
+  - '【速度 16M】🇧🇷 巴西 #49'
+  - 【速度 28M】🇬🇧 英国 伦敦
+  - '【速度 13M】🇧🇷 巴西 #56'
+  - '【速度 12M】🇧🇷 巴西 #54'
+  - '【速度 130M】🇯🇵 日本 #101'
+  - '【速度 11M】🇺🇸 美国 #1219'
+  - '【速度 8.8M】🇧🇷 巴西 #46'
+  - '【速度 7.1M】🇺🇸 美国 #1198'
+  - 更新时间 2026-12-28 10:23
 - name: Ⓜ️ 微软服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
   type: select
@@ -1364,47 +1588,55 @@ proxy-groups:
   - 🇸🇬 新加坡节点
   - 🇪🇺 欧洲节点
   - 🌍 其他节点
-  - '【速度 36M】🇩🇪 德国 #132'
-  - '【速度 71M】🇸🇬 新加坡 #121'
-  - '【速度 327M】🇭🇰 香港 香港 #11'
-  - '【速度 105M】🇭🇰 香港 香港 #12'
-  - 【速度 42M】🇬🇧 英国 伦敦
-  - '【速度 26M】🇩🇪 德国 #135'
-  - '【速度 38M】🇳🇱 荷兰 #77'
-  - '【速度 88M】🇯🇵 日本 #2'
-  - '【速度 85M】🇯🇵 日本 #16'
-  - '【速度 29M】🇲🇽 墨西哥 #5'
-  - '【速度 50M】🇺🇸 美国 #1180'
-  - '【速度 38M】🇪🇸 西班牙 #21'
-  - 【速度 25M】🇳🇬 尼日利亚
-  - 【速度 62M】🇨🇦 加拿大 多伦多 🔀
-  - '【速度 44M】🇩🇪 德国 #107'
-  - '【速度 22M】🇧🇷 巴西 #2'
-  - '【速度 21M】🇹🇭 泰国 #5'
-  - 【速度 68M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 24M】🇧🇷 巴西 #51'
-  - '【速度 154M】🇺🇸 美国 #1185 🔀'
-  - '【速度 21M】🇧🇷 巴西 #46'
-  - '【速度 39M】🇺🇸 美国 #462'
-  - '【速度 28M】🇸🇬 新加坡 #135 🔀'
-  - '【速度 20M】🇧🇷 巴西 #44'
-  - '【速度 26M】🇺🇸 美国 #1179 🔀'
-  - '【速度 19M】🇧🇷 巴西 #50'
-  - '【速度 19M】🇫🇷 法国 #53'
-  - 【速度 16M】🇧🇷 巴西
-  - '【速度 16M】🇧🇷 巴西 #53'
-  - '【速度 16M】🇪🇪 爱沙尼亚 #4'
-  - '【速度 15M】🇧🇷 巴西 #45'
-  - '【速度 59M】🇸🇬 新加坡 #132 🔀'
-  - '【速度 13M】🇩🇪 德国 #131'
-  - '【速度 116M】🇯🇵 日本 #92'
-  - '【速度 53M】🇩🇪 德国 法兰克福 #234'
-  - 【速度 39M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 12M】🇪🇪 爱沙尼亚 #2'
-  - '【速度 13M】🇧🇷 巴西 #49'
-  - '【速度 15M】🇩🇪 德国 #109'
-  - '【速度 9.4M】🇩🇪 德国 #130'
-  - 更新时间 2026-12-27 17:33
+  - '【速度 97M】🇯🇵 日本 #98'
+  - '【速度 41M】🇳🇱 荷兰 #65'
+  - '【速度 45M】🇩🇪 德国 #122'
+  - 【速度 68M】🇸🇬 新加坡 新加坡
+  - '【速度 82M】🇭🇰 香港 香港 #18'
+  - '【速度 309M】🇭🇰 香港 香港 #17'
+  - '【速度 37M】🇭🇰 香港 香港 #404'
+  - 【速度 41M】🇸🇪 瑞典 斯德哥尔摩
+  - 【速度 71M】🇭🇰 香港 香港
+  - '【速度 34M】🇭🇰 香港 香港 #278'
+  - '【速度 38M】🇪🇪 爱沙尼亚 #3'
+  - '【速度 42M】🇭🇰 香港 香港 #326'
+  - '【速度 66M】🇯🇵 日本 #17'
+  - '【速度 30M】🇺🇸 美国 #1202'
+  - '【速度 49M】🇺🇸 美国 #67'
+  - 【速度 34M】🇲🇽 墨西哥
+  - '【速度 49M】🇺🇸 美国 #1200 🔀'
+  - '【速度 21M】🇧🇷 巴西 #2'
+  - '【速度 20M】🇧🇷 巴西 #42'
+  - '【速度 66M】🇯🇵 日本 #31'
+  - '【速度 20M】🇧🇷 巴西 #53'
+  - '【速度 20M】🇩🇪 德国 #120'
+  - '【速度 36M】🇭🇰 香港 香港 #332'
+  - '【速度 31M】🇭🇰 香港 香港 #463'
+  - '【速度 39M】🇭🇰 香港 香港 #491'
+  - 【速度 24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  - 【速度 33M】🇭🇰 香港 香港
+  - '【速度 25M】🇩🇪 德国 #118'
+  - 【速度 18M】🇧🇷 巴西
+  - '【速度 20M】🇩🇪 德国 #147'
+  - '【速度 17M】🇹🇭 泰国 #66'
+  - '【速度 42M】🇩🇪 德国 #146'
+  - '【速度 64M】🇯🇵 日本 #18 🔀'
+  - '【速度 120M】🇺🇸 美国 #1205 🔀'
+  - '【速度 23M】🇧🇷 巴西 #48'
+  - '【速度 24M】🇧🇷 巴西 #52'
+  - 【速度 22M】🇬🇧 英国
+  - '【速度 22M】🇧🇷 巴西 #51'
+  - '【速度 21M】🇧🇷 巴西 #50'
+  - '【速度 12M】🇺🇸 美国 #1210'
+  - '【速度 16M】🇧🇷 巴西 #49'
+  - 【速度 28M】🇬🇧 英国 伦敦
+  - '【速度 13M】🇧🇷 巴西 #56'
+  - '【速度 12M】🇧🇷 巴西 #54'
+  - '【速度 130M】🇯🇵 日本 #101'
+  - '【速度 11M】🇺🇸 美国 #1219'
+  - '【速度 8.8M】🇧🇷 巴西 #46'
+  - '【速度 7.1M】🇺🇸 美国 #1198'
+  - 更新时间 2026-12-28 10:23
 - name: 💬 社交通讯
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
   type: select
@@ -1417,47 +1649,55 @@ proxy-groups:
   - 🇪🇺 欧洲节点
   - 🌍 其他节点
   - 🎯 全球直连
-  - '【速度 36M】🇩🇪 德国 #132'
-  - '【速度 71M】🇸🇬 新加坡 #121'
-  - '【速度 327M】🇭🇰 香港 香港 #11'
-  - '【速度 105M】🇭🇰 香港 香港 #12'
-  - 【速度 42M】🇬🇧 英国 伦敦
-  - '【速度 26M】🇩🇪 德国 #135'
-  - '【速度 38M】🇳🇱 荷兰 #77'
-  - '【速度 88M】🇯🇵 日本 #2'
-  - '【速度 85M】🇯🇵 日本 #16'
-  - '【速度 29M】🇲🇽 墨西哥 #5'
-  - '【速度 50M】🇺🇸 美国 #1180'
-  - '【速度 38M】🇪🇸 西班牙 #21'
-  - 【速度 25M】🇳🇬 尼日利亚
-  - 【速度 62M】🇨🇦 加拿大 多伦多 🔀
-  - '【速度 44M】🇩🇪 德国 #107'
-  - '【速度 22M】🇧🇷 巴西 #2'
-  - '【速度 21M】🇹🇭 泰国 #5'
-  - 【速度 68M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 24M】🇧🇷 巴西 #51'
-  - '【速度 154M】🇺🇸 美国 #1185 🔀'
-  - '【速度 21M】🇧🇷 巴西 #46'
-  - '【速度 39M】🇺🇸 美国 #462'
-  - '【速度 28M】🇸🇬 新加坡 #135 🔀'
-  - '【速度 20M】🇧🇷 巴西 #44'
-  - '【速度 26M】🇺🇸 美国 #1179 🔀'
-  - '【速度 19M】🇧🇷 巴西 #50'
-  - '【速度 19M】🇫🇷 法国 #53'
-  - 【速度 16M】🇧🇷 巴西
-  - '【速度 16M】🇧🇷 巴西 #53'
-  - '【速度 16M】🇪🇪 爱沙尼亚 #4'
-  - '【速度 15M】🇧🇷 巴西 #45'
-  - '【速度 59M】🇸🇬 新加坡 #132 🔀'
-  - '【速度 13M】🇩🇪 德国 #131'
-  - '【速度 116M】🇯🇵 日本 #92'
-  - '【速度 53M】🇩🇪 德国 法兰克福 #234'
-  - 【速度 39M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 12M】🇪🇪 爱沙尼亚 #2'
-  - '【速度 13M】🇧🇷 巴西 #49'
-  - '【速度 15M】🇩🇪 德国 #109'
-  - '【速度 9.4M】🇩🇪 德国 #130'
-  - 更新时间 2026-12-27 17:33
+  - '【速度 97M】🇯🇵 日本 #98'
+  - '【速度 41M】🇳🇱 荷兰 #65'
+  - '【速度 45M】🇩🇪 德国 #122'
+  - 【速度 68M】🇸🇬 新加坡 新加坡
+  - '【速度 82M】🇭🇰 香港 香港 #18'
+  - '【速度 309M】🇭🇰 香港 香港 #17'
+  - '【速度 37M】🇭🇰 香港 香港 #404'
+  - 【速度 41M】🇸🇪 瑞典 斯德哥尔摩
+  - 【速度 71M】🇭🇰 香港 香港
+  - '【速度 34M】🇭🇰 香港 香港 #278'
+  - '【速度 38M】🇪🇪 爱沙尼亚 #3'
+  - '【速度 42M】🇭🇰 香港 香港 #326'
+  - '【速度 66M】🇯🇵 日本 #17'
+  - '【速度 30M】🇺🇸 美国 #1202'
+  - '【速度 49M】🇺🇸 美国 #67'
+  - 【速度 34M】🇲🇽 墨西哥
+  - '【速度 49M】🇺🇸 美国 #1200 🔀'
+  - '【速度 21M】🇧🇷 巴西 #2'
+  - '【速度 20M】🇧🇷 巴西 #42'
+  - '【速度 66M】🇯🇵 日本 #31'
+  - '【速度 20M】🇧🇷 巴西 #53'
+  - '【速度 20M】🇩🇪 德国 #120'
+  - '【速度 36M】🇭🇰 香港 香港 #332'
+  - '【速度 31M】🇭🇰 香港 香港 #463'
+  - '【速度 39M】🇭🇰 香港 香港 #491'
+  - 【速度 24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  - 【速度 33M】🇭🇰 香港 香港
+  - '【速度 25M】🇩🇪 德国 #118'
+  - 【速度 18M】🇧🇷 巴西
+  - '【速度 20M】🇩🇪 德国 #147'
+  - '【速度 17M】🇹🇭 泰国 #66'
+  - '【速度 42M】🇩🇪 德国 #146'
+  - '【速度 64M】🇯🇵 日本 #18 🔀'
+  - '【速度 120M】🇺🇸 美国 #1205 🔀'
+  - '【速度 23M】🇧🇷 巴西 #48'
+  - '【速度 24M】🇧🇷 巴西 #52'
+  - 【速度 22M】🇬🇧 英国
+  - '【速度 22M】🇧🇷 巴西 #51'
+  - '【速度 21M】🇧🇷 巴西 #50'
+  - '【速度 12M】🇺🇸 美国 #1210'
+  - '【速度 16M】🇧🇷 巴西 #49'
+  - 【速度 28M】🇬🇧 英国 伦敦
+  - '【速度 13M】🇧🇷 巴西 #56'
+  - '【速度 12M】🇧🇷 巴西 #54'
+  - '【速度 130M】🇯🇵 日本 #101'
+  - '【速度 11M】🇺🇸 美国 #1219'
+  - '【速度 8.8M】🇧🇷 巴西 #46'
+  - '【速度 7.1M】🇺🇸 美国 #1198'
+  - 更新时间 2026-12-28 10:23
 - name: 🎮 游戏平台
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
   type: select
@@ -1470,47 +1710,55 @@ proxy-groups:
   - 🇸🇬 新加坡节点
   - 🇪🇺 欧洲节点
   - 🌍 其他节点
-  - '【速度 36M】🇩🇪 德国 #132'
-  - '【速度 71M】🇸🇬 新加坡 #121'
-  - '【速度 327M】🇭🇰 香港 香港 #11'
-  - '【速度 105M】🇭🇰 香港 香港 #12'
-  - 【速度 42M】🇬🇧 英国 伦敦
-  - '【速度 26M】🇩🇪 德国 #135'
-  - '【速度 38M】🇳🇱 荷兰 #77'
-  - '【速度 88M】🇯🇵 日本 #2'
-  - '【速度 85M】🇯🇵 日本 #16'
-  - '【速度 29M】🇲🇽 墨西哥 #5'
-  - '【速度 50M】🇺🇸 美国 #1180'
-  - '【速度 38M】🇪🇸 西班牙 #21'
-  - 【速度 25M】🇳🇬 尼日利亚
-  - 【速度 62M】🇨🇦 加拿大 多伦多 🔀
-  - '【速度 44M】🇩🇪 德国 #107'
-  - '【速度 22M】🇧🇷 巴西 #2'
-  - '【速度 21M】🇹🇭 泰国 #5'
-  - 【速度 68M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 24M】🇧🇷 巴西 #51'
-  - '【速度 154M】🇺🇸 美国 #1185 🔀'
-  - '【速度 21M】🇧🇷 巴西 #46'
-  - '【速度 39M】🇺🇸 美国 #462'
-  - '【速度 28M】🇸🇬 新加坡 #135 🔀'
-  - '【速度 20M】🇧🇷 巴西 #44'
-  - '【速度 26M】🇺🇸 美国 #1179 🔀'
-  - '【速度 19M】🇧🇷 巴西 #50'
-  - '【速度 19M】🇫🇷 法国 #53'
-  - 【速度 16M】🇧🇷 巴西
-  - '【速度 16M】🇧🇷 巴西 #53'
-  - '【速度 16M】🇪🇪 爱沙尼亚 #4'
-  - '【速度 15M】🇧🇷 巴西 #45'
-  - '【速度 59M】🇸🇬 新加坡 #132 🔀'
-  - '【速度 13M】🇩🇪 德国 #131'
-  - '【速度 116M】🇯🇵 日本 #92'
-  - '【速度 53M】🇩🇪 德国 法兰克福 #234'
-  - 【速度 39M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 12M】🇪🇪 爱沙尼亚 #2'
-  - '【速度 13M】🇧🇷 巴西 #49'
-  - '【速度 15M】🇩🇪 德国 #109'
-  - '【速度 9.4M】🇩🇪 德国 #130'
-  - 更新时间 2026-12-27 17:33
+  - '【速度 97M】🇯🇵 日本 #98'
+  - '【速度 41M】🇳🇱 荷兰 #65'
+  - '【速度 45M】🇩🇪 德国 #122'
+  - 【速度 68M】🇸🇬 新加坡 新加坡
+  - '【速度 82M】🇭🇰 香港 香港 #18'
+  - '【速度 309M】🇭🇰 香港 香港 #17'
+  - '【速度 37M】🇭🇰 香港 香港 #404'
+  - 【速度 41M】🇸🇪 瑞典 斯德哥尔摩
+  - 【速度 71M】🇭🇰 香港 香港
+  - '【速度 34M】🇭🇰 香港 香港 #278'
+  - '【速度 38M】🇪🇪 爱沙尼亚 #3'
+  - '【速度 42M】🇭🇰 香港 香港 #326'
+  - '【速度 66M】🇯🇵 日本 #17'
+  - '【速度 30M】🇺🇸 美国 #1202'
+  - '【速度 49M】🇺🇸 美国 #67'
+  - 【速度 34M】🇲🇽 墨西哥
+  - '【速度 49M】🇺🇸 美国 #1200 🔀'
+  - '【速度 21M】🇧🇷 巴西 #2'
+  - '【速度 20M】🇧🇷 巴西 #42'
+  - '【速度 66M】🇯🇵 日本 #31'
+  - '【速度 20M】🇧🇷 巴西 #53'
+  - '【速度 20M】🇩🇪 德国 #120'
+  - '【速度 36M】🇭🇰 香港 香港 #332'
+  - '【速度 31M】🇭🇰 香港 香港 #463'
+  - '【速度 39M】🇭🇰 香港 香港 #491'
+  - 【速度 24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  - 【速度 33M】🇭🇰 香港 香港
+  - '【速度 25M】🇩🇪 德国 #118'
+  - 【速度 18M】🇧🇷 巴西
+  - '【速度 20M】🇩🇪 德国 #147'
+  - '【速度 17M】🇹🇭 泰国 #66'
+  - '【速度 42M】🇩🇪 德国 #146'
+  - '【速度 64M】🇯🇵 日本 #18 🔀'
+  - '【速度 120M】🇺🇸 美国 #1205 🔀'
+  - '【速度 23M】🇧🇷 巴西 #48'
+  - '【速度 24M】🇧🇷 巴西 #52'
+  - 【速度 22M】🇬🇧 英国
+  - '【速度 22M】🇧🇷 巴西 #51'
+  - '【速度 21M】🇧🇷 巴西 #50'
+  - '【速度 12M】🇺🇸 美国 #1210'
+  - '【速度 16M】🇧🇷 巴西 #49'
+  - 【速度 28M】🇬🇧 英国 伦敦
+  - '【速度 13M】🇧🇷 巴西 #56'
+  - '【速度 12M】🇧🇷 巴西 #54'
+  - '【速度 130M】🇯🇵 日本 #101'
+  - '【速度 11M】🇺🇸 美国 #1219'
+  - '【速度 8.8M】🇧🇷 巴西 #46'
+  - '【速度 7.1M】🇺🇸 美国 #1198'
+  - 更新时间 2026-12-28 10:23
 - name: 🧩 其他服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
   type: select
@@ -1523,47 +1771,55 @@ proxy-groups:
   - 🇪🇺 欧洲节点
   - 🌍 其他节点
   - 🎯 全球直连
-  - '【速度 36M】🇩🇪 德国 #132'
-  - '【速度 71M】🇸🇬 新加坡 #121'
-  - '【速度 327M】🇭🇰 香港 香港 #11'
-  - '【速度 105M】🇭🇰 香港 香港 #12'
-  - 【速度 42M】🇬🇧 英国 伦敦
-  - '【速度 26M】🇩🇪 德国 #135'
-  - '【速度 38M】🇳🇱 荷兰 #77'
-  - '【速度 88M】🇯🇵 日本 #2'
-  - '【速度 85M】🇯🇵 日本 #16'
-  - '【速度 29M】🇲🇽 墨西哥 #5'
-  - '【速度 50M】🇺🇸 美国 #1180'
-  - '【速度 38M】🇪🇸 西班牙 #21'
-  - 【速度 25M】🇳🇬 尼日利亚
-  - 【速度 62M】🇨🇦 加拿大 多伦多 🔀
-  - '【速度 44M】🇩🇪 德国 #107'
-  - '【速度 22M】🇧🇷 巴西 #2'
-  - '【速度 21M】🇹🇭 泰国 #5'
-  - 【速度 68M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 24M】🇧🇷 巴西 #51'
-  - '【速度 154M】🇺🇸 美国 #1185 🔀'
-  - '【速度 21M】🇧🇷 巴西 #46'
-  - '【速度 39M】🇺🇸 美国 #462'
-  - '【速度 28M】🇸🇬 新加坡 #135 🔀'
-  - '【速度 20M】🇧🇷 巴西 #44'
-  - '【速度 26M】🇺🇸 美国 #1179 🔀'
-  - '【速度 19M】🇧🇷 巴西 #50'
-  - '【速度 19M】🇫🇷 法国 #53'
-  - 【速度 16M】🇧🇷 巴西
-  - '【速度 16M】🇧🇷 巴西 #53'
-  - '【速度 16M】🇪🇪 爱沙尼亚 #4'
-  - '【速度 15M】🇧🇷 巴西 #45'
-  - '【速度 59M】🇸🇬 新加坡 #132 🔀'
-  - '【速度 13M】🇩🇪 德国 #131'
-  - '【速度 116M】🇯🇵 日本 #92'
-  - '【速度 53M】🇩🇪 德国 法兰克福 #234'
-  - 【速度 39M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 12M】🇪🇪 爱沙尼亚 #2'
-  - '【速度 13M】🇧🇷 巴西 #49'
-  - '【速度 15M】🇩🇪 德国 #109'
-  - '【速度 9.4M】🇩🇪 德国 #130'
-  - 更新时间 2026-12-27 17:33
+  - '【速度 97M】🇯🇵 日本 #98'
+  - '【速度 41M】🇳🇱 荷兰 #65'
+  - '【速度 45M】🇩🇪 德国 #122'
+  - 【速度 68M】🇸🇬 新加坡 新加坡
+  - '【速度 82M】🇭🇰 香港 香港 #18'
+  - '【速度 309M】🇭🇰 香港 香港 #17'
+  - '【速度 37M】🇭🇰 香港 香港 #404'
+  - 【速度 41M】🇸🇪 瑞典 斯德哥尔摩
+  - 【速度 71M】🇭🇰 香港 香港
+  - '【速度 34M】🇭🇰 香港 香港 #278'
+  - '【速度 38M】🇪🇪 爱沙尼亚 #3'
+  - '【速度 42M】🇭🇰 香港 香港 #326'
+  - '【速度 66M】🇯🇵 日本 #17'
+  - '【速度 30M】🇺🇸 美国 #1202'
+  - '【速度 49M】🇺🇸 美国 #67'
+  - 【速度 34M】🇲🇽 墨西哥
+  - '【速度 49M】🇺🇸 美国 #1200 🔀'
+  - '【速度 21M】🇧🇷 巴西 #2'
+  - '【速度 20M】🇧🇷 巴西 #42'
+  - '【速度 66M】🇯🇵 日本 #31'
+  - '【速度 20M】🇧🇷 巴西 #53'
+  - '【速度 20M】🇩🇪 德国 #120'
+  - '【速度 36M】🇭🇰 香港 香港 #332'
+  - '【速度 31M】🇭🇰 香港 香港 #463'
+  - '【速度 39M】🇭🇰 香港 香港 #491'
+  - 【速度 24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  - 【速度 33M】🇭🇰 香港 香港
+  - '【速度 25M】🇩🇪 德国 #118'
+  - 【速度 18M】🇧🇷 巴西
+  - '【速度 20M】🇩🇪 德国 #147'
+  - '【速度 17M】🇹🇭 泰国 #66'
+  - '【速度 42M】🇩🇪 德国 #146'
+  - '【速度 64M】🇯🇵 日本 #18 🔀'
+  - '【速度 120M】🇺🇸 美国 #1205 🔀'
+  - '【速度 23M】🇧🇷 巴西 #48'
+  - '【速度 24M】🇧🇷 巴西 #52'
+  - 【速度 22M】🇬🇧 英国
+  - '【速度 22M】🇧🇷 巴西 #51'
+  - '【速度 21M】🇧🇷 巴西 #50'
+  - '【速度 12M】🇺🇸 美国 #1210'
+  - '【速度 16M】🇧🇷 巴西 #49'
+  - 【速度 28M】🇬🇧 英国 伦敦
+  - '【速度 13M】🇧🇷 巴西 #56'
+  - '【速度 12M】🇧🇷 巴西 #54'
+  - '【速度 130M】🇯🇵 日本 #101'
+  - '【速度 11M】🇺🇸 美国 #1219'
+  - '【速度 8.8M】🇧🇷 巴西 #46'
+  - '【速度 7.1M】🇺🇸 美国 #1198'
+  - 更新时间 2026-12-28 10:23
 - name: 🐟 漏网之鱼
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png
   type: select
@@ -1576,54 +1832,62 @@ proxy-groups:
   - 🇸🇬 新加坡节点
   - 🇪🇺 欧洲节点
   - 🌍 其他节点
-  - '【速度 36M】🇩🇪 德国 #132'
-  - '【速度 71M】🇸🇬 新加坡 #121'
-  - '【速度 327M】🇭🇰 香港 香港 #11'
-  - '【速度 105M】🇭🇰 香港 香港 #12'
-  - 【速度 42M】🇬🇧 英国 伦敦
-  - '【速度 26M】🇩🇪 德国 #135'
-  - '【速度 38M】🇳🇱 荷兰 #77'
-  - '【速度 88M】🇯🇵 日本 #2'
-  - '【速度 85M】🇯🇵 日本 #16'
-  - '【速度 29M】🇲🇽 墨西哥 #5'
-  - '【速度 50M】🇺🇸 美国 #1180'
-  - '【速度 38M】🇪🇸 西班牙 #21'
-  - 【速度 25M】🇳🇬 尼日利亚
-  - 【速度 62M】🇨🇦 加拿大 多伦多 🔀
-  - '【速度 44M】🇩🇪 德国 #107'
-  - '【速度 22M】🇧🇷 巴西 #2'
-  - '【速度 21M】🇹🇭 泰国 #5'
-  - 【速度 68M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 24M】🇧🇷 巴西 #51'
-  - '【速度 154M】🇺🇸 美国 #1185 🔀'
-  - '【速度 21M】🇧🇷 巴西 #46'
-  - '【速度 39M】🇺🇸 美国 #462'
-  - '【速度 28M】🇸🇬 新加坡 #135 🔀'
-  - '【速度 20M】🇧🇷 巴西 #44'
-  - '【速度 26M】🇺🇸 美国 #1179 🔀'
-  - '【速度 19M】🇧🇷 巴西 #50'
-  - '【速度 19M】🇫🇷 法国 #53'
-  - 【速度 16M】🇧🇷 巴西
-  - '【速度 16M】🇧🇷 巴西 #53'
-  - '【速度 16M】🇪🇪 爱沙尼亚 #4'
-  - '【速度 15M】🇧🇷 巴西 #45'
-  - '【速度 59M】🇸🇬 新加坡 #132 🔀'
-  - '【速度 13M】🇩🇪 德国 #131'
-  - '【速度 116M】🇯🇵 日本 #92'
-  - '【速度 53M】🇩🇪 德国 法兰克福 #234'
-  - 【速度 39M】🇺🇸 美国 纽瓦克 🔀
-  - '【速度 12M】🇪🇪 爱沙尼亚 #2'
-  - '【速度 13M】🇧🇷 巴西 #49'
-  - '【速度 15M】🇩🇪 德国 #109'
-  - '【速度 9.4M】🇩🇪 德国 #130'
-  - 更新时间 2026-12-27 17:33
+  - '【速度 97M】🇯🇵 日本 #98'
+  - '【速度 41M】🇳🇱 荷兰 #65'
+  - '【速度 45M】🇩🇪 德国 #122'
+  - 【速度 68M】🇸🇬 新加坡 新加坡
+  - '【速度 82M】🇭🇰 香港 香港 #18'
+  - '【速度 309M】🇭🇰 香港 香港 #17'
+  - '【速度 37M】🇭🇰 香港 香港 #404'
+  - 【速度 41M】🇸🇪 瑞典 斯德哥尔摩
+  - 【速度 71M】🇭🇰 香港 香港
+  - '【速度 34M】🇭🇰 香港 香港 #278'
+  - '【速度 38M】🇪🇪 爱沙尼亚 #3'
+  - '【速度 42M】🇭🇰 香港 香港 #326'
+  - '【速度 66M】🇯🇵 日本 #17'
+  - '【速度 30M】🇺🇸 美国 #1202'
+  - '【速度 49M】🇺🇸 美国 #67'
+  - 【速度 34M】🇲🇽 墨西哥
+  - '【速度 49M】🇺🇸 美国 #1200 🔀'
+  - '【速度 21M】🇧🇷 巴西 #2'
+  - '【速度 20M】🇧🇷 巴西 #42'
+  - '【速度 66M】🇯🇵 日本 #31'
+  - '【速度 20M】🇧🇷 巴西 #53'
+  - '【速度 20M】🇩🇪 德国 #120'
+  - '【速度 36M】🇭🇰 香港 香港 #332'
+  - '【速度 31M】🇭🇰 香港 香港 #463'
+  - '【速度 39M】🇭🇰 香港 香港 #491'
+  - 【速度 24M】🇰🇿 哈萨克斯坦 阿斯塔纳
+  - 【速度 33M】🇭🇰 香港 香港
+  - '【速度 25M】🇩🇪 德国 #118'
+  - 【速度 18M】🇧🇷 巴西
+  - '【速度 20M】🇩🇪 德国 #147'
+  - '【速度 17M】🇹🇭 泰国 #66'
+  - '【速度 42M】🇩🇪 德国 #146'
+  - '【速度 64M】🇯🇵 日本 #18 🔀'
+  - '【速度 120M】🇺🇸 美国 #1205 🔀'
+  - '【速度 23M】🇧🇷 巴西 #48'
+  - '【速度 24M】🇧🇷 巴西 #52'
+  - 【速度 22M】🇬🇧 英国
+  - '【速度 22M】🇧🇷 巴西 #51'
+  - '【速度 21M】🇧🇷 巴西 #50'
+  - '【速度 12M】🇺🇸 美国 #1210'
+  - '【速度 16M】🇧🇷 巴西 #49'
+  - 【速度 28M】🇬🇧 英国 伦敦
+  - '【速度 13M】🇧🇷 巴西 #56'
+  - '【速度 12M】🇧🇷 巴西 #54'
+  - '【速度 130M】🇯🇵 日本 #101'
+  - '【速度 11M】🇺🇸 美国 #1219'
+  - '【速度 8.8M】🇧🇷 巴西 #46'
+  - '【速度 7.1M】🇺🇸 美国 #1198'
+  - 更新时间 2026-12-28 10:23
 - name: 🎯 全球直连
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
   type: select
   url: https://www.gstatic.com/generate_204
   proxies:
   - DIRECT
-- name: 更新时间 2026-12-27 17:33
+- name: 更新时间 2026-12-28 10:23
   type: select
   proxies:
   - DIRECT
