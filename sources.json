@@ -4,6 +4,10 @@
     "url": "https://raw.githubusercontent.com/go4sharing/sub/main/clash.yaml"
   },
   {
+    "name": "go4sharing-sub",
+    "url": "https://raw.githubusercontent.com/go4sharing/sub/main/sub.yaml"
+  },
+  {
     "name": "NoMoreWalls",
     "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml"
   },
