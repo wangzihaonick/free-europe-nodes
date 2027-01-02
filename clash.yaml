@@ -1,4 +1,3 @@
-# 更新时间: 2027-01-03 00:22（北京时间）
 port: 0
 socks-port: 0
 redir-port: 0
@@ -172,12 +171,6 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: grafana.wetkiss.ru
-- name: 【快】🇩🇪 德国 法兰克福
-  type: hysteria2
-  server: 23.81.37.216
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: wa.freeguard.org
 proxy-groups:
 - name: 🚀 手动选择
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Rocket.png
@@ -196,7 +189,6 @@ proxy-groups:
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
   - 【还行】🇳🇱 荷兰
-  - 【快】🇩🇪 德国 法兰克福
   - 更新时间 2027-01-03 00:22
 - name: ♻️ 自动选择
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
@@ -214,7 +206,6 @@ proxy-groups:
   - 【快】🇰🇷 韩国
   - '【快】🇺🇸 美国 #1025'
   - '【快】🇳🇱 荷兰 #7'
-  - 【快】🇩🇪 德国 法兰克福
   - 【还行】🇳🇱 荷兰
 - name: 🇺🇸 美国节点
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
@@ -238,7 +229,6 @@ proxy-groups:
   - '【快】🇸🇪 瑞典 #26'
   - '【快】🇳🇱 荷兰 #7'
   - 【还行】🇳🇱 荷兰
-  - 【快】🇩🇪 德国 法兰克福
 - name: 🎬 流媒体
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Streaming.png
   type: select
@@ -256,7 +246,6 @@ proxy-groups:
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
   - 【还行】🇳🇱 荷兰
-  - 【快】🇩🇪 德国 法兰克福
   - 更新时间 2027-01-03 00:22
 - name: 🤖 AI服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
@@ -276,7 +265,6 @@ proxy-groups:
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
   - 【还行】🇳🇱 荷兰
-  - 【快】🇩🇪 德国 法兰克福
   - 更新时间 2027-01-03 00:22
 - name: 🇬 谷歌服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
@@ -296,7 +284,6 @@ proxy-groups:
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
   - 【还行】🇳🇱 荷兰
-  - 【快】🇩🇪 德国 法兰克福
   - 更新时间 2027-01-03 00:22
 - name: 🍎 苹果服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
@@ -317,7 +304,6 @@ proxy-groups:
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
   - 【还行】🇳🇱 荷兰
-  - 【快】🇩🇪 德国 法兰克福
   - 更新时间 2027-01-03 00:22
 - name: Ⓜ️ 微软服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
@@ -338,7 +324,6 @@ proxy-groups:
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
   - 【还行】🇳🇱 荷兰
-  - 【快】🇩🇪 德国 法兰克福
   - 更新时间 2027-01-03 00:22
 - name: 💬 社交通讯
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
@@ -359,7 +344,6 @@ proxy-groups:
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
   - 【还行】🇳🇱 荷兰
-  - 【快】🇩🇪 德国 法兰克福
   - 更新时间 2027-01-03 00:22
 - name: 🎮 游戏平台
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
@@ -380,7 +364,6 @@ proxy-groups:
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
   - 【还行】🇳🇱 荷兰
-  - 【快】🇩🇪 德国 法兰克福
   - 更新时间 2027-01-03 00:22
 - name: 🧩 其他服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
@@ -401,7 +384,6 @@ proxy-groups:
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
   - 【还行】🇳🇱 荷兰
-  - 【快】🇩🇪 德国 法兰克福
   - 更新时间 2027-01-03 00:22
 - name: 🐟 漏网之鱼
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png
@@ -422,7 +404,6 @@ proxy-groups:
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
   - 【还行】🇳🇱 荷兰
-  - 【快】🇩🇪 德国 法兰克福
   - 更新时间 2027-01-03 00:22
 - name: 🎯 全球直连
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
