@@ -109,14 +109,6 @@ proxies:
   udp: true
   uuid: ad2a3c5f-689a-437a-beae-768e96757c3f
   xudp: true
-- name: '【快】🇪🇪 爱沙尼亚 #3'
-  server: 141.0.187.113
-  port: 8443
-  type: hysteria2
-  password: 62850eab-7d07-4bba-a589-59a2007d67c9
-  auth: 62850eab-7d07-4bba-a589-59a2007d67c9
-  sni: speedtestmark.com
-  skip-cert-verify: true
 - alterId: 0
   cipher: auto
   name: '【快】🇸🇪 瑞典 #26'
@@ -154,23 +146,6 @@ proxies:
   udp: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: 【还行】🇳🇱 荷兰
-  type: vless
-  server: 144.31.172.196
-  port: 443
-  reality-opts:
-    public-key: tmzm3LLGT2PtgDh-mUrJxVSaUKWOHsFLR66U1I8DDEM
-    short-id: 1cc933544e5a3344
-  uuid: 8f3e293d-4462-46c5-b5f4-c263ca889d93
-  client-fingerprint: firefox
-  encryption: none
-  flow: xtls-rprx-vision
-  network: tcp
-  tls: true
-  udp: true
-  xudp: true
-  packet-encoding: xudp
-  servername: grafana.wetkiss.ru
 proxy-groups:
 - name: 🚀 手动选择
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Rocket.png
@@ -182,13 +157,11 @@ proxy-groups:
   - '【快】🇩🇪 德国 #182'
   - '【快】🇺🇸 美国 #106'
   - 【快】🇺🇸 美国 亚特兰大
-  - '【快】🇪🇪 爱沙尼亚 #3'
   - '【快】🇸🇪 瑞典 #26'
   - '【快】🇺🇸 美国 #1025'
   - 【快】🇰🇷 韩国
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
-  - 【还行】🇳🇱 荷兰
   - 更新时间 2027-01-03 00:22
 - name: ♻️ 自动选择
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
@@ -201,12 +174,10 @@ proxy-groups:
   - '【快】🇺🇸 美国 #106'
   - '【快】🇸🇪 瑞典 #26'
   - 【快】🇺🇸 美国 亚特兰大
-  - '【快】🇪🇪 爱沙尼亚 #3'
   - '【快】🇯🇵 日本 #74'
   - 【快】🇰🇷 韩国
   - '【快】🇺🇸 美国 #1025'
   - '【快】🇳🇱 荷兰 #7'
-  - 【还行】🇳🇱 荷兰
 - name: 🇺🇸 美国节点
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
   type: url-test
@@ -225,10 +196,8 @@ proxy-groups:
   tolerance: 50
   proxies:
   - '【快】🇩🇪 德国 #182'
-  - '【快】🇪🇪 爱沙尼亚 #3'
   - '【快】🇸🇪 瑞典 #26'
   - '【快】🇳🇱 荷兰 #7'
-  - 【还行】🇳🇱 荷兰
 - name: 🎬 流媒体
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Streaming.png
   type: select
@@ -239,13 +208,11 @@ proxy-groups:
   - '【快】🇩🇪 德国 #182'
   - '【快】🇺🇸 美国 #106'
   - 【快】🇺🇸 美国 亚特兰大
-  - '【快】🇪🇪 爱沙尼亚 #3'
   - '【快】🇸🇪 瑞典 #26'
   - '【快】🇺🇸 美国 #1025'
   - 【快】🇰🇷 韩国
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
-  - 【还行】🇳🇱 荷兰
   - 更新时间 2027-01-03 00:22
 - name: 🤖 AI服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
@@ -258,13 +225,11 @@ proxy-groups:
   - '【快】🇩🇪 德国 #182'
   - '【快】🇺🇸 美国 #106'
   - 【快】🇺🇸 美国 亚特兰大
-  - '【快】🇪🇪 爱沙尼亚 #3'
   - '【快】🇸🇪 瑞典 #26'
   - '【快】🇺🇸 美国 #1025'
   - 【快】🇰🇷 韩国
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
-  - 【还行】🇳🇱 荷兰
   - 更新时间 2027-01-03 00:22
 - name: 🇬 谷歌服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
@@ -277,13 +242,11 @@ proxy-groups:
   - '【快】🇩🇪 德国 #182'
   - '【快】🇺🇸 美国 #106'
   - 【快】🇺🇸 美国 亚特兰大
-  - '【快】🇪🇪 爱沙尼亚 #3'
   - '【快】🇸🇪 瑞典 #26'
   - '【快】🇺🇸 美国 #1025'
   - 【快】🇰🇷 韩国
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
-  - 【还行】🇳🇱 荷兰
   - 更新时间 2027-01-03 00:22
 - name: 🍎 苹果服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
@@ -297,13 +260,11 @@ proxy-groups:
   - '【快】🇩🇪 德国 #182'
   - '【快】🇺🇸 美国 #106'
   - 【快】🇺🇸 美国 亚特兰大
-  - '【快】🇪🇪 爱沙尼亚 #3'
   - '【快】🇸🇪 瑞典 #26'
   - '【快】🇺🇸 美国 #1025'
   - 【快】🇰🇷 韩国
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
-  - 【还行】🇳🇱 荷兰
   - 更新时间 2027-01-03 00:22
 - name: Ⓜ️ 微软服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
@@ -317,13 +278,11 @@ proxy-groups:
   - '【快】🇩🇪 德国 #182'
   - '【快】🇺🇸 美国 #106'
   - 【快】🇺🇸 美国 亚特兰大
-  - '【快】🇪🇪 爱沙尼亚 #3'
   - '【快】🇸🇪 瑞典 #26'
   - '【快】🇺🇸 美国 #1025'
   - 【快】🇰🇷 韩国
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
-  - 【还行】🇳🇱 荷兰
   - 更新时间 2027-01-03 00:22
 - name: 💬 社交通讯
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
@@ -337,13 +296,11 @@ proxy-groups:
   - '【快】🇩🇪 德国 #182'
   - '【快】🇺🇸 美国 #106'
   - 【快】🇺🇸 美国 亚特兰大
-  - '【快】🇪🇪 爱沙尼亚 #3'
   - '【快】🇸🇪 瑞典 #26'
   - '【快】🇺🇸 美国 #1025'
   - 【快】🇰🇷 韩国
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
-  - 【还行】🇳🇱 荷兰
   - 更新时间 2027-01-03 00:22
 - name: 🎮 游戏平台
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
@@ -357,13 +314,11 @@ proxy-groups:
   - '【快】🇩🇪 德国 #182'
   - '【快】🇺🇸 美国 #106'
   - 【快】🇺🇸 美国 亚特兰大
-  - '【快】🇪🇪 爱沙尼亚 #3'
   - '【快】🇸🇪 瑞典 #26'
   - '【快】🇺🇸 美国 #1025'
   - 【快】🇰🇷 韩国
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
-  - 【还行】🇳🇱 荷兰
   - 更新时间 2027-01-03 00:22
 - name: 🧩 其他服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
@@ -377,13 +332,11 @@ proxy-groups:
   - '【快】🇩🇪 德国 #182'
   - '【快】🇺🇸 美国 #106'
   - 【快】🇺🇸 美国 亚特兰大
-  - '【快】🇪🇪 爱沙尼亚 #3'
   - '【快】🇸🇪 瑞典 #26'
   - '【快】🇺🇸 美国 #1025'
   - 【快】🇰🇷 韩国
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
-  - 【还行】🇳🇱 荷兰
   - 更新时间 2027-01-03 00:22
 - name: 🐟 漏网之鱼
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png
@@ -397,13 +350,11 @@ proxy-groups:
   - '【快】🇩🇪 德国 #182'
   - '【快】🇺🇸 美国 #106'
   - 【快】🇺🇸 美国 亚特兰大
-  - '【快】🇪🇪 爱沙尼亚 #3'
   - '【快】🇸🇪 瑞典 #26'
   - '【快】🇺🇸 美国 #1025'
   - 【快】🇰🇷 韩国
   - '【快】🇳🇱 荷兰 #7'
   - '【快】🇯🇵 日本 #74'
-  - 【还行】🇳🇱 荷兰
   - 更新时间 2027-01-03 00:22
 - name: 🎯 全球直连
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
