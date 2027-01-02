@@ -1,4 +1,4 @@
-# 更新时间: 2027-01-02 18:42（北京时间）
+# 更新时间: 2027-01-02 20:24（北京时间）
 port: 0
 socks-port: 0
 redir-port: 0
@@ -77,20 +77,24 @@ rule-providers:
     interval: 28800
 sub-rules: null
 proxies:
-- name: '【速度 25M】🇳🇱 荷兰 #4'
-  password: 'null'
-  port: 443
-  server: 185.140.209.235
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: '【速度 32M】🇵🇱 波兰 #3'
+- name: 【速度 25M】🇺🇸 美国
   type: vless
-  server: 179.253.95.154
+  server: 2.27.197.1
+  port: 443
+  reality-opts:
+    public-key: fNfokzklCF4l_c8k8PciOCjm5ecNoF_sNLjEtaO-xzI
+    short-id: db04ce8bdb8900f1
+  uuid: 3835ddf1-0858-47f9-9bf4-38e6b9db5aa2
+  udp: true
+  packet-encoding: xudp
+  tls: true
+  client-fingerprint: firefox
+  servername: 1.1.1.1
+- name: '【速度 25M】🇵🇱 波兰 #2'
+  type: vless
+  server: 179.253.95.188
   port: 2053
-  uuid: 786a8581-f9a3-4511-826f-8de315de4e52
+  uuid: 932fc3dd-5fb7-439b-8a2f-22280fdcea86
   alpn:
   - h2
   client-fingerprint: chrome
@@ -105,23 +109,28 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: streamlive.portal-guard.com
-- name: '【速度 27M】🇵🇱 波兰 #5'
-  type: vless
-  server: 179.253.95.172
-  port: 2053
-  uuid: f1e1ac72-7611-4438-acd3-e33454773620
-  client-fingerprint: chrome
-  network: xhttp
+- name: '【速度 22M】🇺🇸 美国 #91'
+  password: 'null'
+  port: 9002
+  server: 138.199.35.205
+  skip-cert-verify: true
   tls: true
+  type: http
   udp: true
-  xhttp-opts:
-    host: streamlive.portal-guard.com
-    mode: auto
-    path: /assets/stream-7e92c4/
-  xudp: true
-  packet-encoding: xudp
-  servername: streamlive.portal-guard.com
-- name: '【速度 27M】🇵🇱 波兰 #4'
+  username: 'null'
+- name: '【速度 25M】🇺🇸 美国 #107'
+  password: 'null'
+  port: 9002
+  server: 138.199.35.195
+  skip-cert-verify: true
+  sni: 138.199.35.195
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+  x-toolall-mihomo: true
+- name: '【速度 28M】🇵🇱 波兰 #4'
   type: vless
   server: 179.253.95.179
   port: 2053
@@ -140,106 +149,12 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: streamlive.portal-guard.com
-- alterId: '0'
-  cipher: auto
-  name: '【速度 25M】🇵🇹 葡萄牙 #2'
-  network: tcp
-  port: 1270
-  server: 185.222.203.17
-  servername: xmfhlpy.com
-  skip-cert-verify: false
+- port: 8443
+  server: 66.42.49.247
+  skip-cert-verify: true
   tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  encryption: mlkem768x25519plus.native.0rtt.rbhFdIHGKXpkijBkGcCosIyruqVKBYienxI5cGKvsBHAvmJAWgE_uBcqwyqN_iJKWUaS5AoEHNoAFggnZzggC4W5P4O5W8N-X8goeILFI1AfyChoTMaJRJQ2IIsBDFlxH1SgtXEXmKUm8GiYJRB5ZLGIqHS3w0ZNJFY4CPahxlBljQK0jOpbzuAM0Kx8wlRrUgqglBkvAXxL9ph-hjt9xQJnbmaGoOcFRYvA6beh_cSZCltcMZGLcKhukvBt_YWT0fkLiOPH5ocKmrxvWmU8pNAPm4Mm-zkZWRW6hwqapsuNH8wrOikNsaG8zPiu8aOmSJV0iRSiCIFW8FalXDOd6XO0U4sg6qHCZOdauBGPYbsXftKeznEGkZnE0Wg37EgEd3tX_qCzbxuieMpiq0fHoTBUD_Oyf6uMHxEYJQMPr8rNhQcKG4mMjIWMfVZnBSmIbtg-E7WDFgZ4sGKsvmpN9PW1Ema8nyOhy3d1mUUknYwAiWuXndmuOAerMMl3zPEsjxZm3oNWCraJMHCpCVcbgJqzt9gSo4RhN_I7rdRbTotvGkoXmaVrEtsfO1l52qDGA1RqFUZa3zK6UqNyLpJE7rpBrHwyKXSzYkweEeSe1raeSnshtgsfsJbBByJEaUmQlHg7xgap23wtFKImdcSiakA6N6cO76qntoV74huuMLvJx6oVE4ZipDqPb7qFSIqcSAGtm4B637h9MUrMkFq9nsRl7bDPM8HB18e-pcmHvVY5qsmnqVcGa_GO6FsJGfmjKnd7pFwJquMGS4PAlfuxI8ly58uQaVl2SYkEs9UhvnbLt9HHyarKIMUtnDurvsGAHzVZPBEmDiezHPCLKhcKYbHBaUXIMVNieMeY39o7bCBgElEYSuRvhUPFpRqnVwZ7lmNGifqIavl3vEsUwvycb5KBTLuJYKZ6YaSUPXqUWTNe4oyUHvJtbfsErFa257HHx5jNxUczR4KEiygXw9LPiqWiRQKjDTucjwfCsTWqEAk9YXiYwFqBp4MLfHFtX4m7LhE64MUbQrIIPJwhsoVur_PAklG-gflYRXURAEIjtNtSB2KZvdc0VKdvT7WCrLjF3vkQMlVsK0xs6-ZkLJrKgLhR4GioqyGRkVt541NJnri8BCgQrplKuoUuGrwgZmpCBhJyOXsQdfa1OAee8EejjCmFpCRi25uziPqAWmNOWrEkulXKXra1-kqFEOS_D3aLHCsVEwytRvvKRKKwpHmrM6wNqvlg4hAeNOhs4hSb25zOnPeTt-tfTjYn9sYY1fJcAClGiJuqOFW24QNsovlrZCGB4awmiXFZwjGJNiduOGDHPMME1lmaLfuYJNc5QRMmIzQDFHBQ80MdACGA9gIIb-pqi0lqHde7VfskM7SYDkMywyiq_jyLSCgOXwJkj5JsvyJ86MlT3HEf53KgO5uGadqlPOgOxKdZtBfDQLB_CzmHz6t63lodgCh4p7GEeaK10KVHp2hdsTutShmksXQ9SMDBuPbGV1N1eyZVhOeNH0cPnOQqW3JjZGoXYMdXrwg7VTRuzNUB9YTQi5TVScZr8tMyK1sn8Kt2_WXdKZbl-gA
-  name: 【速度 28M】🇺🇸 美国 旧金山
-  network: xhttp
-  port: 443
-  server: 198.202.24.70
-  servername: api.sk33t.lol
-  tls: true
-  type: vless
-  udp: true
-  uuid: 8e45bf00-1479-42fc-93b4-2afea7940557
-  xhttp-opts:
-    host: api.sk33t.lol
-    mode: packet-up
-    no-grpc-header: true
-    path: /assets/app.38a2f1.js
-    seq-placement: path
-    session-length: 24-32
-    session-placement: path
-    session-table: hex
-    uplink-http-method: GET
-    x-padding-bytes: 36-96
-    x-padding-header: X-Correlation-Id
-    x-padding-method: tokenish
-    x-padding-obfs-mode: true
-    x-padding-placement: header
-  xudp: true
-- password: d97d007d55ba3d5ce8184c626c036550
-  port: 8444
-  server: 168.110.45.7
-  skip-cert-verify: true
-  sni: www.bing.com
-  type: anytls
-  udp: true
-  name: '【速度 15M】🇯🇵 日本 #2'
-- name: '【速度 20M】🇫🇷 法国 #2'
-  type: hysteria
-  server: 163.172.117.163
-  port: 36699
-  alpn:
-  - h3
-  down: '55'
-  protocol: udp
-  skip-cert-verify: true
-  up: '11'
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
-- name: 【速度 46M】🇫🇷 法国
-  type: hysteria
-  server: 62.210.70.191
-  port: 24667
-  alpn:
-  - h3
-  down: '55'
-  skip-cert-verify: true
-  up: '11'
-  x-toolall-mihomo: true
-  udp: true
-  auth-str: dongtaiwang.com
-- alpn:
-  - h3
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  down: '55'
-  name: '【速度 11M】🇺🇸 美国 #1124'
-  port: 22335
-  server: 198.200.57.142
-  skip-cert-verify: true
-  type: hysteria
-  up: '11'
-  x-toolall-mihomo: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '20'
-  name: '【速度 10M】🇺🇸 美国 #1129'
-  password: dongtaiwang.com
-  port: 35678
-  server: 204.202.24.21
-  servername: www.bing.com
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: hysteria
-  up: '20'
-  x-toolall-mihomo: true
+  type: http
+  name: '【速度 21M】🇸🇬 新加坡 #2'
 proxy-groups:
 - name: 🚀 手动选择
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Rocket.png
@@ -248,18 +163,13 @@ proxy-groups:
   - ♻️ 自动选择
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
-  - '【速度 25M】🇳🇱 荷兰 #4'
-  - '【速度 32M】🇵🇱 波兰 #3'
-  - '【速度 27M】🇵🇱 波兰 #5'
-  - '【速度 27M】🇵🇱 波兰 #4'
-  - '【速度 25M】🇵🇹 葡萄牙 #2'
-  - 【速度 28M】🇺🇸 美国 旧金山
-  - '【速度 15M】🇯🇵 日本 #2'
-  - '【速度 20M】🇫🇷 法国 #2'
-  - 【速度 46M】🇫🇷 法国
-  - '【速度 11M】🇺🇸 美国 #1124'
-  - '【速度 10M】🇺🇸 美国 #1129'
-  - 更新时间 2027-01-02 18:42
+  - 【速度 25M】🇺🇸 美国
+  - '【速度 25M】🇵🇱 波兰 #2'
+  - '【速度 22M】🇺🇸 美国 #91'
+  - '【速度 25M】🇺🇸 美国 #107'
+  - '【速度 28M】🇵🇱 波兰 #4'
+  - '【速度 21M】🇸🇬 新加坡 #2'
+  - 更新时间 2027-01-02 20:24
 - name: ♻️ 自动选择
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
   type: url-test
@@ -267,17 +177,12 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - 【速度 46M】🇫🇷 法国
-  - '【速度 32M】🇵🇱 波兰 #3'
-  - 【速度 28M】🇺🇸 美国 旧金山
-  - '【速度 27M】🇵🇱 波兰 #5'
-  - '【速度 27M】🇵🇱 波兰 #4'
-  - '【速度 25M】🇳🇱 荷兰 #4'
-  - '【速度 25M】🇵🇹 葡萄牙 #2'
-  - '【速度 20M】🇫🇷 法国 #2'
-  - '【速度 15M】🇯🇵 日本 #2'
-  - '【速度 11M】🇺🇸 美国 #1124'
-  - '【速度 10M】🇺🇸 美国 #1129'
+  - '【速度 28M】🇵🇱 波兰 #4'
+  - '【速度 25M】🇵🇱 波兰 #2'
+  - '【速度 25M】🇺🇸 美国 #107'
+  - 【速度 25M】🇺🇸 美国
+  - '【速度 22M】🇺🇸 美国 #91'
+  - '【速度 21M】🇸🇬 新加坡 #2'
 - name: 🇺🇸 美国节点
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
   type: url-test
@@ -285,9 +190,9 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - 【速度 28M】🇺🇸 美国 旧金山
-  - '【速度 11M】🇺🇸 美国 #1124'
-  - '【速度 10M】🇺🇸 美国 #1129'
+  - 【速度 25M】🇺🇸 美国
+  - '【速度 22M】🇺🇸 美国 #91'
+  - '【速度 25M】🇺🇸 美国 #107'
 - name: 🇪🇺 欧洲节点
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/European_Union.png
   type: url-test
@@ -295,13 +200,8 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - '【速度 25M】🇳🇱 荷兰 #4'
-  - '【速度 32M】🇵🇱 波兰 #3'
-  - '【速度 27M】🇵🇱 波兰 #5'
-  - '【速度 27M】🇵🇱 波兰 #4'
-  - '【速度 25M】🇵🇹 葡萄牙 #2'
-  - '【速度 20M】🇫🇷 法国 #2'
-  - 【速度 46M】🇫🇷 法国
+  - '【速度 25M】🇵🇱 波兰 #2'
+  - '【速度 28M】🇵🇱 波兰 #4'
 - name: 🎬 流媒体
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Streaming.png
   type: select
@@ -309,18 +209,13 @@ proxy-groups:
   - ♻️ 自动选择
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
-  - '【速度 25M】🇳🇱 荷兰 #4'
-  - '【速度 32M】🇵🇱 波兰 #3'
-  - '【速度 27M】🇵🇱 波兰 #5'
-  - '【速度 27M】🇵🇱 波兰 #4'
-  - '【速度 25M】🇵🇹 葡萄牙 #2'
-  - 【速度 28M】🇺🇸 美国 旧金山
-  - '【速度 15M】🇯🇵 日本 #2'
-  - '【速度 20M】🇫🇷 法国 #2'
-  - 【速度 46M】🇫🇷 法国
-  - '【速度 11M】🇺🇸 美国 #1124'
-  - '【速度 10M】🇺🇸 美国 #1129'
-  - 更新时间 2027-01-02 18:42
+  - 【速度 25M】🇺🇸 美国
+  - '【速度 25M】🇵🇱 波兰 #2'
+  - '【速度 22M】🇺🇸 美国 #91'
+  - '【速度 25M】🇺🇸 美国 #107'
+  - '【速度 28M】🇵🇱 波兰 #4'
+  - '【速度 21M】🇸🇬 新加坡 #2'
+  - 更新时间 2027-01-02 20:24
 - name: 🤖 AI服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
   type: select
@@ -329,18 +224,13 @@ proxy-groups:
   - ♻️ 自动选择
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
-  - '【速度 25M】🇳🇱 荷兰 #4'
-  - '【速度 32M】🇵🇱 波兰 #3'
-  - '【速度 27M】🇵🇱 波兰 #5'
-  - '【速度 27M】🇵🇱 波兰 #4'
-  - '【速度 25M】🇵🇹 葡萄牙 #2'
-  - 【速度 28M】🇺🇸 美国 旧金山
-  - '【速度 15M】🇯🇵 日本 #2'
-  - '【速度 20M】🇫🇷 法国 #2'
-  - 【速度 46M】🇫🇷 法国
-  - '【速度 11M】🇺🇸 美国 #1124'
-  - '【速度 10M】🇺🇸 美国 #1129'
-  - 更新时间 2027-01-02 18:42
+  - 【速度 25M】🇺🇸 美国
+  - '【速度 25M】🇵🇱 波兰 #2'
+  - '【速度 22M】🇺🇸 美国 #91'
+  - '【速度 25M】🇺🇸 美国 #107'
+  - '【速度 28M】🇵🇱 波兰 #4'
+  - '【速度 21M】🇸🇬 新加坡 #2'
+  - 更新时间 2027-01-02 20:24
 - name: 🇬 谷歌服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
   type: select
@@ -349,18 +239,13 @@ proxy-groups:
   - ♻️ 自动选择
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
-  - '【速度 25M】🇳🇱 荷兰 #4'
-  - '【速度 32M】🇵🇱 波兰 #3'
-  - '【速度 27M】🇵🇱 波兰 #5'
-  - '【速度 27M】🇵🇱 波兰 #4'
-  - '【速度 25M】🇵🇹 葡萄牙 #2'
-  - 【速度 28M】🇺🇸 美国 旧金山
-  - '【速度 15M】🇯🇵 日本 #2'
-  - '【速度 20M】🇫🇷 法国 #2'
-  - 【速度 46M】🇫🇷 法国
-  - '【速度 11M】🇺🇸 美国 #1124'
-  - '【速度 10M】🇺🇸 美国 #1129'
-  - 更新时间 2027-01-02 18:42
+  - 【速度 25M】🇺🇸 美国
+  - '【速度 25M】🇵🇱 波兰 #2'
+  - '【速度 22M】🇺🇸 美国 #91'
+  - '【速度 25M】🇺🇸 美国 #107'
+  - '【速度 28M】🇵🇱 波兰 #4'
+  - '【速度 21M】🇸🇬 新加坡 #2'
+  - 更新时间 2027-01-02 20:24
 - name: 🍎 苹果服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
   type: select
@@ -370,18 +255,13 @@ proxy-groups:
   - ♻️ 自动选择
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
-  - '【速度 25M】🇳🇱 荷兰 #4'
-  - '【速度 32M】🇵🇱 波兰 #3'
-  - '【速度 27M】🇵🇱 波兰 #5'
-  - '【速度 27M】🇵🇱 波兰 #4'
-  - '【速度 25M】🇵🇹 葡萄牙 #2'
-  - 【速度 28M】🇺🇸 美国 旧金山
-  - '【速度 15M】🇯🇵 日本 #2'
-  - '【速度 20M】🇫🇷 法国 #2'
-  - 【速度 46M】🇫🇷 法国
-  - '【速度 11M】🇺🇸 美国 #1124'
-  - '【速度 10M】🇺🇸 美国 #1129'
-  - 更新时间 2027-01-02 18:42
+  - 【速度 25M】🇺🇸 美国
+  - '【速度 25M】🇵🇱 波兰 #2'
+  - '【速度 22M】🇺🇸 美国 #91'
+  - '【速度 25M】🇺🇸 美国 #107'
+  - '【速度 28M】🇵🇱 波兰 #4'
+  - '【速度 21M】🇸🇬 新加坡 #2'
+  - 更新时间 2027-01-02 20:24
 - name: Ⓜ️ 微软服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
   type: select
@@ -391,18 +271,13 @@ proxy-groups:
   - ♻️ 自动选择
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
-  - '【速度 25M】🇳🇱 荷兰 #4'
-  - '【速度 32M】🇵🇱 波兰 #3'
-  - '【速度 27M】🇵🇱 波兰 #5'
-  - '【速度 27M】🇵🇱 波兰 #4'
-  - '【速度 25M】🇵🇹 葡萄牙 #2'
-  - 【速度 28M】🇺🇸 美国 旧金山
-  - '【速度 15M】🇯🇵 日本 #2'
-  - '【速度 20M】🇫🇷 法国 #2'
-  - 【速度 46M】🇫🇷 法国
-  - '【速度 11M】🇺🇸 美国 #1124'
-  - '【速度 10M】🇺🇸 美国 #1129'
-  - 更新时间 2027-01-02 18:42
+  - 【速度 25M】🇺🇸 美国
+  - '【速度 25M】🇵🇱 波兰 #2'
+  - '【速度 22M】🇺🇸 美国 #91'
+  - '【速度 25M】🇺🇸 美国 #107'
+  - '【速度 28M】🇵🇱 波兰 #4'
+  - '【速度 21M】🇸🇬 新加坡 #2'
+  - 更新时间 2027-01-02 20:24
 - name: 💬 社交通讯
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
   type: select
@@ -412,18 +287,13 @@ proxy-groups:
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🎯 全球直连
-  - '【速度 25M】🇳🇱 荷兰 #4'
-  - '【速度 32M】🇵🇱 波兰 #3'
-  - '【速度 27M】🇵🇱 波兰 #5'
-  - '【速度 27M】🇵🇱 波兰 #4'
-  - '【速度 25M】🇵🇹 葡萄牙 #2'
-  - 【速度 28M】🇺🇸 美国 旧金山
-  - '【速度 15M】🇯🇵 日本 #2'
-  - '【速度 20M】🇫🇷 法国 #2'
-  - 【速度 46M】🇫🇷 法国
-  - '【速度 11M】🇺🇸 美国 #1124'
-  - '【速度 10M】🇺🇸 美国 #1129'
-  - 更新时间 2027-01-02 18:42
+  - 【速度 25M】🇺🇸 美国
+  - '【速度 25M】🇵🇱 波兰 #2'
+  - '【速度 22M】🇺🇸 美国 #91'
+  - '【速度 25M】🇺🇸 美国 #107'
+  - '【速度 28M】🇵🇱 波兰 #4'
+  - '【速度 21M】🇸🇬 新加坡 #2'
+  - 更新时间 2027-01-02 20:24
 - name: 🎮 游戏平台
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
   type: select
@@ -433,18 +303,13 @@ proxy-groups:
   - ♻️ 自动选择
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
-  - '【速度 25M】🇳🇱 荷兰 #4'
-  - '【速度 32M】🇵🇱 波兰 #3'
-  - '【速度 27M】🇵🇱 波兰 #5'
-  - '【速度 27M】🇵🇱 波兰 #4'
-  - '【速度 25M】🇵🇹 葡萄牙 #2'
-  - 【速度 28M】🇺🇸 美国 旧金山
-  - '【速度 15M】🇯🇵 日本 #2'
-  - '【速度 20M】🇫🇷 法国 #2'
-  - 【速度 46M】🇫🇷 法国
-  - '【速度 11M】🇺🇸 美国 #1124'
-  - '【速度 10M】🇺🇸 美国 #1129'
-  - 更新时间 2027-01-02 18:42
+  - 【速度 25M】🇺🇸 美国
+  - '【速度 25M】🇵🇱 波兰 #2'
+  - '【速度 22M】🇺🇸 美国 #91'
+  - '【速度 25M】🇺🇸 美国 #107'
+  - '【速度 28M】🇵🇱 波兰 #4'
+  - '【速度 21M】🇸🇬 新加坡 #2'
+  - 更新时间 2027-01-02 20:24
 - name: 🧩 其他服务
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
   type: select
@@ -454,18 +319,13 @@ proxy-groups:
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🎯 全球直连
-  - '【速度 25M】🇳🇱 荷兰 #4'
-  - '【速度 32M】🇵🇱 波兰 #3'
-  - '【速度 27M】🇵🇱 波兰 #5'
-  - '【速度 27M】🇵🇱 波兰 #4'
-  - '【速度 25M】🇵🇹 葡萄牙 #2'
-  - 【速度 28M】🇺🇸 美国 旧金山
-  - '【速度 15M】🇯🇵 日本 #2'
-  - '【速度 20M】🇫🇷 法国 #2'
-  - 【速度 46M】🇫🇷 法国
-  - '【速度 11M】🇺🇸 美国 #1124'
-  - '【速度 10M】🇺🇸 美国 #1129'
-  - 更新时间 2027-01-02 18:42
+  - 【速度 25M】🇺🇸 美国
+  - '【速度 25M】🇵🇱 波兰 #2'
+  - '【速度 22M】🇺🇸 美国 #91'
+  - '【速度 25M】🇺🇸 美国 #107'
+  - '【速度 28M】🇵🇱 波兰 #4'
+  - '【速度 21M】🇸🇬 新加坡 #2'
+  - 更新时间 2027-01-02 20:24
 - name: 🐟 漏网之鱼
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png
   type: select
@@ -475,25 +335,20 @@ proxy-groups:
   - 🎯 全球直连
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
-  - '【速度 25M】🇳🇱 荷兰 #4'
-  - '【速度 32M】🇵🇱 波兰 #3'
-  - '【速度 27M】🇵🇱 波兰 #5'
-  - '【速度 27M】🇵🇱 波兰 #4'
-  - '【速度 25M】🇵🇹 葡萄牙 #2'
-  - 【速度 28M】🇺🇸 美国 旧金山
-  - '【速度 15M】🇯🇵 日本 #2'
-  - '【速度 20M】🇫🇷 法国 #2'
-  - 【速度 46M】🇫🇷 法国
-  - '【速度 11M】🇺🇸 美国 #1124'
-  - '【速度 10M】🇺🇸 美国 #1129'
-  - 更新时间 2027-01-02 18:42
+  - 【速度 25M】🇺🇸 美国
+  - '【速度 25M】🇵🇱 波兰 #2'
+  - '【速度 22M】🇺🇸 美国 #91'
+  - '【速度 25M】🇺🇸 美国 #107'
+  - '【速度 28M】🇵🇱 波兰 #4'
+  - '【速度 21M】🇸🇬 新加坡 #2'
+  - 更新时间 2027-01-02 20:24
 - name: 🎯 全球直连
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
   type: select
   url: https://www.gstatic.com/generate_204
   proxies:
   - DIRECT
-- name: 更新时间 2027-01-02 18:42
+- name: 更新时间 2027-01-02 20:24
   type: select
   proxies:
   - DIRECT
