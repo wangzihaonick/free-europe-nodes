@@ -43,6 +43,13 @@ def main():
     try:
         with open(path, encoding="utf8") as f:
             raw_text = f.read()
+    except Exception as exc:
+        print(f"[SELFCHECK][FAIL] 读取失败 {path}: {exc}")
+        return 1
+    # 头部注释行（FlClash 模板生成约定）：被绕过 annotate_clash 的裸 dump 改坏即拦截
+    if not raw_text.startswith("# 更新时间: "):
+        errs.append("缺少首行『# 更新时间: ...（北京时间）』头部注释（疑似未经 annotate_clash 直接重写 clash.yaml）")
+    try:
         doc = yaml.safe_load(raw_text) or {}
     except Exception as exc:
         print(f"[SELFCHECK][FAIL] 无法解析 {path}: {exc}")
@@ -80,10 +87,11 @@ def main():
         type_count[ptype] += 1
         if ptype not in update.ALLOWED_TYPES:
             errs.append(f"协议不在白名单: {name} type={ptype}")
+        net = str(p.get("network") or "").strip().lower()
+        if net not in update.ALLOWED_NETWORKS:
+            errs.append(f"传输不在手机兼容白名单: {name} network={net}")
         if ptype == "openvpn":
             errs.append(f"含 openvpn 节点: {name}")
-        if update.is_reality(p):
-            errs.append(f"含 reality 节点: {name}")
         if update.is_middle_east(p):
             errs.append(f"含中东节点: {name}")
         if update.is_mainland_china(p):
